@@ -178,6 +178,77 @@ body.macroview main{display:none}
 .ind-val{color:var(--amber2);font-size:24px;font-weight:700;margin:3px 0}
 .ind-card p{color:var(--dim);margin:3px 0}.ind-card .why b{color:var(--orange)}
 .ind-card .src{font-size:11px}
+
+/* ---------- financial markets ---------- */
+#finmarkets{display:none;max-width:1900px;margin:0 auto;padding:6px}
+#finmarkets.open{display:block}
+body.finview main{display:none}
+.fin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px}
+@media(max-width:480px){.fin-grid{grid-template-columns:1fr}}
+.fin-card{background:var(--panel);border:1px solid var(--line);padding:10px 12px}
+.fin-card h3{color:var(--white);font-size:15px}
+.fin-card .proxy{color:var(--dim);font-size:11px;margin:2px 0 6px}
+.fin-ret{font-size:34px;font-weight:700;line-height:1.1}
+.fin-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:2px;padding:3px 10px;border-radius:10px;margin:6px 0}
+.fin-badge.good{background:#063d22;color:var(--green);border:1px solid var(--green)}
+.fin-badge.neutral{background:#3a2a00;color:var(--amber2);border:1px solid var(--amber)}
+.fin-badge.bad{background:#3d0a06;color:var(--red);border:1px solid var(--red)}
+.fin-card canvas{width:100%;height:56px;display:block;margin:4px 0}
+.fin-meta{color:var(--dim);font-size:11px;line-height:1.6}
+.fin-meta b{color:var(--text)}
+.fin-bar{height:8px;background:#1a1405;position:relative;margin:6px 0 2px}
+.fin-bar i{position:absolute;top:0;bottom:0;left:50%}
+.fin-sum{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.fin-sum div{flex:1 1 150px;text-align:center;padding:10px;border:1px solid var(--line);background:var(--panel)}
+.fin-sum b{font-size:28px;display:block}
+.client-only{display:none}
+/* ---------- client mode ---------- */
+body.client{--bg:#f2f5f8;--panel:#ffffff;--panel2:#eef2f6;--line:#d7dee6;--line2:#b9c6d4;
+ --amber:#14508c;--amber2:#14508c;--orange:#c25e00;--text:#22303d;--dim:#5b6b7a;
+ --green:#177245;--red:#b42318;--cyan:#14508c;--white:#10222f;
+ font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55;background-image:none}
+body.client button,body.client input,body.client select{font-family:inherit}
+body.client #sidebar{background:#102a43;border-right:0}
+body.client .side-logo{color:#fff}
+body.client .sidebtn{color:#c7d6e4;text-transform:none;letter-spacing:0;font-size:15px;padding:12px}
+body.client .sidebtn:hover{background:#1b3d5e;color:#fff}
+body.client .sidebtn.on{background:#fff;color:#102a43;border-radius:0 8px 8px 0}
+body.client #sidebar .side-foot{color:#8fa8bc}
+body.client header{border-bottom:1px solid var(--line);background:#fff}
+body.client .logo{color:#102a43;letter-spacing:0}
+body.client .logo span{color:#14508c}
+body.client #cmdwrap,body.client #tapewrap{display:none}
+body.client .leg-head,body.client .leg-card,body.client .ind-card,body.client .fin-card,body.client .fin-sum div,body.client .panel{
+ border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 10px rgba(16,42,67,.07);padding:18px 20px}
+body.client .leg-head h1{color:#102a43;letter-spacing:0;font-size:30px;text-transform:none}
+body.client .leg-head p{color:var(--dim);font-size:16px}
+body.client .leg-sec{color:#102a43;letter-spacing:0;font-size:21px;border-bottom:2px solid var(--line);margin:26px 2px 12px}
+body.client .leg-card h3,body.client .ind-card h3,body.client .fin-card h3{font-size:19px}
+body.client .leg-card p,body.client .ind-card p{color:var(--text)}
+body.client .leg-card .why,body.client .leg-card .amend{color:var(--dim)}
+body.client .leg-grid,body.client .ind-grid,body.client .fin-grid{gap:14px}
+body.client .fbtn{background:#fff;color:var(--dim);border-radius:16px;padding:7px 16px;font-size:14px;text-transform:none;letter-spacing:0}
+body.client .fbtn.on{background:#14508c;color:#fff}
+body.client .stage{border-radius:12px;font-size:12px;padding:4px 12px}
+body.client .stage.before{background:#fdf3e0;color:#8a5a00;border-color:#e3b959}
+body.client .stage.law{background:#e4f3ea;color:#177245;border-color:#7fc49c}
+body.client .stage.draft{background:#efe9fb;color:#5b3ea8;border-color:#b7a3e8}
+body.client .macro-table{background:#fff;font-size:15px;border-radius:14px;overflow:hidden}
+body.client .macro-table th{color:#102a43;border-bottom:2px solid #14508c;text-transform:none;letter-spacing:0;font-size:14px;padding:12px}
+body.client .macro-table td{padding:12px}
+body.client .macro-table tr:hover td{background:#f2f7fc}
+body.client .ind-val{color:#14508c;font-size:34px}
+body.client .fin-ret{font-size:44px}
+body.client .fin-badge{font-size:14px;border-radius:16px;padding:6px 16px}
+body.client .fin-badge.good{background:#e4f3ea}
+body.client .fin-badge.neutral{background:#fdf3e0;color:#8a5a00;border-color:#e3b959}
+body.client .fin-badge.bad{background:#fdecea}
+body.client .fin-bar{background:#e8eef4;border-radius:4px}
+body.client .client-only{display:block}
+body.client .client-note{background:#eef4fa;border:1px solid #c4d8ec;border-radius:14px;padding:16px 20px;margin-bottom:14px;color:#22303d}
+body.client footer{background:#fff;border-top:1px solid var(--line);color:var(--dim);padding:16px 20px}
+body.client .panel>h2{background:#14508c;color:#fff;letter-spacing:0;font-size:15px;border-radius:8px;padding:8px 12px}
+#clientbtn{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
 </style>
 </head>
 <body>
@@ -186,9 +257,11 @@ body.macroview main{display:none}
   <button class="sidebtn on" data-view="markets" title="Markets">▦<span> Markets</span></button>
   <button class="sidebtn" data-view="legislation" title="Legislation">§<span> Legislation</span></button>
   <button class="sidebtn" data-view="macro" title="Macroeconomics">◈<span> Macro</span></button>
+  <button class="sidebtn" data-view="financial-markets" title="Financial Markets">▲<span> Financial Markets</span></button>
   <button class="sidebtn" data-view="watchlist" title="Watchlist">★<span> Watchlist</span></button>
   <button class="sidebtn" data-view="news" title="News">☰<span> News</span></button>
-  <div class="side-foot">Delayed data.<br>Not financial advice.<br>Legislation &amp; macro checked 1 Jan 2027.</div>
+  <button class="sidebtn" id="clientbtn" title="Client-friendly mode">☺<span> Client mode</span></button>
+  <div class="side-foot">Delayed data.<br>Not financial advice.<br>Legislation &amp; macro checked 1 Jan 2027.<br>Client mode: tap ☺ or add ?client=1</div>
 </nav>
 <header>
   <div class="logo">MARKET<span>TERMINAL</span><small>ASX · GLOBAL · FX · COMMODITIES · CRYPTO</small></div>
@@ -451,6 +524,16 @@ body.macroview main{display:none}
 <tr><td>10 Feb 2027</td><td>RBNZ Monetary Policy Statement / OCR decision</td></tr>
 <tr><td>23 Feb 2027</td><td>ABS Wage Price Index — December quarter 2026</td></tr>
 </tbody></table></div>
+</section>
+<section id="finmarkets" aria-label="Financial Markets">
+<div class="leg-head"><h1>▲ FINANCIAL MARKETS — LAST 12 MONTHS</h1>
+<p>Did each major share market have a <b>good</b>, <b>neutral</b> or <b>bad</b> year? Verdicts use <b>total return</b> — share price movement <b>plus dividends reinvested</b> — because that is what an investor actually earns. A price-only index (like the headline ASX 200) leaves dividends out and understates the return, especially in Australia where dividends are large.</p>
+<p><b>How we measure it:</b> each market is tracked by a low-cost index ETF (shown on each card) using its dividend-adjusted price history from Yahoo Finance, so dividends are included. Overseas ETFs are priced in US dollars, so their returns also include currency movement against the US dollar — not the Australian dollar. <b>Thresholds:</b> <span style="color:var(--green)"><b>GOOD</b></span> better than +10% · <span style="color:var(--amber2)"><b>NEUTRAL</b></span> −5% to +10% · <span style="color:var(--red)"><b>BAD</b></span> worse than −5%. Past performance is not a reliable indicator of future performance. General information only, not personal advice.</p>
+<p id="finstatus" style="color:var(--dim)">Loading 12-month total returns…</p></div>
+<div class="client-only client-note"><b>In plain English:</b> each card shows what happened to $10,000 invested in that share market a year ago, with dividends put back in. Green means a good year, amber means roughly flat-to-modest, red means a poor year. One year is a short time in investing — markets swing around, and what matters most is staying invested for your long-term goals.</div>
+<div class="fin-sum" id="finsum"></div>
+<div class="fin-grid" id="fingrid"></div>
+<p style="color:var(--dim);font-size:11px;margin-top:8px">Source: Yahoo Finance dividend-adjusted (total-return) history for the ETF proxies shown; CNBC price history as labelled fallback if Yahoo is unavailable. Delayed/indicative. Franking credits are not included in the Australian figure, so an Australian taxpayer's after-tax return may be higher.</p>
 </section>
 <footer>
   <b>DATA &amp; LIMITS:</b> Quotes and charts from <b>CNBC</b> (delayed — ASX quotes are not real-time, and outside ASX hours the last close is shown with day change sometimes unavailable), with <b>Yahoo Finance</b> as chart fallback.
@@ -1058,8 +1141,8 @@ init();
   var btns=document.querySelectorAll('.sidebtn');
   function show(view){
     btns.forEach(function(b){b.classList.toggle('on',b.dataset.view===view||(view==='watchlist'||view==='news')&&b.dataset.view===view);});
-    var leg=view==='legislation';var mac=view==='macro';
-    document.body.classList.toggle('legview',leg);document.body.classList.toggle('macroview',mac);document.getElementById('macro').classList.toggle('open',mac);
+    var leg=view==='legislation';var mac=view==='macro';var fin=view==='financial-markets';
+    document.body.classList.toggle('legview',leg);document.body.classList.toggle('macroview',mac);document.body.classList.toggle('finview',fin);document.getElementById('macro').classList.toggle('open',mac);document.getElementById('finmarkets').classList.toggle('open',fin);if(fin&&window.loadFin)window.loadFin();
     document.getElementById('legislation').classList.toggle('open',leg);
     if(view==='watchlist'||view==='news'){
       var el=document.getElementById(view+'-panel');
@@ -1068,7 +1151,7 @@ init();
     try{history.replaceState(null,'','#'+view);}catch(e){}
   }
   btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.view);});});
-  if(location.hash==='#legislation')show('legislation');if(location.hash==='#macro')show('macro');
+  if(location.hash==='#legislation')show('legislation');if(location.hash==='#macro')show('macro');if(location.hash==='#financial-markets')show('financial-markets');
   var fbtns=document.querySelectorAll('#legfilters .fbtn');
   fbtns.forEach(function(b){b.addEventListener('click',function(){
     fbtns.forEach(function(x){x.classList.toggle('on',x===b);});
@@ -1077,6 +1160,107 @@ init();
       c.style.display=(f==='all'||(c.dataset.tags||'').split(' ').indexOf(f)>=0)?'':'none';
     });
   });});
+})();
+</script>
+<script>
+/* ---------- financial markets (12-month total return) + client mode ---------- */
+(function(){
+  var MARKETS=[
+   ["Australia","S&P/ASX 200","IOZ.AX","iShares Core S&P/ASX 200 ETF (ASX: IOZ)","A$"],
+   ["United States","S&P 500","SPY","SPDR S&P 500 ETF (NYSE: SPY)","US$"],
+   ["United States — tech","Nasdaq-100","QQQ","Invesco QQQ Trust (Nasdaq: QQQ)","US$"],
+   ["United Kingdom","MSCI UK (FTSE 100-heavy)","EWU","iShares MSCI United Kingdom ETF (NYSE: EWU)","US$"],
+   ["Japan","MSCI Japan (Nikkei-heavy)","EWJ","iShares MSCI Japan ETF (NYSE: EWJ)","US$"],
+   ["Hong Kong","MSCI Hong Kong (Hang Seng-heavy)","EWH","iShares MSCI Hong Kong ETF (NYSE: EWH)","US$"],
+   ["Europe","Euro Stoxx 50","FEZ","SPDR Euro Stoxx 50 ETF (NYSE: FEZ)","US$"],
+   ["India","MSCI India","INDA","iShares MSCI India ETF (NYSE: INDA)","US$"],
+   ["China","MSCI China","MCHI","iShares MSCI China ETF (Nasdaq: MCHI)","US$"],
+   ["Canada","MSCI Canada (TSX-heavy)","EWC","iShares MSCI Canada ETF (NYSE: EWC)","US$"],
+   ["New Zealand","MSCI New Zealand (NZX 50-heavy)","ENZL","iShares MSCI New Zealand ETF (NYSE: ENZL)","US$"]
+  ];
+  var SEED={"IOZ.AX": {"ret": 6.33, "level": 36.06, "t0": 1767135600, "t1": 1798686615, "tr": true, "stale": true, "spark": [100.0, 99.69, 100.07, 101.24, 101.84, 101.59, 102.56, 100.81, 102.1, 101.96, 102.36, 103.56, 103.82, 105.74, 104.65, 102.39, 101.33, 99.61, 98.55, 97.21, 98.78, 100.56, 103.82, 103.46, 103.86, 103.81, 101.99, 100.74, 100.95, 103.06, 100.92, 100.69, 98.9, 101.18, 100.08, 101.61, 100.46, 100.51, 103.81, 102.88, 102.62, 102.85, 101.68, 102.55, 102.64, 102.96, 102.46, 102.96, 104.3, 104.62, 107.47, 107.67, 107.26, 105.75, 105.78, 106.77, 106.16, 106.13, 105.02, 102.99, 102.55, 102.93, 102.67, 102.78, 102.43, 102.9, 103.62, 102.91, 103.91, 103.7, 104.23, 104.5, 107.01, 107.92, 107.51, 104.41, 101.46, 103.82, 106.48, 108.39, 107.54, 105.0, 103.41, 105.21, 107.48, 106.33]}, "SPY": {"ret": 7.07, "level": 723.41, "t0": 1767364200, "t1": 1798727400, "tr": true, "stale": true, "spark": [100.0, 100.94, 101.76, 101.33, 100.33, 101.4, 101.59, 100.93, 101.09, 101.29, 99.95, 100.92, 101.46, 100.47, 99.73, 99.12, 96.94, 96.82, 96.19, 94.68, 95.45, 96.72, 99.79, 101.93, 104.23, 104.39, 104.97, 105.48, 106.23, 108.27, 108.95, 108.42, 109.01, 110.15, 111.34, 111.12, 108.18, 108.87, 108.76, 107.95, 107.27, 109.74, 110.03, 111.09, 111.07, 109.2, 108.63, 109.02, 109.93, 113.28, 113.75, 114.47, 112.93, 112.68, 112.73, 112.87, 113.78, 112.19, 111.97, 112.22, 114.09, 113.79, 112.5, 114.3, 114.17, 114.77, 112.59, 114.05, 112.91, 113.5, 111.28, 108.47, 112.09, 109.16, 105.6, 106.03, 108.12, 109.04, 106.86, 104.04, 102.7, 108.26, 109.55, 107.98, 107.07]}, "QQQ": {"ret": 8.61, "level": 662.52, "t0": 1767364200, "t1": 1798727400, "tr": true, "stale": true, "spark": [100.0, 101.78, 102.29, 101.41, 100.52, 102.01, 102.66, 100.55, 99.43, 100.0, 98.07, 99.3, 100.58, 99.18, 99.31, 99.13, 96.84, 97.03, 96.02, 93.7, 94.26, 96.11, 99.65, 102.65, 105.96, 106.98, 108.47, 109.05, 111.31, 116.15, 116.72, 115.27, 116.68, 119.12, 121.29, 120.95, 115.59, 117.8, 117.99, 116.67, 115.51, 118.55, 115.98, 118.61, 117.34, 113.8, 113.13, 110.43, 112.48, 117.27, 117.85, 119.68, 117.3, 116.64, 116.3, 117.18, 117.33, 117.11, 115.94, 117.21, 122.33, 121.84, 121.07, 123.76, 122.35, 121.69, 116.16, 118.68, 116.56, 117.07, 112.15, 107.37, 112.98, 108.3, 105.56, 104.43, 107.71, 110.0, 106.33, 104.83, 104.57, 111.15, 111.62, 109.78, 108.61]}, "EWU": {"ret": 5.94, "level": 45.9, "t0": 1767364200, "t1": 1798727400, "tr": true, "stale": true, "spark": [100.0, 100.07, 101.42, 101.42, 101.57, 103.08, 104.45, 104.52, 105.49, 106.68, 106.66, 108.05, 109.45, 108.23, 104.0, 104.39, 101.96, 102.07, 100.22, 99.46, 102.47, 104.41, 107.15, 108.12, 108.52, 106.05, 104.84, 106.05, 104.48, 105.04, 105.49, 104.88, 106.48, 106.23, 105.02, 105.44, 104.09, 106.07, 104.76, 103.96, 104.4, 104.81, 107.52, 106.31, 106.7, 105.84, 106.54, 109.1, 110.44, 110.35, 110.63, 110.1, 109.87, 111.65, 111.47, 110.35, 111.06, 109.12, 109.3, 109.39, 108.76, 107.96, 106.16, 105.38, 105.47, 106.82, 109.53, 108.8, 108.62, 108.82, 107.91, 107.73, 109.1, 108.55, 103.71, 104.65, 106.41, 108.12, 109.1, 105.68, 102.11, 104.6, 107.4, 105.76, 105.94]}, "EWJ": {"ret": 11.03, "level": 89.45, "t0": 1767364200, "t1": 1798727400, "tr": true, "stale": true, "spark": [100.0, 101.95, 104.87, 105.03, 104.24, 104.06, 105.85, 106.58, 109.92, 115.54, 112.96, 112.47, 113.66, 110.91, 105.61, 106.31, 102.5, 103.47, 102.73, 101.7, 103.82, 105.21, 108.47, 109.93, 110.89, 107.91, 107.81, 109.55, 109.75, 113.39, 114.46, 111.79, 112.34, 113.48, 114.26, 115.74, 111.83, 113.99, 116.76, 114.66, 114.72, 115.03, 115.06, 116.89, 115.59, 111.79, 112.62, 111.05, 114.22, 117.64, 118.74, 121.73, 117.9, 117.67, 117.97, 118.53, 121.03, 119.92, 120.63, 121.04, 122.12, 121.06, 120.48, 122.76, 120.31, 120.31, 117.29, 118.33, 116.55, 117.37, 114.46, 109.11, 113.88, 111.08, 107.57, 107.11, 111.17, 113.57, 110.83, 107.84, 106.03, 111.02, 111.55, 111.44, 111.03]}, "EWH": {"ret": 3.38, "level": 22.16, "t0": 1767364200, "t1": 1798727400, "tr": true, "stale": true, "spark": [100.0, 100.87, 103.02, 104.3, 103.34, 104.39, 108.46, 106.86, 108.05, 108.82, 107.13, 108.64, 109.1, 109.47, 105.85, 106.58, 104.07, 103.57, 102.33, 103.2, 105.58, 106.4, 109.01, 109.14, 107.32, 107.45, 106.68, 108.46, 108.41, 111.02, 112.25, 109.6, 108.96, 105.62, 105.21, 102.97, 98.72, 100.59, 99.15, 98.13, 97.99, 97.85, 97.9, 99.9, 102.59, 102.87, 104.27, 106.63, 107.24, 105.15, 105.94, 104.54, 104.22, 108.49, 106.59, 106.45, 106.77, 105.43, 105.57, 104.64, 106.12, 103.43, 102.73, 101.15, 100.92, 103.85, 102.64, 102.27, 101.99, 102.31, 104.27, 108.35, 107.15, 106.54, 104.4, 103.85, 103.89, 104.73, 105.33, 102.41, 98.63, 100.21, 103.29, 103.24, 103.38]}, "FEZ": {"ret": -1.91, "level": 62.6, "t0": 1767364200, "t1": 1798727400, "tr": true, "stale": true, "spark": [100.0, 100.58, 102.31, 101.59, 100.96, 102.97, 103.2, 102.62, 103.26, 104.64, 103.82, 105.09, 106.07, 101.81, 97.45, 97.63, 94.69, 94.55, 94.5, 92.63, 95.11, 96.32, 100.77, 102.85, 103.59, 101.03, 100.52, 101.07, 100.74, 102.77, 101.62, 100.93, 103.4, 104.49, 104.08, 104.83, 103.71, 105.68, 106.08, 104.84, 104.48, 105.71, 106.83, 105.99, 106.5, 104.59, 104.6, 106.16, 108.62, 110.89, 111.62, 112.15, 111.06, 111.72, 111.58, 110.28, 109.9, 108.53, 107.23, 107.23, 107.64, 107.05, 104.96, 104.07, 102.25, 102.56, 102.68, 103.1, 100.98, 103.0, 101.7, 101.4, 105.26, 103.0, 98.57, 98.38, 98.71, 100.02, 100.24, 97.07, 95.01, 98.1, 100.17, 99.03, 98.09]}, "INDA": {"ret": -6.36, "level": 51.09, "t0": 1767364200, "t1": 1798727400, "tr": true, "stale": true, "spark": [100.0, 99.34, 97.87, 97.54, 94.48, 94.28, 94.59, 97.42, 97.65, 98.11, 97.64, 97.91, 96.66, 93.38, 92.32, 91.51, 88.09, 87.46, 87.3, 85.43, 85.85, 86.6, 89.94, 91.09, 93.99, 91.61, 90.51, 90.58, 90.1, 91.35, 87.94, 87.68, 88.03, 88.98, 87.96, 88.01, 87.13, 88.58, 89.92, 89.94, 90.84, 90.19, 90.41, 90.36, 89.3, 88.98, 87.3, 90.51, 91.28, 92.21, 91.9, 91.61, 90.51, 90.98, 91.18, 91.09, 91.5, 89.2, 88.76, 87.99, 88.51, 87.72, 85.56, 85.36, 83.5, 86.58, 87.35, 86.64, 85.39, 86.9, 89.26, 93.27, 94.56, 94.5, 95.33, 96.66, 97.93, 96.26, 97.56, 97.71, 96.77, 96.48, 95.2, 93.71, 93.64]}, "MCHI": {"ret": -22.43, "level": 47.33, "t0": 1767364200, "t1": 1798727400, "tr": true, "stale": true, "spark": [100.0, 99.42, 103.25, 102.17, 100.4, 100.67, 103.2, 98.12, 99.08, 99.5, 97.38, 98.02, 97.48, 94.01, 90.26, 94.31, 92.83, 91.95, 89.32, 88.43, 90.26, 89.7, 91.92, 93.22, 95.26, 93.67, 91.77, 92.5, 91.93, 93.7, 96.06, 90.55, 89.91, 89.11, 89.01, 89.54, 87.24, 88.09, 85.72, 83.79, 81.64, 83.34, 83.75, 85.93, 87.58, 87.47, 86.28, 88.0, 90.25, 90.59, 92.07, 88.02, 88.79, 90.02, 89.12, 88.5, 87.93, 86.27, 86.24, 85.18, 87.74, 85.1, 84.41, 84.55, 83.07, 84.33, 82.81, 80.95, 79.44, 79.18, 79.9, 83.92, 81.98, 79.33, 76.05, 75.38, 77.23, 76.13, 76.44, 76.69, 75.19, 76.63, 78.01, 76.83, 77.57]}, "EWC": {"ret": 6.85, "level": 57.17, "t0": 1767364200, "t1": 1798727400, "tr": true, "stale": true, "spark": [100.0, 99.67, 101.66, 101.9, 101.53, 102.77, 104.32, 101.2, 101.51, 104.41, 103.08, 105.48, 106.27, 107.33, 105.02, 104.63, 101.55, 101.14, 100.06, 99.11, 101.11, 102.4, 104.15, 106.48, 107.99, 107.01, 106.99, 108.14, 106.48, 107.2, 106.55, 106.22, 108.1, 107.51, 108.34, 109.65, 107.09, 108.43, 107.89, 106.92, 107.16, 106.92, 108.2, 108.74, 110.3, 108.68, 109.05, 110.95, 110.11, 112.69, 114.02, 115.14, 114.17, 115.62, 115.38, 113.89, 115.82, 113.08, 112.17, 112.0, 112.65, 110.48, 108.24, 108.98, 108.13, 111.08, 112.32, 113.69, 112.84, 114.08, 111.63, 111.13, 112.13, 109.87, 104.29, 104.57, 106.85, 108.68, 108.89, 105.68, 103.62, 106.46, 108.57, 107.62, 106.85]}, "ENZL": {"ret": 0.19, "level": 44.65, "t0": 1767364200, "t1": 1798727400, "tr": true, "stale": true, "spark": [100.0, 101.83, 101.39, 100.35, 101.41, 103.08, 103.87, 103.89, 104.68, 105.34, 98.77, 100.81, 103.72, 103.63, 101.3, 98.92, 96.53, 97.36, 96.86, 93.82, 93.8, 93.51, 98.35, 98.64, 98.02, 97.29, 96.59, 98.13, 98.22, 101.08, 99.69, 96.83, 97.73, 101.17, 102.07, 99.74, 99.1, 101.17, 99.63, 98.07, 98.41, 99.32, 100.87, 102.96, 103.42, 103.71, 102.69, 104.47, 103.96, 106.04, 105.51, 104.91, 104.58, 108.15, 107.78, 106.84, 106.29, 103.49, 100.8, 101.51, 102.78, 100.89, 100.09, 98.96, 98.61, 99.72, 99.92, 100.71, 100.27, 98.87, 98.81, 100.25, 101.69, 100.16, 99.83, 98.49, 98.16, 98.05, 98.03, 98.07, 97.44, 99.98, 102.13, 101.17, 100.19]}};
+  var cache={}; try{cache=JSON.parse(localStorage.getItem('mt_fin')||'{}');}catch(e){}
+  var loaded=false;
+  function verdict(r){return r>10?['good','● GOOD YEAR']:r>=-5?['neutral','● NEUTRAL YEAR']:['bad','● BAD YEAR'];}
+  function fmtDate(t){return new Date(t*1000).toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'});}
+  function render(){
+    var grid=document.getElementById('fingrid'); if(!grid)return;
+    var counts={good:0,neutral:0,bad:0}, html='';
+    MARKETS.forEach(function(m){
+      var d=cache[m[2]]||SEED[m[2]];
+      if(!d){html+='<div class="fin-card"><h3>'+m[0]+'</h3><div class="proxy">'+m[1]+' · via '+m[3]+'</div><div class="fin-meta">Loading…</div></div>';return;}
+      var v=verdict(d.ret); counts[v[0]]++;
+      var col=d.ret>=0?'var(--green)':'var(--red)';
+      var ten=10000*(1+d.ret/100);
+      html+='<div class="fin-card"><h3>'+m[0]+'</h3><div class="proxy">'+m[1]+' · via '+m[3]+'</div>'
+       +'<div class="fin-ret" style="color:'+col+'">'+(d.ret>=0?'+':'')+d.ret.toFixed(1)+'%</div>'
+       +'<span class="fin-badge '+v[0]+'">'+v[1]+'</span>'
+       +'<div class="fin-bar"><i style="background:'+col+';'+(d.ret>=0?'left:50%;width:'+Math.min(50,d.ret*1.6)+'%':'left:'+(50-Math.min(50,-d.ret*1.6))+'%;width:'+Math.min(50,-d.ret*1.6)+'%')+'"></i></div>'
+       +'<canvas data-spark="'+m[2]+'" width="560" height="112"></canvas>'
+       +'<div class="fin-meta"><b>$10,000 a year ago → $'+Math.round(ten).toLocaleString('en-AU')+'</b> (dividends reinvested)<br>'
+       +'Level: <b>'+m[4]+d.level.toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2})+'</b> · '+(d.tr?'Total return (dividends reinvested)':'<b>Price return only</b> — dividend data unavailable')+'<br>'
+       +fmtDate(d.t0)+' → '+fmtDate(d.t1)+(d.stale?' · <i>last-known, feed refreshing</i>':'')+'</div></div>';
+    });
+    grid.innerHTML=html;
+    document.getElementById('finsum').innerHTML=
+      '<div><b style="color:var(--green)">'+counts.good+'</b>good years<br><span style="color:var(--dim)">better than +10%</span></div>'
+     +'<div><b style="color:var(--amber2)">'+counts.neutral+'</b>neutral years<br><span style="color:var(--dim)">−5% to +10%</span></div>'
+     +'<div><b style="color:var(--red)">'+counts.bad+'</b>bad years<br><span style="color:var(--dim)">worse than −5%</span></div>';
+    MARKETS.forEach(function(m){
+      var d=cache[m[2]]||SEED[m[2]]; var cv=grid.querySelector('[data-spark="'+m[2]+'"]');
+      if(!d||!cv||!d.spark||d.spark.length<2)return;
+      var ctx=cv.getContext('2d'),W=cv.width,H=cv.height,pts=d.spark;
+      var lo=Math.min.apply(null,pts),hi=Math.max.apply(null,pts),rg=(hi-lo)||1;
+      ctx.clearRect(0,0,W,H);ctx.lineWidth=3;
+      ctx.strokeStyle=document.body.classList.contains('client')?(d.ret>=0?'#177245':'#b42318'):(d.ret>=0?'#00e676':'#ff3b30');
+      ctx.beginPath();
+      pts.forEach(function(p,i){var x=i/(pts.length-1)*W,y=H-6-((p-lo)/rg)*(H-12);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+      ctx.stroke();
+    });
+  }
+  function fetchOne(sym,tries){
+    var url='https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(sym)+'?range=1y&interval=1d&events=div';
+    return fetchYahoo(url,tries||2).then(function(d){
+      var r=d&&d.chart&&d.chart.result&&d.chart.result[0]; if(!r)throw new Error('no data');
+      var ts=r.timestamp||[],adj=(r.indicators.adjclose&&r.indicators.adjclose[0].adjclose)||[],
+          close=r.indicators.quote[0].close||[],pairs=[];
+      ts.forEach(function(t,i){if(adj[i]&&close[i])pairs.push([t,adj[i],close[i]]);});
+      if(pairs.length<50)throw new Error('short series');
+      var step=Math.ceil(pairs.length/80),spark=[];
+      pairs.forEach(function(p,i){if(i%step===0||i===pairs.length-1)spark.push(p[1]/pairs[0][1]*100);});
+      return {ret:(pairs[pairs.length-1][1]/pairs[0][1]-1)*100,level:pairs[pairs.length-1][2],
+              t0:pairs[0][0],t1:pairs[pairs.length-1][0],tr:true,spark:spark};
+    });
+  }
+  window.loadFin=function(){
+    render();
+    if(loaded)return; loaded=true;
+    var done=0,ok=0;
+    MARKETS.forEach(function(m){
+      fetchOne(m[2]).then(function(d){cache[m[2]]=d;ok++;})
+      .catch(function(){ if(cache[m[2]])cache[m[2]].stale=true; })
+      .then(function(){done++;render();
+        try{localStorage.setItem('mt_fin',JSON.stringify(cache));}catch(e){}
+        if(done===MARKETS.length){
+          document.getElementById('finstatus').textContent=ok===MARKETS.length
+            ?'Live total-return data loaded just now (Yahoo Finance, dividend-adjusted).'
+            :'Loaded '+ok+' of '+MARKETS.length+' markets live; the rest show last-known values from 1 Jan 2027 — refresh to retry.';
+        }});
+    });
+  };
+  /* client mode */
+  var btn=document.getElementById('clientbtn');
+  function setClient(on,save){
+    document.body.classList.toggle('client',on);
+    if(btn)btn.classList.toggle('on',on);
+    if(save)try{localStorage.setItem('mt_client',on?'1':'0');}catch(e){}
+    render();
+  }
+  var want=/[?&]client=1/.test(location.search)||location.hash==='#client';
+  if(!want){try{want=localStorage.getItem('mt_client')==='1';}catch(e){}}
+  if(want)setClient(true,false);
+  if(btn)btn.addEventListener('click',function(){setClient(!document.body.classList.contains('client'),true);});
+  render();
 })();
 </script>
 </body>

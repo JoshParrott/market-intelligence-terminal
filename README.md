@@ -27,3 +27,11 @@ Open `index.html` in a browser, or serve the folder with any static server. Note
 ## Legislation view
 
 Persistent left sidebar: Markets, Legislation, Watchlist, News. Legislation is a static snapshot last checked 1 Jan 2027 (Centrelink, property, super, tax, advice), featuring post-Budget CGT/negative-gearing reforms with amendment history. Verify stages at aph.gov.au before advising; refresh monthly or after each sitting week.
+
+## Macro, Financial Markets and Client mode
+
+Sidebar: Markets, Legislation, Macro, Financial Markets, Watchlist, News, plus a Client mode toggle.
+
+- **Macro** (`#macro`) — Australia financial-health dial (illustrative composite, 48/100 Mixed at 1 Jan 2027, components and weights shown on the page), central bank cash rates, Australian economic indicators and upcoming data/meetings. Verified snapshot last checked 1 Jan 2027; refresh after ABS releases and central bank meetings.
+- **Financial Markets** (`#financial-markets`) — good/neutral/bad verdict for each major share market's last 12 months using **total return (dividends reinvested)** via index-ETF proxies (IOZ for the S&P/ASX 200, SPY, QQQ, EWU, EWJ, EWH, FEZ, INDA, MCHI, EWC, ENZL) from Yahoo Finance dividend-adjusted history, with a dated 1 Jan 2027 seed shown if the feed is unavailable. Thresholds: good > +10%, neutral −5% to +10%, bad < −5%. Overseas returns are in USD terms.
+- **Client mode** — tap "Client mode" in the sidebar or open `?client=1` (persists in localStorage). Clean light adviser-software styling with large plain-English type for screen-sharing; same data, general-information-only wording shown.
