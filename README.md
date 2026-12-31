@@ -1,1 +1,25 @@
-# market-intelligence-terminal
+# Market Terminal
+
+A Bloomberg-style market terminal for the browser — black, amber, monospace, dense panels, ticker tape and a command line. Built as a single static `index.html` (no build step), published with GitHub Pages.
+
+**Live:** https://quietwombat.github.io/market-intelligence-terminal/
+
+## Features
+
+- **Command line** — type a ticker + Enter to chart it (`CBA`, `BHP`, `SPX`, `GOLD`, `BTC`, `HELP` for commands). Press `/` to jump to it. `ADD <ticker>` / `REMOVE <ticker>` manage the watchlist.
+- **Panels** — world clocks with exchange open/closed status (ASX, TSE, HKEX, LSE, NYSE), major indices (ASX 200, All Ords, S&P 500, Nasdaq, Dow, FTSE 100, Nikkei, Hang Seng, Euro Stoxx 50), ASX big names, editable watchlist (persists in `localStorage`), FX (AUD crosses, EUR/USD, USD/JPY, USD index), commodities (gold, silver, WTI, Brent, iron ore 62% Fe, copper, nat gas), crypto (BTC, ETH, SOL, XRP, ADA, DOGE in USD + AUD), AU/US bond yields, top movers, ASX heatmap, currency converter, and business news headlines.
+- **Chart** — canvas line/area chart with volume bars, crosshair, 1D–5Y ranges, period high/low, 52-week range, and P/E, dividend yield, market cap and beta where the feed provides them.
+- **Refresh** — every 60 seconds while the tab is visible; last-known values are cached and shown dimmed if a feed fails, never replaced with invented numbers.
+
+## Data sources and limits
+
+- **Quotes and charts: CNBC** quote/bars endpoints (free, no API key, CORS-enabled). Data is **delayed** — ASX quotes are not real-time, and outside ASX hours the last close is shown (day change may be unavailable until the next session). Yahoo Finance is used only as a chart fallback via a CORS proxy.
+- **Crypto: CoinGecko** public API.
+- **News: ABC Business / BBC Business** RSS via rss2json (rate-limited; headlines are cached between fetches).
+- Iron ore is the 62% Fe CFR China futures reference and only updates on trading days.
+- Exchange open/closed badges use regular session hours only — public holidays are not shown.
+- Prices are indicative only and **not financial advice**. Verify before acting.
+
+## Run locally
+
+Open `index.html` in a browser, or serve the folder with any static server. Note some feeds check the browser user-agent/origin, so a local `file://` open may behave differently from the hosted page.
