@@ -169,7 +169,7 @@ body.macroview main{display:none}
 .macro-table td{padding:7px 9px;border-bottom:1px solid var(--line);color:var(--text);vertical-align:top}
 .macro-table tr:hover td{background:#171106}
 .macro-table .rate{color:var(--white);font-weight:700;font-size:15px;white-space:nowrap}
-.up{color:var(--red);font-weight:700}.hold{color:var(--dim);font-weight:700}
+.macro-table .up{color:var(--red);font-weight:700}.macro-table .hold{color:var(--dim);font-weight:700}
 .macro-wrap{overflow-x:auto}
 .ind-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:6px}
 @media(max-width:480px){.ind-grid{grid-template-columns:1fr}}
@@ -282,6 +282,86 @@ body.client .rev-card h3{color:#102a43;font-size:19px}
 .timeline div{margin:0 0 12px}
 .timeline b{color:var(--amber2)}
 body.client .timeline b{color:#14508c}
+
+/* ---------- glitch fixes 1 Jan 2027: client-mode colours + phone overflow ---------- */
+html,body{overflow-x:clip}
+img,svg,canvas{max-width:100%}
+main>*{min-width:0}
+.panel .body{overflow-x:auto;-webkit-overflow-scrolling:touch}
+a{overflow-wrap:anywhere}
+.leg-card,.ind-card,.fin-card,.rev-card,.leg-head,.fin-sum div{min-width:0;overflow-wrap:break-word}
+.leg-grid{grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr))}
+.ind-grid{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
+.fin-grid,.rev-grid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.macro-table th,.macro-table td{white-space:normal}
+.macro-wrap{max-width:100%}
+#aus-dial>div{min-width:0!important}
+#aus-dial svg{height:auto}
+.stage{white-space:normal;line-height:1.4}
+.leg-head h1{overflow-wrap:break-word}
+#cmdwrap{min-width:0}
+.conv input,.conv select{max-width:100%}
+.clock{flex-wrap:wrap;gap:2px 8px}
+.newsitem,.timeline div{overflow-wrap:break-word}
+.fin-sum div{flex:1 1 130px}
+#charthead{min-width:0}
+#charttitle{overflow-wrap:break-word}
+.mode-switch{max-width:100%}
+/* client mode: elements that kept adviser dark colours */
+body.client .hbtn{background:#14508c;color:#fff;border-color:#14508c}
+body.client .hbtn:hover{background:#0f3d68;color:#fff}
+body.client .rbtn{background:#fff;color:#5b6b7a;border-color:#b9c6d4}
+body.client .rbtn.on{background:#14508c;color:#fff}
+body.client #wlinput,body.client .conv input,body.client .conv select{background:#fff;color:#10222f;border-color:#b9c6d4}
+body.client input::placeholder{color:#8496a6}
+body.client #chart{background:#fff;border:1px solid var(--line);border-radius:8px}
+body.client td{border-bottom-color:#e3eaf1}
+body.client tr.q:hover td{background:#eef4fa}
+body.client tr.sel td{background:#dbe9f5}
+body.client .hint,body.client .unavail{color:#5b6b7a}
+body.client #help{background:#fff;color:var(--text)}
+body.client kbd{background:#eef2f6;color:#14508c;border-color:#b9c6d4}
+body.client .rm{color:#b42318}
+body.client .tile{border-color:#fff}
+body.client .badge.closed{border-color:#e5a49e}
+body.client .clock,body.client .newsitem{border-bottom-color:#e3eaf1}
+body.client .fin-badge.good{color:#177245;border-color:#7fc49c}
+body.client .fin-badge.bad{color:#b42318;border-color:#e5a49e}
+body.client .tag{background:#eef4fa}
+body.client .leg-card.featured{background:#f7fbff}
+body.client .ind-val small{font-size:14px;color:var(--dim)}
+body.client #dial-needle{stroke:#102a43}
+body.client #aus-dial svg text[fill="#ffb000"]{fill:#8a5a00}
+body.client #aus-dial svg text[fill="#00e676"]{fill:#177245}
+body.client #aus-dial svg text[fill="#7ac74f"]{fill:#3f7a1e}
+body.client #aus-dial svg text[fill="#ff3b30"]{fill:#b42318}
+body.client .newsitem a:hover{color:#14508c}
+body.client ::selection{background:#14508c;color:#fff}
+body.client .flash-up{animation-name:fuc}body.client .flash-dn{animation-name:fdc}
+@keyframes fuc{0%{background:#d9efe2}100%{background:transparent}}
+@keyframes fdc{0%{background:#f9dcd8}100%{background:transparent}}
+/* phone widths: nothing off-page, switch never overlaps titles */
+@media(max-width:640px){
+  td,th{white-space:normal;padding:3px 3px}
+  table{font-size:11.5px}
+  .macro-table{font-size:11.5px}
+  .macro-table td,.macro-table th{padding:6px 6px}
+  .macro-table .rate{font-size:13px}
+  .panel>h2{flex-wrap:wrap;gap:2px 8px}
+  #statusline{white-space:normal}
+  .logo{white-space:normal}
+  .rbtns{margin-left:0}
+  #heat{grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}
+  .leg-head .mode-switch{float:none;display:inline-flex;margin:0 0 8px}
+  .leg-head h1{font-size:17px}
+  body.client{font-size:15px}
+  body.client .leg-head h1{font-size:24px}
+  body.client .leg-head,body.client .leg-card,body.client .ind-card,body.client .fin-card,body.client .fin-sum div,body.client .panel,body.client .rev-card{padding:14px}
+  body.client .fin-ret{font-size:36px}
+  body.client .ind-val{font-size:28px}
+  .conv input{width:min(110px,38vw)}
+  #dial-verdict{letter-spacing:1px}
+}
 </style>
 </head>
 <body>
@@ -846,10 +926,10 @@ function renderTables(){
   Object.values(quotes).forEach(q=>{ if(q) q.flash=""; });
 }
 function heatColor(p){
-  if(p==null) return "#222";
+  if(p==null) return "#4a4a42";
   const a = Math.min(1, Math.abs(p)/2.5);
-  return p>=0 ? `rgba(0,${Math.round(90+120*a)},60,${0.35+0.65*a})`
-              : `rgba(${Math.round(120+120*a)},20,20,${0.35+0.65*a})`;
+  return p>=0 ? `rgb(0,${Math.round(80+70*a)},52)`
+              : `rgb(${Math.round(130+90*a)},26,22)`;
 }
 function renderHeat(){
   $("heat").innerHTML = DEFS.asx.map(([s,n])=>{
@@ -1027,7 +1107,11 @@ function drawChart(){
   const W = cv.clientWidth||900, H = 300;
   cv.width = W*dpr; cv.height = H*dpr;
   const ctx = cv.getContext("2d"); ctx.scale(dpr,dpr);
-  ctx.fillStyle = "#030302"; ctx.fillRect(0,0,W,H);
+  const clientMode = document.body.classList.contains("client");
+  const cBg = clientMode?"#ffffff":"#030302", cGrid = clientMode?"#d7dee6":"#2a2110",
+        cLab = clientMode?"#5b6b7a":"#9a8a63", cMark = clientMode?"#14508c":"#ffb000",
+        cCrossLab = clientMode?"#10222f":"#fff6e0";
+  ctx.fillStyle = cBg; ctx.fillRect(0,0,W,H);
   const padL=8, padR=64, padT=12, padB=22, volH = pts.some(p=>p.v)?42:0;
   const plotW = W-padL-padR, plotH = H-padT-padB-volH;
   let min = lo, max = hi; if(max===min){ max+=1; min-=1; }
@@ -1038,11 +1122,11 @@ function drawChart(){
   // gridlines + y labels
   for(let g=0; g<=4; g++){
     const v = min+(max-min)*g/4, y = Y(v);
-    ctx.strokeStyle = "#2a2110"; ctx.beginPath(); ctx.moveTo(padL,y); ctx.lineTo(padL+plotW,y); ctx.stroke();
-    ctx.fillStyle = "#9a8a63"; ctx.fillText(fmt(v), padL+plotW+6, y+3);
+    ctx.strokeStyle = cGrid; ctx.beginPath(); ctx.moveTo(padL,y); ctx.lineTo(padL+plotW,y); ctx.stroke();
+    ctx.fillStyle = cLab; ctx.fillText(fmt(v), padL+plotW+6, y+3);
   }
   // x labels
-  ctx.fillStyle = "#9a8a63";
+  ctx.fillStyle = cLab;
   [0, Math.floor(pts.length/2), pts.length-1].forEach(i=>{
     const d = new Date(pts[i].t*1000);
     const lab = selRange==="1d" ? d.toLocaleTimeString("en-AU",{hour:"2-digit",minute:"2-digit"}) : fdate(d);
@@ -1055,20 +1139,20 @@ function drawChart(){
     pts.forEach((p,i)=>{
       if(!p.v) return;
       const prev = i? pts[i-1].c : p.c;
-      ctx.fillStyle = p.c>=prev ? "rgba(0,230,118,.35)" : "rgba(255,59,48,.35)";
+      ctx.fillStyle = p.c>=prev ? (clientMode?"rgba(23,114,69,.45)":"rgba(0,230,118,.35)") : (clientMode?"rgba(180,35,24,.45)":"rgba(255,59,48,.35)");
       const h = volH*(p.v/vmax);
       ctx.fillRect(X(i)-bw/2, padT+plotH+volH-h, bw, h);
     });
   }
   // area + line
-  const col = chg>=0 ? "#00e676" : "#ff3b30";
+  const col = chg>=0 ? (clientMode?"#177245":"#00e676") : (clientMode?"#b42318":"#ff3b30");
   ctx.beginPath();
   pts.forEach((p,i)=> i? ctx.lineTo(X(i),Y(p.c)) : ctx.moveTo(X(i),Y(p.c)));
   ctx.strokeStyle = col; ctx.lineWidth = 1.6; ctx.stroke();
   ctx.lineTo(X(pts.length-1), padT+plotH); ctx.lineTo(X(0), padT+plotH); ctx.closePath();
-  ctx.fillStyle = chg>=0 ? "rgba(0,230,118,.10)" : "rgba(255,59,48,.10)"; ctx.fill();
+  ctx.fillStyle = chg>=0 ? (clientMode?"rgba(23,114,69,.12)":"rgba(0,230,118,.10)") : (clientMode?"rgba(180,35,24,.12)":"rgba(255,59,48,.10)"); ctx.fill();
   // last price marker
-  ctx.fillStyle = "#ffb000";
+  ctx.fillStyle = cMark;
   ctx.beginPath(); ctx.arc(X(pts.length-1), Y(last), 3, 0, 7); ctx.fill();
   ctx.fillText(fmt(last), padL+plotW+6, Y(last)-6);
   // crosshair
@@ -1078,9 +1162,9 @@ function drawChart(){
     if(i<0||i>=pts.length) return;
     drawChartBaseOnly();
     const p = pts[i];
-    ctx.strokeStyle = "#ffb000"; ctx.setLineDash([3,3]);
+    ctx.strokeStyle = cMark; ctx.setLineDash([3,3]);
     ctx.beginPath(); ctx.moveTo(X(i),padT); ctx.lineTo(X(i),padT+plotH); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = "#fff6e0";
+    ctx.fillStyle = cCrossLab;
     const d = new Date(p.t*1000);
     const lab = `${selRange==="1d"?d.toLocaleTimeString("en-AU",{hour:"2-digit",minute:"2-digit"}):fdate(d)}  ${fmt(p.c)}`;
     ctx.fillText(lab, Math.min(X(i)+6, W-padR-110), padT+10);
@@ -1325,6 +1409,7 @@ init();
     });
     if(save)try{localStorage.setItem('mt_client',on?'1':'0');}catch(e){}
     render();
+    if(window.drawChart)try{drawChart();}catch(e){}
   }
   var want=/[?&]client=1/.test(location.search)||location.hash==='#client';
   if(!want){try{want=localStorage.getItem('mt_client')==='1';}catch(e){}}
