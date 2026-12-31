@@ -118,9 +118,59 @@ footer b{color:var(--amber2)}
 #help.open{display:block}
 #help code{color:var(--amber2)}
 kbd{background:#1a1405;border:1px solid var(--line2);padding:0 4px;color:var(--amber2)}
+
+/* ---------- sidebar ---------- */
+body{padding-left:152px}
+#sidebar{position:fixed;left:0;top:0;bottom:0;width:152px;background:#070604;border-right:2px solid var(--amber);padding:10px 0;z-index:50;display:flex;flex-direction:column;gap:2px}
+#sidebar .side-logo{color:var(--amber);font-weight:700;letter-spacing:2px;padding:2px 12px 10px;font-size:13px}
+#sidebar .side-logo small{display:block;color:var(--dim);letter-spacing:2px;font-size:8px;font-weight:400}
+.sidebtn{background:none;border:0;border-left:3px solid transparent;color:var(--dim);text-align:left;padding:9px 12px;cursor:pointer;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.sidebtn:hover{color:var(--amber2);background:#171106}
+.sidebtn.on{color:#000;background:var(--amber);font-weight:700}
+#sidebar .side-foot{margin-top:auto;padding:8px 12px;color:#6b5c33;font-size:9px;line-height:1.5}
+@media(max-width:760px){body{padding-left:52px}#sidebar{width:52px}#sidebar .side-logo small,#sidebar .side-foot,.sidebtn span{display:none}.sidebtn{text-align:center;padding:10px 2px;font-size:15px}#sidebar .side-logo{padding:2px 4px 8px;text-align:center}}
+/* ---------- legislation ---------- */
+#legislation{display:none;max-width:1900px;margin:0 auto;padding:6px}
+#legislation.open{display:block}
+body.legview main{display:none}
+.leg-head{border:1px solid var(--line);background:var(--panel);padding:10px 12px;margin-bottom:6px}
+.leg-head h1{color:var(--amber);font-size:20px;letter-spacing:2px}
+.leg-head p{color:var(--dim);margin-top:4px;max-width:110ch}
+.leg-filters{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 2px}
+.fbtn{background:#000;color:var(--dim);border:1px solid var(--line2);padding:4px 10px;cursor:pointer;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.fbtn.on{background:var(--amber);color:#000;font-weight:700}
+.leg-sec{color:var(--amber);letter-spacing:2px;font-size:13px;margin:14px 2px 6px;border-bottom:1px solid var(--line2);padding-bottom:4px}
+.leg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:6px}
+@media(max-width:480px){.leg-grid{grid-template-columns:1fr}}
+.leg-card{background:var(--panel);border:1px solid var(--line);padding:9px 11px}
+.leg-card.featured{border:2px solid var(--amber);grid-column:1/-1;background:#0d0a02}
+.leg-card h3{color:var(--white);font-size:14px;line-height:1.3}
+.tags{margin:5px 0;display:flex;flex-wrap:wrap;gap:4px}
+.tag{font-size:9px;letter-spacing:1px;padding:1px 6px;border:1px solid var(--line2);color:var(--amber2);text-transform:uppercase}
+.stage{display:inline-block;font-size:10px;letter-spacing:1px;padding:2px 7px;font-weight:700;text-transform:uppercase;margin:2px 0 6px}
+.stage.before{background:#3a2a00;color:var(--amber2);border:1px solid var(--amber)}
+.stage.law{background:#063d22;color:var(--green);border:1px solid var(--green)}
+.stage.draft{background:#2a1a3a;color:#c9a7ff;border:1px solid #7a4fd0}
+.leg-card p{color:var(--text);margin:4px 0}
+.leg-card .why{color:var(--dim)}
+.leg-card .why b,.leg-card .amend b{color:var(--orange)}
+.leg-card .amend{border-left:3px solid var(--orange);padding-left:8px;color:var(--dim)}
+.leg-card .dates{color:var(--cyan);font-size:11px}
+.leg-card .src{font-size:11px;margin-top:5px}
+.leg-timeline{margin:6px 0 6px 16px;color:var(--dim)}
+.leg-timeline li{margin:3px 0}
+.leg-timeline b{color:var(--amber2)}
 </style>
 </head>
 <body>
+<nav id="sidebar" aria-label="Main menu">
+  <div class="side-logo">MT<small>TERMINAL</small></div>
+  <button class="sidebtn on" data-view="markets" title="Markets">▦<span> Markets</span></button>
+  <button class="sidebtn" data-view="legislation" title="Legislation">§<span> Legislation</span></button>
+  <button class="sidebtn" data-view="watchlist" title="Watchlist">★<span> Watchlist</span></button>
+  <button class="sidebtn" data-view="news" title="News">☰<span> News</span></button>
+  <div class="side-foot">Delayed data.<br>Not financial advice.<br>Legislation checked 1 Jan 2027.</div>
+</nav>
 <header>
   <div class="logo">MARKET<span>TERMINAL</span><small>ASX · GLOBAL · FX · COMMODITIES · CRYPTO</small></div>
   <form id="cmdwrap" autocomplete="off">
@@ -175,7 +225,7 @@ kbd{background:#1a1405;border:1px solid var(--line2);padding:0 4px;color:var(--a
   </section>
 
   <section class="panel c4">
-    <h2>MY WATCHLIST <span class="sub">saved on this device</span></h2>
+    <h2 id="watchlist-panel">MY WATCHLIST <span class="sub">saved on this device</span></h2>
     <div class="body">
       <table id="watchlist"></table>
       <form id="wledit" autocomplete="off">
@@ -230,10 +280,110 @@ kbd{background:#1a1405;border:1px solid var(--line2);padding:0 4px;color:var(--a
   </section>
 
   <section class="panel c12">
-    <h2>NEWS <span class="sub" id="newssrc">ABC Business / BBC Business via RSS</span></h2>
+    <h2 id="news-panel">NEWS <span class="sub" id="newssrc">ABC Business / BBC Business via RSS</span></h2>
     <div class="body" id="news"><span class="unavail">Loading headlines…</span></div>
   </section>
 </main>
+<section id="legislation" aria-label="Legislation">
+<div class="leg-head"><h1>§ LEGISLATION</h1>
+<p>Key Commonwealth legislation before Parliament or recently passed, filtered for a financial adviser with Centrelink and investment-property clients. <b style="color:var(--amber2)">Last checked 1 Jan 2027.</b> This is a static snapshot — stages change when Parliament sits (returns 2 Feb 2027); always verify at <a href="https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation" target="_blank" rel="noopener">aph.gov.au Bills</a> before advising. General information only, not financial advice.</p>
+<div class="leg-filters" id="legfilters">
+<button class="fbtn on" data-f="all">All</button><button class="fbtn" data-f="Centrelink">Centrelink</button><button class="fbtn" data-f="Property">Property</button><button class="fbtn" data-f="Super">Super</button><button class="fbtn" data-f="Tax">Tax</button><button class="fbtn" data-f="Advice">Advice</button>
+</div></div>
+<h2 class="leg-sec">★ FEATURED — CGT CHANGES</h2><div class="leg-grid"><article class="leg-card featured" data-sec="law" data-tags="Property Tax Centrelink">
+<h3>★ FEATURED: CGT discount &amp; negative gearing reforms (post-Budget)</h3><div class="tags"><span class="tag">Property</span><span class="tag">Tax</span><span class="tag">Centrelink</span></div>
+<span class="stage law">Law — assent 26 Jun 2026 · starts 1 Jul 2027</span>
+<p class="dates">Announced 12 May 2026 · Assent 26 Jun &amp; 2 Dec 2026 · Starts 1 Jul 2027</p><p>From 1 Jul 2027 the 50% CGT discount for individuals, trusts and partnerships is replaced by CPI cost-base indexation (assets held 12+ months) plus a 30% minimum tax on the post-reform portion of gains. New residential dwellings keep a choice of 50% discount or indexation. Negative gearing on established residential property bought after 7:30pm AEST 12 May 2026 is quarantined to residential income/gains from 1 Jul 2027; properties held at Budget night are grandfathered; new builds keep full negative gearing. Gains accrued to 30 Jun 2027 keep current treatment.</p><ul class="leg-timeline">
+<li><b>12 May 2026</b> — Announced in the 2026–27 Federal Budget: replace the 50% CGT discount (individuals, trusts, partnerships) with CPI cost-base indexation + 30% minimum tax on real gains; limit negative gearing to new builds. Cut-off 7:30pm AEST that night for grandfathering.</li>
+<li><b>25 Jun 2026</b> — Passed both Houses <b>with 33 Senate amendments</b> (30 Government + 3 Greens, Labor–Greens deal).</li>
+<li><b>26 Jun 2026</b> — Royal Assent: Tax Reform No. 1 Acts (Nos 49 &amp; 50 of 2026). <b>Core CGT/negative-gearing reform is law</b>, applying from 1 Jul 2027 to gains accruing after 30 Jun 2027.</li>
+<li><b>2 Dec 2026</b> — Tax Reform No. 3 Act assented: tranche-2 CGT clarifications (managed funds, super funds, foreign residents, testamentary trusts) + discretionary-trust minimum tax.</li>
+<li><b>30 Nov 2026 – 8 Jan 2027</b> — Further exposure draft (tranche 2 detail: roll-overs, deceased estates, partnerships, main-residence interaction, loss-quarantining vs means tests) out for consultation. <b>Draft only, not law.</b></li>
+<li><b>1 Jul 2027</b> — New CGT + negative-gearing rules start.</li></ul>
+<p class="why"><b>Why it matters:</b> Directly affects clients buying/selling investment property, sell/hold timing around 30 Jun 2027, trust ownership, and Centrelink means-test interactions still being drafted. Valuations/records at 30 Jun 2027 will matter.</p>
+<p class="amend"><b>Amendments / changes since first draft:</b> Yes — significant. Senate passed 33 amendments (30 Government, 3 Greens) including the SMSF residential LRBA ban (see below); tranche-2 clarifications followed in Tax Reform No. 3 (assent 2 Dec 2026); further detail is still exposure draft to 8 Jan 2027. Anything written before late June 2026 describes the proposal, not the final law.</p>
+<p class="src">Source: <a href="https://austax.tools/tax-insights/cgt-reform-legislated-what-passed-2026/" target="_blank" rel="noopener">AusTax final-law summary</a> · <a href="https://www.prattpartners.com.au/learning/federal-budget-2026-27-tax-reforms-status" target="_blank" rel="noopener">PRATT Partners status tracker</a> · <a href="https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation" target="_blank" rel="noopener">APH Bills</a></p></article></div>
+<h2 class="leg-sec">BEFORE PARLIAMENT / NOT YET LAW (5)</h2><div class="leg-grid"><article class="leg-card" data-sec="before" data-tags="Advice Super">
+<h3>Treasury Laws Amendment (Better Financial Frameworks and Other Measures) Bill 2026</h3><div class="tags"><span class="tag">Advice</span><span class="tag">Super</span></div>
+<span class="stage before">Before House of Reps — introduced 26 Nov 2026</span>
+<p class="dates">Introduced House 26 Nov 2026 · second reading moved same day</p><p>DBFO instalment: clarifies when super trustees may collectively charge members for personal (intra-fund) advice, via new regulation-making powers in SIS Act s99F. Also bankruptcy thresholds, DGR listings, crypto tax reporting, technical amendments. New adviser class, nudges and adviser-duty changes are NOT in this bill.</p>
+<p class="why"><b>Why it matters:</b> Shapes what advice funds can give/charge for vs what clients need a personal adviser for — retirement/pension advice topics may be prescribed.</p>
+<p class="amend"><b>Amendments / changes since first draft:</b> Bill largely follows Mar 2025 exposure draft; detail will sit in regulations not yet made. FSC opposed in current form (Dec 2026).</p>
+<p class="src">Source: <a href="https://www.mallesons.com/au/en/insights/latest-thinking/advice-through-superannuation-government-introduces-collective-charging-reforms.html" target="_blank" rel="noopener">King &amp; Wood Mallesons</a> · <a href="https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_before_Parliament?ps=10&sr=1&st=1" target="_blank" rel="noopener">APH Bills before Parliament</a></p></article><article class="leg-card" data-sec="before" data-tags="Tax Property">
+<h3>Treasury Laws Amendment (Tax Reform No. 4) Bill 2026</h3><div class="tags"><span class="tag">Tax</span><span class="tag">Property</span></div>
+<span class="stage before">Before Senate — committee report due 18 Mar 2027</span>
+<p class="dates">Introduced 27 Oct 2026 · passed House 29 Oct · Senate committee referral 26 Nov 2026 · submissions close 5 Feb 2027</p><p>Innovative Business CGT Concession (50% discount for eligible start-up investors/founders/employees, exempt from 30% CGT minimum tax), R&amp;D tax incentive changes, venture capital incentives, monthly PAYG instalments, EV FBT phase-in from 1 Apr 2027.</p>
+<p class="why"><b>Why it matters:</b> CGT concession carve-out matters for clients with start-up/employee shares; EV FBT timing is the urgent one.</p>
+<p class="amend"><b>Amendments / changes since first draft:</b> Referred to Senate Economics Committee on last sitting day 2026; extra exposure draft on IBCC detail released 30 Nov 2026 (consultation to 8 Jan 2027). Not law.</p>
+<p class="src">Source: <a href="https://www.bdo.com.au/en-au/insights/tax/articles/r-d-innovation-and-discretionary-trust-tax-reforms-further-consultation-underway" target="_blank" rel="noopener">BDO</a> · <a href="https://www.taxathand.com/article/42041/Australia/2026/Weekly-tax-round-up-30-November-2026" target="_blank" rel="noopener">Deloitte tax@hand</a></p></article><article class="leg-card" data-sec="before" data-tags="Property Tax Centrelink">
+<h3>CGT / negative gearing / trust tranche-2 exposure drafts</h3><div class="tags"><span class="tag">Property</span><span class="tag">Tax</span><span class="tag">Centrelink</span></div>
+<span class="stage draft">Exposure draft — consultation closes 8 Jan 2027</span>
+<p class="dates">Released 30 Nov 2026 · submissions close 8 Jan 2027</p><p>Further draft rules: CGT roll-overs incl. deceased estates, partnerships, main-residence exemption interaction with deemed sale at 1 Jul 2027, loss-quarantining vs means-tested income thresholds, trust election timing.</p>
+<p class="why"><b>Why it matters:</b> The means-test interaction is key for Centrelink clients with rental losses; main-residence detail affects downsizers.</p>
+<p class="amend"><b>Amendments / changes since first draft:</b> This IS the post-first-draft detail — proposed only, may change before introduction. Do not advise as law.</p>
+<p class="src">Source: <a href="https://trinitygroup.com.au/post/negative-gearing-cgt-changes-law/" target="_blank" rel="noopener">Trinity Group</a> · <a href="https://www.prattpartners.com.au/reform" target="_blank" rel="noopener">PRATT reform tracker</a></p></article><article class="leg-card" data-sec="before" data-tags="Super Advice">
+<h3>SMSF set-up safeguards &amp; $295 supervisory levy</h3><div class="tags"><span class="tag">Super</span><span class="tag">Advice</span></div>
+<span class="stage draft">Announced — not yet law, no bill/start date</span>
+<p class="dates">Announced 19 Aug 2026 · confirmed MYEFO 11 Dec 2026 · ATO: not yet law</p><p>ATO power to block rollovers into new SMSFs under fraud/abuse investigation, mandatory trustee education before registration, uniquely identifiable bank accounts, upfront written investment strategy, levy $259 → $295 paid from establishment.</p>
+<p class="why"><b>Why it matters:</b> New SMSF set-ups will get slower/more homework; warn clients not to budget $295 yet — current levy remains $259.</p>
+<p class="amend"><b>Amendments / changes since first draft:</b> No bill introduced as at Dec 2026; consultation continuing. Related draft: stopping family-violence perpetrators receiving victims’ death benefits, comments to 29 Jan 2027.</p>
+<p class="src">Source: <a href="https://aussietax.au/smsf-levy-rises-295/" target="_blank" rel="noopener">Aussie Tax (ATO/MYEFO)</a> · <a href="https://www.pbis.co/blog/smsf-tax-year-in-review-2026/" target="_blank" rel="noopener">PBIS year in review</a></p></article><article class="leg-card" data-sec="before" data-tags="Centrelink">
+<h3>Social Security Amendment (Responding to Robodebt) Bill 2025 [No. 2]</h3><div class="tags"><span class="tag">Centrelink</span></div>
+<span class="stage before">Before Senate — private senator’s bill</span>
+<p class="dates">Introduced Senate 26 Aug 2025 (Sen. Allman-Payne) · still before Senate</p><p>Would amend social security/family assistance/student law to implement Robodebt Royal Commission recommendations on debts and automated recovery.</p>
+<p class="why"><b>Why it matters:</b> Centrelink debt rules for clients with historic debts — but private bill, low passage prospects without Government support.</p>
+<p class="amend"><b>Amendments / changes since first draft:</b> House twin (Wilkie MP) was removed from Notice Paper 24 Mar 2026 and is not proceeding; Senate [No. 2] remains.</p>
+<p class="src">Source: <a href="https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7355" target="_blank" rel="noopener">APH bill page (House twin)</a></p></article></div>
+<h2 class="leg-sec">RECENTLY PASSED / COMMENCED (8)</h2><div class="leg-grid"><article class="leg-card" data-sec="law" data-tags="Tax Property">
+<h3>Discretionary trust 30% minimum tax (Tax Reform No. 3)</h3><div class="tags"><span class="tag">Tax</span><span class="tag">Property</span></div>
+<span class="stage law">Law — assent 2 Dec 2026 · applies 1 Jul 2028</span>
+<p class="dates">Senate passed with amendments 25 Nov 2026 · House agreed 26 Nov · assent 2 Dec 2026 (Acts 112–113)</p><p>30% minimum tax on net income of certain discretionary trusts from 2028–29; fixed/managed/charitable/super trusts excluded. Three-year CGT roll-over from 1 Jul 2027 to restructure out.</p>
+<p class="why"><b>Why it matters:</b> Family-trust property/business clients need restructure decisions well before 2028; roll-over window is the planning lever.</p>
+<p class="amend"><b>Amendments / changes since first draft:</b> Passed Senate with 6 Government amendments after Greens agreement; further exposure draft 30 Nov 2026 (extra election year etc.) is proposed only.</p>
+<p class="src">Source: <a href="https://au.andersen.com/december-2026-monthly-tax-update/" target="_blank" rel="noopener">Andersen Dec 2026 update</a></p></article><article class="leg-card" data-sec="law" data-tags="Super Tax">
+<h3>Division 296 — extra tax on super balances over $3m</h3><div class="tags"><span class="tag">Super</span><span class="tag">Tax</span></div>
+<span class="stage law">Law — assent 13 Mar 2026 · applies 1 Jul 2026</span>
+<p class="dates">Passed 10 Mar 2026 · assent 13 Mar 2026 · first year 2026–27 · LISTO rise 1 Jul 2027</p><p>Extra 15% on earnings attributable to balance $3m–$10m, further 10% above $10m; realised earnings only; thresholds CPI-indexed. LISTO threshold $37k→$45k, max $500→$810 from 1 Jul 2027.</p>
+<p class="why"><b>Why it matters:</b> SMSF/high-balance clients: 30 Jun 2027 balance is first test date; asset values/cost bases at 30 Jun 2026 feed calculations.</p>
+<p class="amend"><b>Amendments / changes since first draft:</b> Redesigned vs lapsed 2023 bill: unrealised-gains tax dropped, $10m tier + indexation added. ATO draft guidance comments close Jan–Feb 2027.</p>
+<p class="src">Source: <a href="https://www.aperio.com.au/insights/division-296-tax-super-over-3-million" target="_blank" rel="noopener">Aperio (checked 17 Dec 2026)</a> · <a href="https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/bd/bd2526/26bd048" target="_blank" rel="noopener">APH Bills Digest</a></p></article><article class="leg-card" data-sec="law" data-tags="Super">
+<h3>Payday Super</h3><div class="tags"><span class="tag">Super</span></div>
+<span class="stage law">In force — from 1 Jul 2026</span>
+<p class="dates">Act 2025 · commenced 1 Jul 2026 · first-year ATO compliance approach to 30 Jun 2027</p><p>Employers pay 12% SG on qualifying earnings each payday; fund must receive within 7 business days. Transitional relief (Tax Reform No. 3) disregards some June-2026-quarter contributions for 2026–27 concessional caps.</p>
+<p class="why"><b>Why it matters:</b> Employed clients see super land each pay; salary-sacrifice/cap planning in transition year needs care.</p>
+<p class="amend"><b>Amendments / changes since first draft:</b> Transitional cap relief added later via Tax Reform No. 3 (assent 2 Dec 2026).</p>
+<p class="src">Source: <a href="https://www.egu.au/insights/payday-super-what-changes-on-1-july-2026-and-what-employers-need-to-address" target="_blank" rel="noopener">EGU payday super guide</a></p></article><article class="leg-card" data-sec="law" data-tags="Super Property">
+<h3>SMSF ban on new residential-property LRBAs</h3><div class="tags"><span class="tag">Super</span><span class="tag">Property</span></div>
+<span class="stage law">Commenced 10 Aug 2026</span>
+<p class="dates">Greens amendment agreed 23 Jun 2026 · assent 26 Jun · commenced 10 Aug 2026</p><p>New limited recourse borrowing arrangements can only acquire business real property. Existing residential LRBAs grandfathered and can be refinanced; nothing must be sold.</p>
+<p class="why"><b>Why it matters:</b> Clients planning SMSF residential property with borrowing: that door closed Aug 2026; commercial property still possible.</p>
+<p class="amend"><b>Amendments / changes since first draft:</b> Not in original Budget bill — added by Senate amendment as price of Greens support for Tax Reform No. 1.</p>
+<p class="src">Source: <a href="https://wealthlab.com.au/smsf-rule-changes-2026/" target="_blank" rel="noopener">Wealthlab SMSF changes</a></p></article><article class="leg-card" data-sec="law" data-tags="Centrelink Tax">
+<h3>Private health insurance rebate — age uplift removed</h3><div class="tags"><span class="tag">Centrelink</span><span class="tag">Tax</span></div>
+<span class="stage law">Law — assent 2 Dec 2026 · starts 1 Apr 2027</span>
+<p class="dates">Introduced (No. 2) 15 Oct 2026 · passed 25 Nov · assent 2 Dec 2026 (Act 116)</p><p>From 1 Apr 2027 over-65s get under-65 rebate % for their income tier — UNLESS policy covers an Age Pension recipient, who keeps higher age-based rebate.</p>
+<p class="why"><b>Why it matters:</b> Self-funded retiree clients 65+ pay more from Apr 2027; part-pensioners protected — check pension status before cancelling cover.</p>
+<p class="amend"><b>Amendments / changes since first draft:</b> As introduced it removed uplift for everyone; House crossbench amendments 25 Nov 2026 added Age Pension carve-out.</p>
+<p class="src">Source: <a href="https://bpag.net.au/guides/private-health-insurance-rebate-changes" target="_blank" rel="noopener">BPAG rebate guide</a></p></article><article class="leg-card" data-sec="law" data-tags="Centrelink">
+<h3>Social Security Technical Changes No. 2 Act 2026</h3><div class="tags"><span class="tag">Centrelink</span></div>
+<span class="stage law">Law — assent 26 Nov 2026</span>
+<p class="dates">Assent 26 Nov 2026 (Act 107 of 2026)</p><p>Technical/administrative amendments across social security, family assistance and child support, incl. automated decision-making for advances and small-debt waiver threshold indexation ($260).</p>
+<p class="why"><b>Why it matters:</b> Mostly back-office, but debt-waiver and advance rules touch Centrelink clients directly.</p>
+<p class="amend"><b>Amendments / changes since first draft:</b> Government technical bill; no headline rate changes — rates move by indexation (below).</p>
+<p class="src">Source: <a href="https://au.andersen.com/december-2026-monthly-tax-update/" target="_blank" rel="noopener">Andersen Dec 2026 update</a></p></article><article class="leg-card" data-sec="law" data-tags="Centrelink">
+<h3>Age Pension indexation &amp; deeming rate rise</h3><div class="tags"><span class="tag">Centrelink</span></div>
+<span class="stage law">Commenced 20 Sep 2026 (indexation)</span>
+<p class="dates">From 20 Sep 2026 · next indexation 20 Mar 2027</p><p>Max Age Pension $1,237.70/fn single, $1,866 couple combined. Deeming rose to 1.75% (first $66,800 single / $110,600 couple) and 3.75% above. Income free area $226/fn single, $396 couple.</p>
+<p class="why"><b>Why it matters:</b> Part-pensioners with financial assets may have lost pension from deeming rise despite rate increase — recheck entitlements.</p>
+<p class="amend"><b>Amendments / changes since first draft:</b> Not a bill — scheduled indexation + ministerial deeming determination.</p>
+<p class="src">Source: <a href="https://retireecentral.co/tips/age-pension-rates/" target="_blank" rel="noopener">Retiree Central rates (checked Dec 2026)</a></p></article><article class="leg-card" data-sec="law" data-tags="Property">
+<h3>Foreign buyer ban on established homes (extended)</h3><div class="tags"><span class="tag">Property</span></div>
+<span class="stage law">In force — ban to 30 Jun 2029</span>
+<p class="dates">Ban 1 Apr 2025 – 30 Jun 2029 · extended in 2026–27 Budget</p><p>Foreign persons incl. temporary residents cannot buy established dwellings until 30 Jun 2029 (was 31 Mar 2027); new dwellings/vacant land still possible with FIRB approval. 5% Deposit Scheme (no income caps/places since Oct 2025) and Help to Buy shared equity run alongside.</p>
+<p class="why"><b>Why it matters:</b> Affects competition for established stock and first-home-buyer clients comparing schemes (cannot combine 5% Deposit + Help to Buy).</p>
+<p class="amend"><b>Amendments / changes since first draft:</b> Extension announced Budget May 2026; FIRB guidance updated Jul 2026.</p>
+<p class="src">Source: <a href="https://ministers.treasury.gov.au/ministers/clare-oneil-2025/media-releases/more-homes-and-fair-go-first-home-buyers" target="_blank" rel="noopener">Treasury Ministers release</a></p></article></div>
+</section>
 <footer>
   <b>DATA &amp; LIMITS:</b> Quotes and charts from <b>CNBC</b> (delayed — ASX quotes are not real-time, and outside ASX hours the last close is shown with day change sometimes unavailable), with <b>Yahoo Finance</b> as chart fallback.
   Crypto from <b>CoinGecko</b>. News headlines from <b>ABC / BBC</b> RSS via rss2json. Iron ore is the 62% Fe CFR China futures reference and updates only on trading days.
@@ -834,6 +984,32 @@ function init(){
   document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) refresh(); });
 }
 init();
+
+/* ---------- sidebar views + legislation filters ---------- */
+(function(){
+  var btns=document.querySelectorAll('.sidebtn');
+  function show(view){
+    btns.forEach(function(b){b.classList.toggle('on',b.dataset.view===view||(view==='watchlist'||view==='news')&&b.dataset.view===view);});
+    var leg=view==='legislation';
+    document.body.classList.toggle('legview',leg);
+    document.getElementById('legislation').classList.toggle('open',leg);
+    if(view==='watchlist'||view==='news'){
+      var el=document.getElementById(view+'-panel');
+      if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+    }else{window.scrollTo({top:0});}
+    try{history.replaceState(null,'','#'+view);}catch(e){}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.view);});});
+  if(location.hash==='#legislation')show('legislation');
+  var fbtns=document.querySelectorAll('#legfilters .fbtn');
+  fbtns.forEach(function(b){b.addEventListener('click',function(){
+    fbtns.forEach(function(x){x.classList.toggle('on',x===b);});
+    var f=b.dataset.f;
+    document.querySelectorAll('.leg-card').forEach(function(c){
+      c.style.display=(f==='all'||(c.dataset.tags||'').split(' ').indexOf(f)>=0)?'':'none';
+    });
+  });});
+})();
 </script>
 </body>
 </html>

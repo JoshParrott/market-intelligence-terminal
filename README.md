@@ -23,3 +23,7 @@ A Bloomberg-style market terminal for the browser — black, amber, monospace, d
 ## Run locally
 
 Open `index.html` in a browser, or serve the folder with any static server. Note some feeds check the browser user-agent/origin, so a local `file://` open may behave differently from the hosted page.
+
+## Legislation view
+
+Persistent left sidebar: Markets, Legislation, Watchlist, News. Legislation is a static snapshot last checked 1 Jan 2027 (Centrelink, property, super, tax, advice), featuring post-Budget CGT/negative-gearing reforms with amendment history. Verify stages at aph.gov.au before advising; refresh monthly or after each sitting week.
