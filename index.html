@@ -248,7 +248,20 @@ body.client .client-only{display:block}
 body.client .client-note{background:#eef4fa;border:1px solid #c4d8ec;border-radius:14px;padding:16px 20px;margin-bottom:14px;color:#22303d}
 body.client footer{background:#fff;border-top:1px solid var(--line);color:var(--dim);padding:16px 20px}
 body.client .panel>h2{background:#14508c;color:#fff;letter-spacing:0;font-size:15px;border-radius:8px;padding:8px 12px}
-#clientbtn{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+/* ---------- Adviser / Client switch (top right of each view) ---------- */
+.mode-switch{float:right;display:inline-flex;margin:0 0 8px 14px;border:1px solid var(--line2);background:#000;border-radius:999px;padding:3px;gap:2px;z-index:5;position:relative}
+.mode-switch button{background:transparent;border:0;color:var(--dim);padding:6px 14px;cursor:pointer;font-size:12px;letter-spacing:1px;text-transform:uppercase;border-radius:999px;white-space:nowrap}
+.mode-switch button:hover{color:var(--amber2)}
+.mode-switch button.on{background:var(--amber);color:#000;font-weight:700}
+header .mode-switch{float:none;margin:0 0 0 auto}
+body.legview header .mode-switch,body.macroview header .mode-switch,body.finview header .mode-switch{display:none}
+body.client .mode-switch{background:#eef2f6;border-color:#b9c6d4;box-shadow:0 1px 4px rgba(16,42,67,.12)}
+body.client .mode-switch button{color:#5b6b7a;text-transform:none;letter-spacing:0;font-size:15px;padding:8px 18px;font-family:inherit}
+body.client .mode-switch button:hover{color:#14508c}
+body.client .mode-switch button.on{background:#14508c;color:#fff}
+@media(max-width:640px){.mode-switch{margin:0 0 6px 8px}.mode-switch button{padding:5px 10px;font-size:11px}body.client .mode-switch button{padding:6px 12px;font-size:13px}header .mode-switch{order:5}}
+/* client view: simplify — hide adviser detail (sources, amendments, timelines, methodology) */
+body.client .adviser-only,body.client .leg-card .amend,body.client .leg-card .src,body.client .leg-timeline,body.client .ind-card .src{display:none!important}
 </style>
 </head>
 <body>
@@ -260,8 +273,7 @@ body.client .panel>h2{background:#14508c;color:#fff;letter-spacing:0;font-size:1
   <button class="sidebtn" data-view="financial-markets" title="Financial Markets">▲<span> Financial Markets</span></button>
   <button class="sidebtn" data-view="watchlist" title="Watchlist">★<span> Watchlist</span></button>
   <button class="sidebtn" data-view="news" title="News">☰<span> News</span></button>
-  <button class="sidebtn" id="clientbtn" title="Client-friendly mode">☺<span> Client mode</span></button>
-  <div class="side-foot">Delayed data.<br>Not financial advice.<br>Legislation &amp; macro checked 1 Jan 2027.<br>Client mode: tap ☺ or add ?client=1</div>
+  <div class="side-foot">Delayed data.<br>Not financial advice.<br>Legislation &amp; macro checked 1 Jan 2027.<br>Adviser/Client switch: top right of each tab (or add ?client=1)</div>
 </nav>
 <header>
   <div class="logo">MARKET<span>TERMINAL</span><small>ASX · GLOBAL · FX · COMMODITIES · CRYPTO</small></div>
@@ -272,6 +284,7 @@ body.client .panel>h2{background:#14508c;color:#fff;letter-spacing:0;font-size:1
   </form>
   <button class="hbtn" id="refreshbtn" type="button">⟳ REFRESH</button>
   <div id="statusline"><span class="dot wait" id="feeddot"></span><span id="feedstat">connecting…</span></div>
+  <div class="mode-switch" role="group" aria-label="View mode: Adviser or Client"><button type="button" data-mode="adviser" class="on" aria-pressed="true">Adviser</button><button type="button" data-mode="client" aria-pressed="false">Client</button></div>
 </header>
 <div id="tapewrap"><div id="tape">Loading market data…</div></div>
 <div id="help">
@@ -377,8 +390,9 @@ body.client .panel>h2{background:#14508c;color:#fff;letter-spacing:0;font-size:1
   </section>
 </main>
 <section id="legislation" aria-label="Legislation">
-<div class="leg-head"><h1>§ LEGISLATION</h1>
-<p>Key Commonwealth legislation before Parliament or recently passed, filtered for a financial adviser with Centrelink and investment-property clients. <b style="color:var(--amber2)">Last checked 1 Jan 2027.</b> This is a static snapshot — stages change when Parliament sits (returns 2 Feb 2027); always verify at <a href="https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation" target="_blank" rel="noopener">aph.gov.au Bills</a> before advising. General information only, not financial advice.</p>
+<div class="leg-head"><div class="mode-switch" role="group" aria-label="View mode: Adviser or Client"><button type="button" data-mode="adviser" class="on" aria-pressed="true">Adviser</button><button type="button" data-mode="client" aria-pressed="false">Client</button></div><h1>§ LEGISLATION</h1>
+<p class="adviser-only">Key Commonwealth legislation before Parliament or recently passed, filtered for a financial adviser with Centrelink and investment-property clients. <b style="color:var(--amber2)">Last checked 1 Jan 2027.</b> This is a static snapshot — stages change when Parliament sits (returns 2 Feb 2027); always verify at <a href="https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation" target="_blank" rel="noopener">aph.gov.au Bills</a> before advising. General information only, not financial advice.</p>
+<div class="client-only client-note"><b>In plain English:</b> the key law changes that could affect Centrelink payments, investment property, super and tax — what stage each one is at, and what it means for you. General information only, not personal advice.</div>
 <div class="leg-filters" id="legfilters">
 <button class="fbtn on" data-f="all">All</button><button class="fbtn" data-f="Centrelink">Centrelink</button><button class="fbtn" data-f="Property">Property</button><button class="fbtn" data-f="Super">Super</button><button class="fbtn" data-f="Tax">Tax</button><button class="fbtn" data-f="Advice">Advice</button>
 </div></div>
@@ -478,9 +492,10 @@ body.client .panel>h2{background:#14508c;color:#fff;letter-spacing:0;font-size:1
 </section>
 
 <section id="macro" aria-label="Macroeconomics">
-<div class="leg-head"><h1>◈ MACROECONOMICS</h1>
+<div class="leg-head"><div class="mode-switch" role="group" aria-label="View mode: Adviser or Client"><button type="button" data-mode="adviser" class="on" aria-pressed="true">Adviser</button><button type="button" data-mode="client" aria-pressed="false">Client</button></div><h1>◈ MACROECONOMICS</h1>
 <p>Central bank policy rates and Australia's key economic indicators. <b style="color:var(--amber2)">Last checked 1 Jan 2027.</b> This is a verified dated snapshot, not a live feed — rates change at central bank meetings and indicators at each ABS release, so check the source links before advising. General information only, not financial advice.</p></div>
 
+<div class="client-only client-note"><b>In plain English:</b> how Australia's economy is travelling, the official interest rates here and overseas, and the key numbers behind them. General information only, not personal advice.</div>
 <div class="leg-head" id="aus-dial" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
 <div style="flex:0 0 330px;max-width:100%;text-align:center">
 <svg viewBox="0 0 320 190" width="320" height="190" role="img" aria-label="Australia financial health dial: 48 out of 100, mixed" style="max-width:100%">
@@ -502,8 +517,8 @@ body.client .panel>h2{background:#14508c;color:#fff;letter-spacing:0;font-size:1
 <h1 style="font-size:18px">🇦🇺 AUSTRALIA FINANCIAL HEALTH DIAL</h1>
 <p><b>Short answer:</b> Australia's public balance sheet is solid and unemployment is still low, but inflation is well above target, real wages are falling, and business/consumer confidence is weak. That mix lands in <b style="color:var(--amber2)">Mixed (40–59)</b>, below Solid (60–74) and Strong (75+), above Weak (0–39).</p>
 <p><b>How it's built:</b> eight components scored 0–100 from the sourced indicators below, weighted as shown (48 = weighted average). <b>Caveat:</b> this is an illustrative composite Muse designed for this terminal — not an official index, not published by ABS/RBA/Treasury, and not financial advice. Change the weights and the score moves; the inputs and dates are what matter. Last checked 1 Jan 2027.</p>
-<div class="macro-wrap"><table class="macro-table"><thead><tr><th>Component</th><th>Weight</th><th>Score</th><th>Input (sourced, dated)</th></tr></thead><tbody><tr><td><b>Inflation vs target</b></td><td>20%</td><td class=rate>48</td><td>Trimmed mean 3.8%/yr (Oct 2026) vs RBA 2–3% band, 2.5% midpoint; headline 4.9%. Score falls 40 pts per 1pt above midpoint.</td></tr><tr><td><b>Economic growth</b></td><td>15%</td><td class=rate>55</td><td>Real GDP +1.9%/yr, +0.3% Sep qtr 2026 — growing, but below long-run trend and flat per person.</td></tr><tr><td><b>Jobs</b></td><td>15%</td><td class=rate>60</td><td>Unemployment 4.8% (Nov 2026) is still low, but full-time jobs fell 41,800 in the month.</td></tr><tr><td><b>Wages / real incomes</b></td><td>10%</td><td class=rate>35</td><td>WPI +3.5%/yr (Sep qtr) vs CPI — real wages −0.4%/yr; households going backwards.</td></tr><tr><td><b>Households</b></td><td>10%</td><td class=rate>35</td><td>Saving ratio 5.1% and falling (Sep qtr); consumer sentiment 83.5 (Dec, neutral=100).</td></tr><tr><td><b>Business confidence</b></td><td>10%</td><td class=rate>20</td><td>NAB conditions −11, confidence −19 (Nov 2026) — weakest conditions outside pandemic since GFC.</td></tr><tr><td><b>External position</b></td><td>10%</td><td class=rate>45</td><td>Goods surplus +$1.54b (Oct) and terms of trade +2.3%, but current account −$37.7b in Sep qtr.</td></tr><tr><td><b>Public finances</b></td><td>10%</td><td class=rate>75</td><td>2025–26 underlying cash deficit 0.8% of GDP; Commonwealth net debt 18.8% of GDP, gross 33.2% (30 Jun 2026) — low by global standards, though deficits forecast to persist.</td></tr></tbody></table></div>
-<p style="font-size:11px">Sources: ABS CPI/Labour Force/National Accounts/WPI/Trade (see indicator cards below); Westpac–Melbourne Institute sentiment Dec 2026 <a href="https://melbourneinstitute.unimelb.edu.au/research/macroeconomics/latest-news/index-of-consumer-sentiment" target="_blank" rel="noopener">melbourneinstitute.unimelb.edu.au</a>; NAB business survey Nov 2026 via <a href="https://www.selfwealth.com.au/blog/ai-risks-australia-economy-weekly-wrap" target="_blank" rel="noopener">Selfwealth wrap</a>; Final Budget Outcome 2025–26 / MYEFO Dec 2026 via <a href="https://kalkine.com.au/news/economic-news/251-billion-now-466-billion-in-202829-the-deficit-path-in-chalmers-mid-year-update" target="_blank" rel="noopener">Kalkine MYEFO report</a> and <a href="https://www.davemanuel.com/australia-national-debt-clock.php" target="_blank" rel="noopener">debt summary</a>.</p>
+<div class="macro-wrap adviser-only"><table class="macro-table"><thead><tr><th>Component</th><th>Weight</th><th>Score</th><th>Input (sourced, dated)</th></tr></thead><tbody><tr><td><b>Inflation vs target</b></td><td>20%</td><td class=rate>48</td><td>Trimmed mean 3.8%/yr (Oct 2026) vs RBA 2–3% band, 2.5% midpoint; headline 4.9%. Score falls 40 pts per 1pt above midpoint.</td></tr><tr><td><b>Economic growth</b></td><td>15%</td><td class=rate>55</td><td>Real GDP +1.9%/yr, +0.3% Sep qtr 2026 — growing, but below long-run trend and flat per person.</td></tr><tr><td><b>Jobs</b></td><td>15%</td><td class=rate>60</td><td>Unemployment 4.8% (Nov 2026) is still low, but full-time jobs fell 41,800 in the month.</td></tr><tr><td><b>Wages / real incomes</b></td><td>10%</td><td class=rate>35</td><td>WPI +3.5%/yr (Sep qtr) vs CPI — real wages −0.4%/yr; households going backwards.</td></tr><tr><td><b>Households</b></td><td>10%</td><td class=rate>35</td><td>Saving ratio 5.1% and falling (Sep qtr); consumer sentiment 83.5 (Dec, neutral=100).</td></tr><tr><td><b>Business confidence</b></td><td>10%</td><td class=rate>20</td><td>NAB conditions −11, confidence −19 (Nov 2026) — weakest conditions outside pandemic since GFC.</td></tr><tr><td><b>External position</b></td><td>10%</td><td class=rate>45</td><td>Goods surplus +$1.54b (Oct) and terms of trade +2.3%, but current account −$37.7b in Sep qtr.</td></tr><tr><td><b>Public finances</b></td><td>10%</td><td class=rate>75</td><td>2025–26 underlying cash deficit 0.8% of GDP; Commonwealth net debt 18.8% of GDP, gross 33.2% (30 Jun 2026) — low by global standards, though deficits forecast to persist.</td></tr></tbody></table></div>
+<p class="adviser-only" style="font-size:11px">Sources: ABS CPI/Labour Force/National Accounts/WPI/Trade (see indicator cards below); Westpac–Melbourne Institute sentiment Dec 2026 <a href="https://melbourneinstitute.unimelb.edu.au/research/macroeconomics/latest-news/index-of-consumer-sentiment" target="_blank" rel="noopener">melbourneinstitute.unimelb.edu.au</a>; NAB business survey Nov 2026 via <a href="https://www.selfwealth.com.au/blog/ai-risks-australia-economy-weekly-wrap" target="_blank" rel="noopener">Selfwealth wrap</a>; Final Budget Outcome 2025–26 / MYEFO Dec 2026 via <a href="https://kalkine.com.au/news/economic-news/251-billion-now-466-billion-in-202829-the-deficit-path-in-chalmers-mid-year-update" target="_blank" rel="noopener">Kalkine MYEFO report</a> and <a href="https://www.davemanuel.com/australia-national-debt-clock.php" target="_blank" rel="noopener">debt summary</a>.</p>
 </div></div>
 <h2 class="leg-sec">CENTRAL BANK POLICY / CASH RATES</h2>
 <div class="macro-wrap"><table class="macro-table"><thead><tr><th>Central bank</th><th>Rate</th><th>Latest decision</th><th>Last change</th><th>Next meeting</th><th>Source</th></tr></thead><tbody><tr><td><b>🇦🇺 Reserve Bank of Australia</b><br><span style='color:var(--dim)'>Cash rate target</span></td><td class=rate>4.85%</td><td><span class=hold>HELD</span> 8 Dec 2026</td><td>▲ +0.25 · 3 Nov 2026 (eff. 4 Nov)</td><td>8–9 Feb 2027 · decision 9 Feb</td><td><a href='https://www.rba.gov.au/' target='_blank' rel='noopener'>RBA</a></td></tr><tr><td><b>🇺🇸 US Federal Reserve</b><br><span style='color:var(--dim)'>Fed funds target range</span></td><td class=rate>4.00–4.25%</td><td><span class=up>▲ +0.25</span> 9 Dec 2026</td><td>9 Dec 2026</td><td>26–27 Jan 2027</td><td><a href='https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm' target='_blank' rel='noopener'>Federal Reserve</a></td></tr><tr><td><b>🇪🇺 European Central Bank</b><br><span style='color:var(--dim)'>Deposit facility rate</span></td><td class=rate>2.75%</td><td><span class=up>▲ +0.25</span> 17 Dec 2026 (eff. 23 Dec)</td><td>17 Dec 2026 · 3rd hike of 2026</td><td>4 Feb 2027</td><td><a href='https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html' target='_blank' rel='noopener'>ECB</a></td></tr><tr><td><b>🇬🇧 Bank of England</b><br><span style='color:var(--dim)'>Bank Rate</span></td><td class=rate>4.00%</td><td><span class=hold>HELD</span> 17 Dec 2026 (5–4)</td><td>▲ +0.25 · 5 Nov 2026</td><td>4 Feb 2027</td><td><a href='https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026' target='_blank' rel='noopener'>Bank of England</a></td></tr><tr><td><b>🇯🇵 Bank of Japan</b><br><span style='color:var(--dim)'>Overnight call rate (guideline)</span></td><td class=rate>~1.50%</td><td><span class=up>▲ +0.25</span> 18 Dec 2026 (eff. 21 Dec, 7–2)</td><td>18 Dec 2026 · highest since 1995</td><td>21–22 Jan 2027</td><td><a href='https://fxrecap.com/forex-news/top-stories/december-central-bank-decisions-recap' target='_blank' rel='noopener'>FX Recap of BoJ decision</a></td></tr><tr><td><b>🇳🇿 Reserve Bank of NZ</b><br><span style='color:var(--dim)'>Official Cash Rate</span></td><td class=rate>3.00%</td><td><span class=up>▲ +0.25</span> 9 Dec 2026</td><td>9 Dec 2026</td><td>10 Feb 2027</td><td><a href='https://www.icmarkets.com.au/blog/asia-fundamental-forecast-29-december-2026-ic-markets/' target='_blank' rel='noopener'>RBNZ via IC Markets</a></td></tr><tr><td><b>🇨🇦 Bank of Canada</b><br><span style='color:var(--dim)'>Target overnight rate</span></td><td class=rate>2.75%</td><td><span class=up>▲ +0.25</span> 9 Dec 2026 · 2nd straight hike</td><td>9 Dec 2026</td><td>27 Jan 2027</td><td><a href='https://strictlyfactual.com/news/bank-of-canada-hikes-rate-to-2-75-percent-snb-holds-at-zero-december-2026/' target='_blank' rel='noopener'>Bank of Canada reporting</a></td></tr><tr><td><b>🇨🇭 Swiss National Bank</b><br><span style='color:var(--dim)'>SNB policy rate</span></td><td class=rate>0.00%</td><td><span class=hold>HELD</span> 10 Dec 2026</td><td>At zero since Jun 2025</td><td>18 Mar 2027</td><td><a href='https://nexovey.pages.dev/interest-rates/' target='_blank' rel='noopener'>SNB via rate table</a></td></tr><tr><td><b>🇨🇳 People's Bank of China</b><br><span style='color:var(--dim)'>Loan Prime Rate 1-yr / 5-yr+</span></td><td class=rate>3.00% / 3.50%</td><td><span class=hold>HELD</span> 21 Dec 2026 · 19th straight month</td><td>Unchanged since May 2025; main policy rate now overnight reverse repo 1.25% (from 2 Nov 2026)</td><td>LPR fixing 20 Jan 2027</td><td><a href='https://investinglive.com/central-banks/china-holds-lending-rates-for-19th-month-but-the-overnight-rate-is-now-the-one-to-watch/' target='_blank' rel='noopener'>PBOC reporting</a></td></tr></tbody></table></div>
@@ -526,9 +541,9 @@ body.client .panel>h2{background:#14508c;color:#fff;letter-spacing:0;font-size:1
 </tbody></table></div>
 </section>
 <section id="finmarkets" aria-label="Financial Markets">
-<div class="leg-head"><h1>▲ FINANCIAL MARKETS — LAST 12 MONTHS</h1>
+<div class="leg-head"><div class="mode-switch" role="group" aria-label="View mode: Adviser or Client"><button type="button" data-mode="adviser" class="on" aria-pressed="true">Adviser</button><button type="button" data-mode="client" aria-pressed="false">Client</button></div><h1>▲ FINANCIAL MARKETS — LAST 12 MONTHS</h1>
 <p>Did each major share market have a <b>good</b>, <b>neutral</b> or <b>bad</b> year? Verdicts use <b>total return</b> — share price movement <b>plus dividends reinvested</b> — because that is what an investor actually earns. A price-only index (like the headline ASX 200) leaves dividends out and understates the return, especially in Australia where dividends are large.</p>
-<p><b>How we measure it:</b> each market is tracked by a low-cost index ETF (shown on each card) using its dividend-adjusted price history from Yahoo Finance, so dividends are included. Overseas ETFs are priced in US dollars, so their returns also include currency movement against the US dollar — not the Australian dollar. <b>Thresholds:</b> <span style="color:var(--green)"><b>GOOD</b></span> better than +10% · <span style="color:var(--amber2)"><b>NEUTRAL</b></span> −5% to +10% · <span style="color:var(--red)"><b>BAD</b></span> worse than −5%. Past performance is not a reliable indicator of future performance. General information only, not personal advice.</p>
+<p class="adviser-only"><b>How we measure it:</b> each market is tracked by a low-cost index ETF (shown on each card) using its dividend-adjusted price history from Yahoo Finance, so dividends are included. Overseas ETFs are priced in US dollars, so their returns also include currency movement against the US dollar — not the Australian dollar. <b>Thresholds:</b> <span style="color:var(--green)"><b>GOOD</b></span> better than +10% · <span style="color:var(--amber2)"><b>NEUTRAL</b></span> −5% to +10% · <span style="color:var(--red)"><b>BAD</b></span> worse than −5%. Past performance is not a reliable indicator of future performance. General information only, not personal advice.</p>
 <p id="finstatus" style="color:var(--dim)">Loading 12-month total returns…</p></div>
 <div class="client-only client-note"><b>In plain English:</b> each card shows what happened to $10,000 invested in that share market a year ago, with dividends put back in. Green means a good year, amber means roughly flat-to-modest, red means a poor year. One year is a short time in investing — markets swing around, and what matters most is staying invested for your long-term goals.</div>
 <div class="fin-sum" id="finsum"></div>
@@ -1248,18 +1263,22 @@ init();
         }});
     });
   };
-  /* client mode */
-  var btn=document.getElementById('clientbtn');
+  /* Adviser / Client switch — top right of each view, all switches stay in sync */
+  var modeBtns=document.querySelectorAll('.mode-switch button');
   function setClient(on,save){
     document.body.classList.toggle('client',on);
-    if(btn)btn.classList.toggle('on',on);
+    modeBtns.forEach(function(b){
+      var active=(b.dataset.mode==='client')===on;
+      b.classList.toggle('on',active);
+      b.setAttribute('aria-pressed',active?'true':'false');
+    });
     if(save)try{localStorage.setItem('mt_client',on?'1':'0');}catch(e){}
     render();
   }
   var want=/[?&]client=1/.test(location.search)||location.hash==='#client';
   if(!want){try{want=localStorage.getItem('mt_client')==='1';}catch(e){}}
-  if(want)setClient(true,false);
-  if(btn)btn.addEventListener('click',function(){setClient(!document.body.classList.contains('client'),true);});
+  setClient(want,false);
+  modeBtns.forEach(function(b){b.addEventListener('click',function(){setClient(b.dataset.mode==='client',true);});});
   render();
 })();
 </script>
