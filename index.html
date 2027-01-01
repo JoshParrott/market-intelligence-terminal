@@ -494,7 +494,6 @@ body.client #pdfmenu .pdf-note{color:#5b6b7a}
   <button class="sidebtn" data-view="agenda" title="Agenda">☑<span> Agenda</span></button>
   <button class="sidebtn" data-view="goals" title="Goals &amp; Life Events">⚑<span> Goals &amp; Life Events</span></button>
   <button class="sidebtn" data-view="cash-flow" title="Cash Flow &amp; Position">⇄<span> Cash Flow</span></button>
-  <button class="sidebtn" data-view="risk-profile" title="Risk Profile">◎<span> Risk Profile</span></button>
   <button class="sidebtn" data-view="modelling" title="Modelling">ƒ<span> Modelling</span></button>
   <button class="sidebtn" data-view="strategy-paper" title="Strategy Paper">✎<span> Strategy Paper</span></button>
   <button class="sidebtn" data-view="next-steps" title="Next Steps">➤<span> Next Steps</span></button>
@@ -1612,16 +1611,6 @@ body.client .nt-tag{font-size:12px;letter-spacing:0;text-transform:none;border-r
 #print-report .nt-big{color:#102a43}
 #print-report .nt-kpi{border:1px solid #cfdce8;border-radius:6pt;background:#f4f7fa!important}
 </style>
-<section id="risk-profile" class="nt-view" aria-label="Risk Profile">
-<div class="leg-head"><div class="mode-switch" role="group" aria-label="View mode: Adviser or Client"><button type="button" data-mode="adviser" class="on" aria-pressed="true">Adviser</button><button type="button" data-mode="client" aria-pressed="false">Client</button></div><h1>◎ RISK PROFILE</h1>
-<p><span class="lbl-adv">Questionnaire covering risk tolerance, risk capacity, financial knowledge and investment preferences. Scored to a profile band with indicative allocation ranges. Tool only — adviser judgement prevails; not a substitute for a licensee-mandated risk profiler. Answers are not saved.</span><span class="lbl-cli">A few questions about how you feel about investment ups and downs, your situation, and what matters to you. There are no right or wrong answers, and nothing is saved.</span></p>
-<p class="src-label"><span class="lbl-adv"><span class="kind illus">◆ ILLUSTRATIVE</span> Scoring bands and allocation ranges are indicative examples designed for discussion, checked 1 Jan 2027 — align to licensee model portfolios before recommending.</span><span class="lbl-cli"><span class="kind illus">Illustrative</span> · The result is a starting point for our conversation, not a label set in stone.</span></p></div>
-<div class="nt-grid"><div class="nt-card"><h2>QUESTIONS</h2><div id="rp-questions"></div>
-<button type="button" class="nt-btn ghost" id="rp-reset">↺ Clear answers</button></div>
-<div><div class="nt-card" id="rp-summary"><h2>RESULT</h2><div id="rp-result"><p class="nt-help">Answer the questions and the profile will appear here.</p></div>
-<div class="src-label"><span class="lbl-adv">General information only, not personal advice. Record the agreed profile, capacity/tolerance discussion and any overrides in the file note / SOA.</span><span class="lbl-cli">General information only, not personal advice. We'll agree your profile together before any recommendation.</span></div></div>
-<div class="nt-card adviser-only"><h2>ADVISER NOTES — SCORING</h2><p class="nt-help">Tolerance questions score 1–5; capacity questions (horizon, income stability, dependants/debt, emergency buffer) score 1–5 separately. Headline band = tolerance band, capped by capacity where capacity is materially lower (mismatch flagged). Knowledge and preferences are recorded, not scored into the band. Bands: Defensive &lt;1.8, Conservative 1.8–2.5, Moderate 2.6–3.3, Balanced 3.4–4.0, Growth 4.1–4.6, High Growth &gt;4.6 (average score). Indicative growth-asset ranges: Defensive 0–20%, Conservative 20–40%, Moderate 40–60%, Balanced 60–75%, Growth 75–90%, High Growth 90–100%.</p></div></div></div>
-</section>
 
 <section id="cash-flow" class="nt-view" aria-label="Cash Flow and Position">
 <div class="leg-head"><div class="mode-switch" role="group" aria-label="View mode: Adviser or Client"><button type="button" data-mode="adviser" class="on" aria-pressed="true">Adviser</button><button type="button" data-mode="client" aria-pressed="false">Client</button></div><h1>⇄ CASH FLOW &amp; POSITION</h1>
@@ -1751,7 +1740,7 @@ body.client .nt-tag{font-size:12px;letter-spacing:0;text-transform:none;border-r
 <p class="nt-help" id="sp-copy-msg"></p>
 </section>
 <script>
-/* ===== New tabs: Risk Profile, Cash Flow, Centrelink, Super & Tax, Insurance, Goals, Next Steps, Strategy Paper ===== */
+/* ===== New tabs: Cash Flow, Centrelink, Super & Tax, Insurance, Goals, Next Steps, Strategy Paper ===== */
 (function(){
 "use strict";
 function $(id){return document.getElementById(id);}
@@ -1761,86 +1750,7 @@ function money2(v){return '$'+Number(v||0).toLocaleString('en-AU',{minimumFracti
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function advCli(a,c){return '<span class="lbl-adv">'+a+'</span><span class="lbl-cli">'+c+'</span>';}
 
-/* ---------- 1. Risk Profile ---------- */
-var RP_Q=[
- {g:'tol',q:'If your investment fell 20% in a year, what would you most likely do?',o:[['Sell everything to stop further losses',1],['Sell some to reduce risk',2],['Hold and wait for recovery',3],['Hold, and consider adding',4],['Add more — it is on sale',5]]},
- {g:'tol',q:'Which return pattern feels most comfortable over 10 years?',o:[['Steady 3% with almost no falls',1],['About 4–5% with small falls',2],['About 6% with occasional 10% falls',3],['About 7–8% with occasional 20% falls',4],['Highest growth, accepting 30%+ falls',5]]},
- {g:'tol',q:'How do you feel about short-term ups and downs?',o:[['Very uncomfortable — I check constantly',1],['Uncomfortable',2],['Acceptable if long-term goals are on track',3],['Comfortable',4],['I barely notice them',5]]},
- {g:'tol',q:'What matters most to you?',o:[['Protecting what I have',1],['Keeping up with inflation safely',2],['Balancing growth and stability',3],['Growing wealth over time',4],['Maximising long-term growth',5]]},
- {g:'cap',q:'When will you need most of this money?',o:[['Within 2 years',1],['2–5 years',2],['5–10 years',3],['10–20 years',4],['More than 20 years',5]]},
- {g:'cap',q:'How stable is your income?',o:[['Uncertain / about to stop',1],['Variable',2],['Mostly stable',3],['Stable and secure',4],['Very secure, with surplus to invest',5]]},
- {g:'cap',q:'Dependants and debt commitments?',o:[['High debt, others rely on my income',1],['Significant commitments',2],['Manageable commitments',3],['Low debt',4],['Debt-free, no dependants relying on me',5]]},
- {g:'cap',q:'Emergency buffer outside investments?',o:[['None',1],['Under 1 month of expenses',2],['1–3 months',3],['3–6 months',4],['More than 6 months',5]]},
- {g:'know',q:'How would you rate your investment knowledge?',o:[['Beginner',1],['Some basics',2],['Comfortable with common investments',3],['Experienced',4],['Advanced',5]]},
- {g:'know',q:'Experience with shares / managed funds?',o:[['None',1],['A little, through super only',2],['Held investments through a downturn',3],['Regular investor',4],['Extensive experience',5]]}
-];
-var RP_PREF=[
- ['pref-ethical','Ethical / ESG exclusions matter to me (e.g. tobacco, gambling, fossil fuels)'],
- ['pref-income','Regular income is more important than growth'],
- ['pref-simple','Keep it simple — fewer, easy-to-understand investments'],
- ['pref-tax','Tax effectiveness is a priority'],
- ['pref-access','I may need access to this money at short notice']
-];
-var rpAns={},rpPref={};
-var RP_BANDS=[
- ['Defensive',0,1.79,'0–20%','Cash and fixed interest focus; capital stability first, low long-term growth.'],
- ['Conservative',1.8,2.59,'20–40%','Mostly defensive with some growth assets; modest returns, smaller falls.'],
- ['Moderate',2.6,3.39,'40–60%','Balanced mix; growth with meaningful cushioning.'],
- ['Balanced',3.4,4.09,'60–75%','Growth-leaning; expect noticeable falls in bad years.'],
- ['Growth',4.1,4.69,'75–90%','Mostly growth assets; strong long-term potential, large falls possible.'],
- ['High Growth',4.7,5.01,'90–100%','Almost all growth assets; maximum long-term growth, severe falls possible.']
-];
-function rpBand(score){for(var i=0;i<RP_BANDS.length;i++){if(score>=RP_BANDS[i][1]&&score<RP_BANDS[i][2])return RP_BANDS[i];}return RP_BANDS[RP_BANDS.length-1];}
-function rpRender(){
- var host=$('rp-questions');if(!host)return;
- host.innerHTML=RP_Q.map(function(item,qi){
-  return '<div class="nt-q"><p><b>'+(qi+1)+'.</b> '+esc(item.q)+'</p><div class="nt-opts">'
-   +item.o.map(function(o,oi){return '<button type="button" data-rp-q="'+qi+'" data-rp-v="'+o[1]+'" class="'+(rpAns[qi]===o[1]?'on':'')+'" aria-pressed="'+(rpAns[qi]===o[1])+'">'+esc(o[0])+'</button>';}).join('')
-   +'</div></div>';
- }).join('')
- +'<div class="nt-q"><p><b>Preferences</b> — tap any that apply:</p><div class="nt-opts">'
- +RP_PREF.map(function(p){return '<button type="button" data-rp-pref="'+p[0]+'" class="'+(rpPref[p[0]]?'on':'')+'" aria-pressed="'+!!rpPref[p[0]]+'">'+esc(p[1])+'</button>';}).join('')
- +'</div></div>';
- host.querySelectorAll('[data-rp-q]').forEach(function(b){b.addEventListener('click',function(){rpAns[+b.dataset.rpQ]=+b.dataset.rpV;rpRender();});});
- host.querySelectorAll('[data-rp-pref]').forEach(function(b){b.addEventListener('click',function(){rpPref[b.dataset.rpPref]=!rpPref[b.dataset.rpPref];rpRender();});});
- rpResult();
-}
-function rpScore(){
- function avg(g){var vals=RP_Q.map(function(item,i){return item.g===g?rpAns[i]:null;}).filter(function(v){return v!=null;});
-  if(!vals.length)return null;return vals.reduce(function(a,b){return a+b;},0)/vals.length;}
- var answered=Object.keys(rpAns).length;
- return {tol:avg('tol'),cap:avg('cap'),know:avg('know'),answered:answered,total:RP_Q.length};
-}
-function rpResult(){
- var out=$('rp-result');if(!out)return;
- var s=rpScore();
- if(s.answered<s.total){out.innerHTML='<p class="nt-help">Answered '+s.answered+' of '+s.total+' questions — the profile appears once all are answered.</p>';return;}
- var tolBand=rpBand(s.tol),capBand=rpBand(s.cap);
- var capped=RP_BANDS.indexOf(capBand)<RP_BANDS.indexOf(tolBand);
- var finalBand=capped?capBand:tolBand;
- var mismatch=Math.abs(s.tol-s.cap)>=1.2;
- var prefs=RP_PREF.filter(function(p){return rpPref[p[0]];}).map(function(p){return p[1];});
- out.innerHTML='<div class="nt-verdict"><div class="nt-big">'+finalBand[0]+'</div>'
-  +'<p>'+advCli('Indicative growth-asset range <b>'+finalBand[3]+'</b>. '+finalBand[4],
-                 'A mix with about <b>'+finalBand[3]+'</b> in growth investments (like shares and property) and the rest in steadier investments. '+finalBand[4])+'</p></div>'
-  +'<div class="nt-kpis">'
-  +'<div class="nt-kpi"><b>'+s.tol.toFixed(1)+' / 5</b><span>Risk tolerance — '+tolBand[0]+'</span></div>'
-  +'<div class="nt-kpi"><b>'+s.cap.toFixed(1)+' / 5</b><span>Risk capacity — '+capBand[0]+'</span></div>'
-  +'<div class="nt-kpi"><b>'+s.know.toFixed(1)+' / 5</b><span>Financial knowledge</span></div></div>'
-  +(mismatch?'<div class="nt-warn"><b>Capacity vs tolerance mismatch:</b> '+advCli(
-      (s.tol>s.cap?'Tolerance ('+tolBand[0]+') exceeds capacity ('+capBand[0]+') — headline capped at capacity. Discuss horizon, buffer and commitments before any growth-heavy recommendation; document the discussion and agreed profile.'
-                  :'Capacity ('+capBand[0]+') exceeds tolerance ('+tolBand[0]+') — client could afford more risk than they are comfortable with. Do not push beyond tolerance; document the agreed profile.'),
-      (s.tol>s.cap?'You are comfortable with more ups and downs than your situation may safely allow right now, so we have used the more cautious result. We will talk this through.'
-                  :'Your situation could handle more ups and downs than you are comfortable with, so we have used your comfort level.'))+'</div>':'')
-  +(prefs.length?'<p><b>Preferences noted:</b></p><ul>'+prefs.map(function(p){return '<li>'+esc(p)+'</li>';}).join('')+'</ul>':'<p class="nt-help">No specific preferences selected.</p>')
-  +'<p class="nt-help">'+advCli('Tool only — adviser judgement prevails and this does not replace a licensee-mandated risk profiler. Agree and record the final profile with the client.',
-                                 'This is a starting point for our conversation. We will agree your final profile together.')+'</p>';
-}
-if($('rp-reset'))$('rp-reset').addEventListener('click',function(){rpAns={};rpPref={};rpRender();});
-window.__riskProfile={score:rpScore,band:rpBand,setAnswer:function(i,v){rpAns[i]=v;rpRender();},reset:function(){rpAns={};rpPref={};rpRender();}};
-rpRender();
-
-/* ---------- 2. Cash Flow & Position ---------- */
+/* ---------- Cash Flow & Position ---------- */
 var CF={
  income:[['Salary / wages',''],['Business / self-employment',''],['Investment income (rent, dividends, interest)',''],['Super pension / annuity',''],['Centrelink / government payments',''],['Other income','']],
  expenses:[['Housing (rent/mortgage, rates, insurance)',''],['Groceries & household',''],['Utilities & communications',''],['Transport (fuel, rego, insurance, servicing)',''],['Health & medical',''],['Children & education',''],['Entertainment, dining & holidays',''],['Insurance premiums (personal)',''],['Loan repayments (other debt)',''],['Other expenses','']],
@@ -2969,7 +2879,7 @@ init();
   function show(view){
     btns.forEach(function(b){b.classList.toggle('on',b.dataset.view===view||(view==='watchlist'||view==='news')&&b.dataset.view===view);});
     var leg=view==='legislation';var mac=view==='macro';var fin=view==='financial-markets';var rev=view==='12-month-review';var modv=view==='modelling';var facv=view==='factors';var agv=view==='agenda';
-    var ntViews=['risk-profile','cash-flow','centrelink','super-tax','insurance','goals','next-steps','strategy-paper'];
+    var ntViews=['cash-flow','centrelink','super-tax','insurance','goals','next-steps','strategy-paper'];
     var ntv=ntViews.indexOf(view)>=0;
     document.body.classList.toggle('legview',leg);document.body.classList.toggle('macroview',mac);document.body.classList.toggle('finview',fin);document.body.classList.toggle('reviewview',rev);document.body.classList.toggle('modview',modv);document.body.classList.toggle('facview',facv);document.body.classList.toggle('agview',agv);document.body.classList.toggle('ntview',ntv);document.getElementById('factors').classList.toggle('open',facv);document.getElementById('agenda').classList.toggle('open',agv);
     ntViews.forEach(function(v){var el=document.getElementById(v);if(el)el.classList.toggle('open',v===view);});document.getElementById('modelling').classList.toggle('open',modv);if(modv&&window.loadModelling)window.loadModelling();document.getElementById('review').classList.toggle('open',rev);if(rev&&window.loadReview)window.loadReview();if(rev&&window.loadReturnTables)window.loadReturnTables('review');document.getElementById('macro').classList.toggle('open',mac);document.getElementById('finmarkets').classList.toggle('open',fin);if(fin&&window.loadFin)window.loadFin();if(fin&&window.loadReturnTables)window.loadReturnTables('fin');
@@ -2981,7 +2891,7 @@ init();
     try{history.replaceState(null,'','#'+view);}catch(e){}
   }
   btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.view);});});
-  if(location.hash==='#legislation')show('legislation');if(location.hash==='#macro')show('macro');if(location.hash==='#financial-markets')show('financial-markets');if(location.hash==='#12-month-review')show('12-month-review');if(location.hash==='#modelling')show('modelling');if(location.hash==='#factors')show('factors');if(location.hash==='#agenda')show('agenda');['#risk-profile','#cash-flow','#centrelink','#super-tax','#insurance','#goals','#next-steps','#strategy-paper'].forEach(function(h){if(location.hash===h)show(h.slice(1));});
+  if(location.hash==='#legislation')show('legislation');if(location.hash==='#macro')show('macro');if(location.hash==='#financial-markets')show('financial-markets');if(location.hash==='#12-month-review')show('12-month-review');if(location.hash==='#modelling')show('modelling');if(location.hash==='#factors')show('factors');if(location.hash==='#agenda')show('agenda');['#cash-flow','#centrelink','#super-tax','#insurance','#goals','#next-steps','#strategy-paper'].forEach(function(h){if(location.hash===h)show(h.slice(1));});
   var fbtns=document.querySelectorAll('#legfilters .fbtn');
   fbtns.forEach(function(b){b.addEventListener('click',function(){
     fbtns.forEach(function(x){x.classList.toggle('on',x===b);});
@@ -3452,7 +3362,7 @@ window.__returns={computeReturns:computeReturns,PERIODS:PERIODS};
 (function(){
 "use strict";
 var wrap=document.createElement('span'); wrap.id='pdfwrap';
-var PDF_SECTIONS=[['agenda','Agenda'],['goals','Goals & Life Events'],['cashflow','Cash Flow & Position'],['riskprofile','Risk Profile'],['modelling','Modelling'],['strategypaper','Strategy Paper'],['nextsteps','Next Steps'],['centrelink','Centrelink Estimator'],['supertax','Super & Tax'],['insurance','Insurance Needs'],['markets','Markets'],['legislation','Legislation'],['macro','Macro'],['financial','Financial Markets'],['review','12 Month Review'],['factors','Dimensional & Factors'],['news','News']];
+var PDF_SECTIONS=[['agenda','Agenda'],['goals','Goals & Life Events'],['cashflow','Cash Flow & Position'],['modelling','Modelling'],['strategypaper','Strategy Paper'],['nextsteps','Next Steps'],['centrelink','Centrelink Estimator'],['supertax','Super & Tax'],['insurance','Insurance Needs'],['markets','Markets'],['legislation','Legislation'],['macro','Macro'],['financial','Financial Markets'],['review','12 Month Review'],['factors','Dimensional & Factors'],['news','News']];
 wrap.innerHTML='<button class="hbtn" id="pdfbtn" type="button" aria-haspopup="true" aria-expanded="false">⬇ PDF REPORT</button>'
  +'<span id="pdfmenu" role="menu"><span class="pdf-note">Download a PDF of terminal data as currently loaded, with sources &amp; dates.</span>'
  +'<div class="pdf-h">Version</div><div class="pdf-seg">'
@@ -3476,7 +3386,7 @@ function curSection(){
   var v=on?on.dataset.view:'markets';
   return {markets:'markets',watchlist:'markets',legislation:'legislation',macro:'macro',
     'financial-markets':'financial','12-month-review':'review',modelling:'modelling',factors:'factors',agenda:'agenda',news:'news',
-    'risk-profile':'riskprofile','cash-flow':'cashflow',centrelink:'centrelink','super-tax':'supertax',insurance:'insurance',goals:'goals','next-steps':'nextsteps','strategy-paper':'strategypaper'}[v]||'markets';
+    'cash-flow':'cashflow',centrelink:'centrelink','super-tax':'supertax',insurance:'insurance',goals:'goals','next-steps':'nextsteps','strategy-paper':'strategypaper'}[v]||'markets';
 }
 function paintMenu(){
   menu.querySelectorAll('[data-rpt]').forEach(function(b){b.classList.toggle('sel',b.dataset.rpt===pdfVersion);});
@@ -3487,7 +3397,7 @@ btn.addEventListener('click',function(e){
   e.stopPropagation();
   if(!menu.classList.contains('open')){
     pdfVersion=curMode();
-    pdfScope=(['modelling','agenda','goals','cashflow','riskprofile','strategypaper','nextsteps','centrelink','supertax','insurance'].indexOf(curSection())>=0)?'page':'all';
+    pdfScope=(['modelling','agenda','goals','cashflow','strategypaper','nextsteps','centrelink','supertax','insurance'].indexOf(curSection())>=0)?'page':'all';
     paintMenu();
   }
   menu.classList.toggle('open');
@@ -3670,12 +3580,12 @@ function buildReportEl(version,scope){
   var typeLabel=version==='client'?'Client Report':'Adviser Report';
   var r=document.createElement('div');
   r.id='print-report'; r.className='rpt-'+version;
-  var ALL=['agenda','goals','cashflow','riskprofile','modelling','strategypaper','nextsteps','centrelink','supertax','insurance','markets','legislation','macro','financial','review','factors','news'];
-  var TITLES={agenda:'Meeting agenda',goals:'Goals & life events',cashflow:'Cash flow & position',riskprofile:'Risk profile',modelling:'Modelling — will the money last?',strategypaper:'Strategy paper — strategies proposed',nextsteps:'Next steps — agreed actions',centrelink:'Centrelink — Age Pension estimate',supertax:'Super & tax FY2026–27',insurance:'Insurance needs',markets:'Markets snapshot',legislation:'Legislation',macro:'Macroeconomics',financial:'Financial markets — last 12 months',review:'12 Month Review — balanced portfolio',factors:'Dimensional & Factors — have the tilts added value?',news:'News headlines'};
+  var ALL=['agenda','goals','cashflow','modelling','strategypaper','nextsteps','centrelink','supertax','insurance','markets','legislation','macro','financial','review','factors','news'];
+  var TITLES={agenda:'Meeting agenda',goals:'Goals & life events',cashflow:'Cash flow & position',modelling:'Modelling — will the money last?',strategypaper:'Strategy paper — strategies proposed',nextsteps:'Next steps — agreed actions',centrelink:'Centrelink — Age Pension estimate',supertax:'Super & tax FY2026–27',insurance:'Insurance needs',markets:'Markets snapshot',legislation:'Legislation',macro:'Macroeconomics',financial:'Financial markets — last 12 months',review:'12 Month Review — balanced portfolio',factors:'Dimensional & Factors — have the tilts added value?',news:'News headlines'};
   var explicit=Array.isArray(scope);
   var include=(explicit?scope:ALL).filter(function(k){return ALL.indexOf(k)>=0;});
   if(!explicit&&!window.__modellingRun)include=include.filter(function(k){return k!=='modelling';});
-  if(!explicit)include=include.filter(function(k){return ['agenda','goals','cashflow','riskprofile','strategypaper','nextsteps','centrelink','insurance'].indexOf(k)<0;});
+  if(!explicit)include=include.filter(function(k){return ['agenda','goals','cashflow','strategypaper','nextsteps','centrelink','insurance'].indexOf(k)<0;});
   var whenShort=now.toLocaleString('en-AU',{timeZone:'Australia/Sydney',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true});
   var contents=include.map(function(k){return TITLES[k];}).concat(['Important information &amp; disclaimers']);
   r.innerHTML='<div class="rpt-running">Generated as at '+whenShort+' (Australia/Sydney)</div><div class="rpt-cover"><div class="rpt-brand">Parrott Market &amp; Policy Terminal</div>'
@@ -3713,7 +3623,6 @@ function buildReportEl(version,scope){
     agenda:function(){return [cleanClone(document.getElementById('agenda-summary'),version)];},
     goals:function(){return [cleanClone(document.getElementById('gl-summary'),version)];},
     cashflow:function(){return [cleanClone(document.getElementById('cf-summary'),version)];},
-    riskprofile:function(){return [cleanClone(document.getElementById('rp-summary'),version)];},
     strategypaper:function(){return [cleanClone(document.getElementById('sp-summary'),version)];},
     nextsteps:function(){return [cleanClone(document.getElementById('ns-summary'),version)];},
     centrelink:function(){return [cleanClone(sectionEl('centrelink'),version)];},
