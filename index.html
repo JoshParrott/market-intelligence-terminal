@@ -37,6 +37,24 @@ header{border-bottom:2px solid var(--amber);padding:6px 10px 4px;display:flex;fl
 .dot.ok{background:var(--green);box-shadow:0 0 6px var(--green)}
 .dot.bad{background:var(--red);box-shadow:0 0 6px var(--red)}
 .dot.wait{background:var(--amber);box-shadow:0 0 6px var(--amber)}
+
+/* ---------- company search autocomplete ---------- */
+#cmdwrap,#wledit{position:relative}
+.ac-dropdown{position:absolute;top:calc(100% + 2px);left:0;right:0;z-index:80;background:#0d0a02;border:1px solid var(--amber);box-shadow:0 10px 28px rgba(0,0,0,.65);max-height:60vh;overflow-y:auto;display:none;text-align:left}
+.ac-dropdown.open{display:block}
+.ac-item{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:12px 10px;min-height:48px;background:none;border:0;border-bottom:1px dotted #2a2008;color:var(--text);cursor:pointer;font-size:14px;text-align:left}
+.ac-item:last-child{border-bottom:0}
+.ac-item .ac-code{color:var(--amber);font-weight:700;min-width:64px;white-space:nowrap}
+.ac-item .ac-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ac-item .ac-exch{color:var(--dim);font-size:11px;white-space:nowrap}
+.ac-item.on,.ac-item:hover{background:#2a2008}
+.ac-foot{padding:6px 10px;color:#6b5c33;font-size:10.5px;border-top:1px dotted #2a2008}
+body.client .ac-dropdown{background:#fff;border-color:#b9c6d4;box-shadow:0 10px 28px rgba(16,42,67,.18);border-radius:0 0 10px 10px}
+body.client .ac-item{color:#10222f;border-bottom:1px solid #e3ebf2;font-size:15px}
+body.client .ac-item .ac-code{color:#14508c}
+body.client .ac-item .ac-exch{color:#5b6b7a}
+body.client .ac-item.on,body.client .ac-item:hover{background:#eef4fa}
+body.client .ac-foot{color:#5b6b7a;border-top:1px solid #e3ebf2}
 /* ---------- ticker tape ---------- */
 #tapewrap{overflow:hidden;border-bottom:1px solid var(--line);background:#050503;white-space:nowrap;height:24px;position:relative}
 #tape{display:inline-block;padding:3px 0;animation:tape 90s linear infinite;will-change:transform}
@@ -515,7 +533,7 @@ body.client #pdfmenu .pdf-note{color:#5b6b7a}
   <div class="logo">PARROTT <span>MARKET &amp; POLICY TERMINAL</span><small>ADVISER &amp; CLIENT PRESENTATION TOOL · ASX · GLOBAL · FX · COMMODITIES · CRYPTO</small></div>
   <form id="cmdwrap" autocomplete="off">
     <label for="cmd">&gt;</label>
-    <input id="cmd" placeholder="Type ticker + Enter — e.g. CBA, BHP, SPX, GOLD, BTC, HELP" aria-label="Command line">
+    <input id="cmd" placeholder="Type company or ticker — e.g. Commonwealth, CBA, Apple, HELP" aria-label="Command line">
     <button class="hbtn" type="submit">GO</button>
   </form>
   <button class="hbtn" id="refreshbtn" type="button">⟳ REFRESH</button>
@@ -524,7 +542,7 @@ body.client #pdfmenu .pdf-note{color:#5b6b7a}
 </header>
 <div id="tapewrap"><div id="tape">Loading market data…</div></div>
 <div id="help">
-  <b style="color:var(--amber)">COMMANDS</b> — type a ticker and press <kbd>Enter</kbd> to load its chart.
+  <b style="color:var(--amber)">COMMANDS</b> — type a company name or ticker and pick a match (or press <kbd>Enter</kbd>) to load its chart.
   ASX codes work bare (<code>CBA</code>, <code>VAS</code>); US/global use Yahoo symbols (<code>AAPL</code>, <code>NVDA</code>, <code>^FTSE</code>, <code>GC=F</code>).
   Aliases: <code>SPX</code> <code>NDX</code> <code>DOW</code> <code>ASX</code> <code>GOLD</code> <code>OIL</code> <code>IRON</code> <code>BTC</code> <code>ETH</code> <code>AUD</code>.
   Other commands: <code>HELP</code> · <code>REFRESH</code> · <code>ADD &lt;ticker&gt;</code> (to watchlist) · <code>REMOVE &lt;ticker&gt;</code>.
@@ -570,10 +588,10 @@ body.client #pdfmenu .pdf-note{color:#5b6b7a}
     <div class="body">
       <table id="watchlist"></table>
       <form id="wledit" autocomplete="off">
-        <input id="wlinput" placeholder="Add ticker e.g. RIO, VGS, MSFT" aria-label="Add to watchlist">
+        <input id="wlinput" placeholder="Add company or ticker e.g. Rio Tinto, VGS, Microsoft" aria-label="Add to watchlist">
         <button class="hbtn" type="submit">+ ADD</button>
       </form>
-      <div class="hint">ASX codes can be typed bare. Stored in your browser only.</div><div class="src-label" id="lbl-watchlist" ><span class="lbl-adv"><span class="kind live">● LIVE · Source: CNBC delayed quotes · loading…</span></span><span class="lbl-cli"><span class="kind live">Source: CNBC market prices (delayed) · Loading…</span></span></div>
+      <div class="hint">Search by company name or ticker. Stored in your browser only.</div><div class="src-label" id="lbl-watchlist" ><span class="lbl-adv"><span class="kind live">● LIVE · Source: CNBC delayed quotes · loading…</span></span><span class="lbl-cli"><span class="kind live">Source: CNBC market prices (delayed) · Loading…</span></span></div>
     </div>
   </section>
 
@@ -2085,7 +2103,7 @@ stRender();
 
 <footer>
   <b>DATA &amp; LIMITS:</b> Quotes and charts from <b>CNBC</b> (delayed — ASX quotes are not real-time, and outside ASX hours the last close is shown with day change sometimes unavailable), with <b>Yahoo Finance</b> as chart fallback.
-  Crypto from <b>CoinGecko</b>. News headlines from <b>ABC / BBC</b> RSS via rss2json. Iron ore is the 62% Fe CFR China futures reference and updates only on trading days.
+  Crypto from <b>CoinGecko</b>. Company search via <b>Yahoo Finance</b> search (through a public proxy) with an embedded <b>ASX listed-companies directory</b> (checked 1 Jan 2027) as offline fallback. News headlines from <b>ABC / BBC</b> RSS via rss2json. Iron ore is the 62% Fe CFR China futures reference and updates only on trading days.
   If a feed fails, last-known values are shown dimmed with their time rather than invented numbers.
   Prices are indicative only, may be delayed or stale on weekends/holidays (last close shown), and are <b>not financial advice</b>. Verify before acting.
   Refreshes every 60s while the tab is visible. <span id="lastupd"></span>
@@ -2638,6 +2656,2177 @@ function drawChart(){
     const keep = cv.onmousemove; cv.onmousemove = null; drawChart(); cv.onmousemove = keep;
   }
 }
+
+
+/* ================= company-name search (autocomplete) =================
+   Live: Yahoo Finance search API via the same AllOrigins proxy the charts use
+   (keyless; Yahoo sends no CORS headers, so direct browser calls are blocked).
+   Fallback: embedded ASX listed-companies directory (ASX, checked 1 Jan 2027)
+   plus major US names, so search still works if the proxy is down. */
+const ASX_DIR = `14D|1414 Degrees
+29M|29Metals
+T3D|333D
+TCF|360 Capital Mortgage REIT
+TOT|360 Capital REIT
+TDO|3D Energi
+3PL|3P Learning
+49M|49 Metals
+4DX|4Dmedical
+4DS|4Ds Memory
+5GN|5G Networks
+6KA|6K Additive
+88E|88 Energy
+8CO|8Common
+8IH|8I Holdings
+ABG|Abacus Group
+ABC|Abc Commodities
+ABX|Abx Group
+AKG|Academies Australasia Group
+AX1|Accent Group
+ACS|Accent Resources
+ADC|Acdc Metals
+ACQ|Acorn Capital Investment Fund
+ACF|Acrow
+ACR|Acrux
+ACT|Actcelerate International Group
+ACW|Actinogen Medical
+ATV|Activeport Group
+AIV|Activex
+ACU|Acumentis Group
+ACE|Acusensus
+ADH|Adairs
+1AD|Adalta
+ADD|Adavale Resources
+ADA|Adaven
+AHE|Adheris Health
+ADR|Adherium
+AI1|Adisyn
+ADY|Admiralty Resources
+AD1|Adneo
+ABY|Adore Beauty Group
+AHL|Adrad Holdings
+ADS|Adslot
+AVM|Advance Metals
+ANO|Advance Zinctek
+ABV|Advanced Braking Technology
+AEM|Advanced Engineered Materials
+AIH|Advanced Innergy Holdings
+AV1|Adveritas
+ADX|Adx Energy
+AEI|Aeris Environmental
+AIS|Aeris Resources
+AMX|Aerometrex
+AFL|Af Legal Group
+AFT|Afg 2023-1 Trust In Respect Of Series 2023-1
+AF4|Afg 2024-1 Trust In Respect Of Series 2024-1
+AF6|Afg 2025-1 Trust In Respect Of Series 2025-1
+AF5|Afg 2025-1Nc Trust In Respect Of Series 2025-1Nc
+AFP|Aft Pharmaceuticals
+AGL|Agl Energy
+AMN|Agrimin
+AGR|Aguia Resources
+AIX|Ai Private Opportunities Trust
+AIM|Ai-Media Technologies
+A1M|Aic Mines
+APW|Aims Property Securities Fund
+AGI|Ainsworth Game Technology
+AC1|Air Change International
+AIZ|Air New Zealand
+ART|Airtasker
+AJL|Aj Lucas Group
+AKO|Akora Resources
+AEG|Aland Equity Group
+AUQ|Alara Resources
+ALB|Albion Resources
+ABR|Albright Metals
+ALY|Alchemy Resources
+ALC|Alcidion Group
+AAI|Alcoa
+ARN|Aldoro Resources
+AJX|Alexium International Group
+AAL|Alfabs Australia
+1AI|Algorae Pharmaceuticals
+AQX|Alice Queen
+ALK|Alkane Resources
+AQZ|Alliance Aviation Services
+AXN|Alliance Nickel
+AC2|Allied Credit Abs Trust 2025-1P
+AC3|Allied Credit Abs Trust 2025-2
+AC4|Allied Credit Abs Trust 2026-1
+AC5|Allied Credit Abs Trust 2026-2P
+AGE|Alligator Energy
+ALM|Alma Metals
+AMK|Almasar Minerals
+A4N|Alpha Hpa
+ALQ|Als
+ALR|Altair Minerals
+AZI|Altamin
+ATC|Altech Batteries
+ATH|Alterity Therapeutics
+AIQ|Alternative Investment Trust
+ATT|Altitude Minerals
+ARO|Altoro Metals
+AXM|Altrica Advanced Materials
+ALU|Alurion Resources
+ATW|Alvear Tungsten
+ALV|Alvo Minerals
+AMA|Ama Group
+3DA|Amaero
+AM3|Amara Minerals
+AMO|Ambertech
+AMH|Amcil
+AMC|Amcor
+ARR|American Rare Earths
+AT4|American Tungsten & Antimony
+AMU|American Uranium
+AWG|American West Gold
+AW1|American West Metals
+AL3|Aml3D
+AOV|Amotiv
+AMP|Amp
+ATX|Amplia Therapeutics
+AEL|Amplitude Energy
+ALD|Ampol
+AN1|Anagenics
+ANR|Anatara Lifesciences
+ANX|Anax Metals
+ASL|Andean Silver
+ADN|Andromeda Metals
+AF2|Angle Asset Finance - Radian Trust 2025-1
+AF7|Angle Asset Finance - Radian Trust 2025-2
+AF9|Angle Asset Finance - Radian Trust 2026-1
+ANN|Ansell
+ASN|Anson Resources
+AM5|Antares Metals
+ADO|Anteotech
+AVR|Anteris Technologies Global
+AAU|Antilles Gold
+ANT|Antimony Resources
+AZY|Antipa Minerals
+ANZ|ANZ Group Holdings
+APA|Apa Group
+AP2|Apa Infrastructure
+APC|Apc Minerals
+ARY|Apc Spatium Royalties
+AON|Apollo Minerals
+AO2|Apollo Series 2017-2 Trust
+AO3|Apollo Series 2018-1 Trust
+APX|Appen
+AQN|Aquirian
+AQ1|Aqyr
+ARU|Arafura Rare Earths
+ARB|Arb
+AGT|Arbitr Group
+ARC|Arc Funds
+AM7|Arcadia Minerals
+AXE|Archer Materials
+AR9|Archtis
+ARL|Ardea Resources
+ARF|Arena REIT
+AGN|Argenica Therapeutics
+RGT|Argent Biopharma
+ARD|Argent Minerals
+ALI|Argo Global Listed Infrastructure
+ARG|Argo Investments
+AGY|Argosy Minerals
+ARA|Ariadne Australia
+AA2|Ariana Resources
+ARI|Arika Resources
+ALL|Aristocrat Leisure
+AHK|Ark Mines
+A1N|Arn Media
+ARX|Aroa Biosurgery
+ALA|Arovella Therapeutics
+AR2|Arris Holdings Berhad
+AMD|Arrow Minerals
+ARV|Artemis Resources
+ATG|Articore Group
+AYA|Artrya
+AAJ|Aruma Resources
+AS1|Asara Resources
+AFA|Asf Group
+ASH|Ashley Services Group
+ATB|Asian Development Bank
+APZ|Aspen Group
+ASP|Aspermont
+AKM|Aspire Mining
+ASV|Asset Vision Co
+APL|Associate Global Partners
+AAR|Astral Resources
+ATR|Astron
+UUU|ASX Company Advisors Elodgement
+ASX|ASX
+AHN|Athena Resources
+A11|Atlantic Lithium
+ALX|Atlas Arteria
+ATP|Atlas Pearls
+AEU|Atomic Eagle
+AT1|Atomo Diagnostics
+AMS|Atomos
+ATA|Atturra
+AUB|Aub Group
+AIA|Auckland International Airport
+CYB|Aucyber
+ACP|Audalia Resources
+AUA|Audeara
+AD8|Audinate Group
+AUG|Augustus Minerals
+AKN|Auking Mining
+AAM|Aumega Metals
+AXQ|Aura Consolidated Group
+AEE|Aura Energy
+AUV|Auravelle Metals
+AKA|Aureka
+AMI|Aurelia Metals
+AWJ|Auric Mining
+AUR|Auris Minerals
+AZJ|Aurizon Holdings
+1AE|Aurora Energy Metals
+A3D|Aurora Labs
+AUE|Aurum Resources
+AOA|Ausmon Resources
+ANV|Ausnet Services Holdings Pty
+AQD|Ausquest
+ABB|Aussie Broadband
+ASB|Austal
+AHC|Austco Healthcare
+ANG|Austin Engineering
+AYT|Austin Metals
+AGD|Austral Gold
+AR1|Austral Resources Australia
+A8G|Australasian Metals
+AN3|Australia And New Zealand Banking Group
+AYM|Australia United Mining
+AAT|Australian Adventure Tourism Group
+AAC|Australian Agricultural Company
+AAP|Australian Agricultural Projects
+ABE|Australian Bond Exchange Holdings
+ACL|Australian Clinical Labs
+XCL|Australian Commonwealth Government Loans
+AXX|Australian Competition & Consumer Commission
+ACM|Australian Critical Minerals
+AHF|Australian Dairy Nutritionals
+AEF|Australian Ethical Investment
+AFG|Australian Finance Group
+AFI|Australian Foundation Investment Company
+AGC|Australian Gold And Copper
+AOK|Australian Oil Company
+AQC|Australian Pacific Coal
+AR3|Australian Rare Earths
+AIC|Australian Securities & Investment Commission
+ASQ|Australian Silica Quartz Group
+AUI|Australian United Investment Company
+AYU|Australian Unity
+AVL|Australian Vanadium
+AVG|Australian Vintage
+ATS|Australis Oil & Gas
+ASG|Autosports Group
+AVA|Ava Risk Group
+AVD|Avada Group
+AVE|Avecho Biotechnology
+AEV|Avenira
+AVW|Avira Resources
+AVH|Avita Medical
+AXL|Axel Ree
+AXR|Axiant Resources
+AXP|Axp Energy
+AXI|Axtec
+AZ9|Azzuro Resources
+BBN|Baby Bunting Group
+BPP|Babylon Pump & Power
+BTI|Bailador Technology Investments
+BM1|Ballard Mining
+BMR|Ballymore Resources
+B01|Banco Santander S.A
+BOQ|Bank Of Queensland
+BMN|Bannerman Energy
+BAP|Bapcor
+BAK|Barkly Rare Earths
+BJY|Barrenjoey Group
+BGD|Barton Gold Holdings
+BRY|Barys Resources
+BSN|Basin Energy
+BAS|Bass Oil
+BRL|Bathurst Resources
+BM8|Battery Age Minerals
+BMH|Baumart Holdings
+BMM|Bayan Mining And Minerals
+BDX|Bcal Diagnostics
+BCI|Bci Minerals
+BPT|Beach Energy
+BLX|Beacon Lighting Group
+BCN|Beacon Minerals
+BCC|Beam Communications Holdings
+BMT|Beamtree Holdings
+BTL|Beetaloo Energy Australia
+B4P|Beforepay Group
+BGA|Bega Cheese
+BFG|Bell Financial Group
+BVR|Bellavista Resources
+BGL|Bellevue Gold
+BEN|Bendigo And Adelaide Bank
+BHD|Benjamin Hornigold
+BEL|Bentley Capital
+BNZ|Benz Mining
+BEO|Beonic
+BKY|Berkeley Energia
+BEZ|Besra Gold
+QOZ|Betashares Australia 200 Fundamental Value ETF
+EX2|Betashares Australian Ex-20 Portfolio Diversifier ETF
+BHY|Betashares Australian Major Bank Hybrids Index ETF
+MTU|Betashares Australian Momentum ETF
+AQL|Betashares Australian Quality ETF
+AEC|Betashares Australian Shares Catholic Values ETF
+SML|Betashares Australian Small Companies Select ETF
+GEA|Betashares Geared Australian Equities Complex ETF
+HYL|Betashares S&P Australian Shares High Yield ETF
+G20|Betashares Wealthbuilder Aus200 Geared Complex ETF
+BET|Betmakers Technology Group
+BBT|Betr Entertainment
+BYD|Beyond Discovery
+BWN|Bhagwan Marine
+BHP|BHP Group
+BRI|Big River Industries
+BIM|Bindi Metals
+BGT|Bio-Gene Technology
+BIO|Biome Australia
+BIT|Biotron
+BIS|Bisalloy Steel Group
+BSR|Bison Resources
+BKI|Bki Investment Company
+BKB|Black Bear Minerals
+BCA|Black Canyon
+BC8|Black Cat Syndicate
+BHL|Black Horse Mining
+BPG|Black Pearl Group
+BKT|Black Rock Mining
+BSX|Blackstone Minerals
+BWF|Blackwall
+BW7|Blackwattle Series Rmbs Trust No. 7
+BW6|Blackwattle Series Rmbs Trust No.6
+BB1|Blinklab
+XYZ|Block
+BLS|Bls Pharmaceuticals
+BLU|Blue Energy
+BHI|Blue Horizon Intel
+BNL|Blue Star Helium
+BSL|Bluescope Steel
+BS1|Bluestone Prime 2024-1 Trust
+BLG|Bluglass
+BMC|Bmc Minerals
+BBC|Bnk Banking
+BOA|Boa Resources
+BML|Boab Metals
+BOL|Boom Logistics
+BST|Boresight
+BOE|Boss Energy
+BTE|Botala Energy
+BOT|Botanix Pharmaceuticals
+BOC|Bougainville Copper
+BUY|Bounty Oil & Gas
+BP1|Bp Capital Markets P.L.C
+BPH|Bph Energy
+BPM|Bpm Minerals
+BRN|Brainchip Holdings
+BXB|Brambles
+BVS|Bravura Solutions
+BCM|Brazilian Critical Minerals
+BRE|Brazilian Rare Earths
+BTM|Breakthrough Minerals
+BRG|Breville Group
+BGE|Bridge Saas
+BTR|Brightstar Resources
+BBL|Brisbane Broncos
+BGP|Briscoe Group Australasia
+BCK|Brockman Mining
+BH6|Broken Hill Gold
+BHM|Broken Hill Mines
+BRK|Brookside Energy
+BSA|Bsa
+BFL|Bsp Financial Group
+BTC|Btc Health
+BUS|Bubalus Resources
+BUB|Bubs Australia
+BNR|Bulletin Resources
+BDM|Burgundy Diamond Mines
+BUR|Burley Minerals
+BRU|Buru Energy
+BTN|Butn
+BUX|Buxton Resources
+BWP|Bwp Group
+C29|C29 Metals
+CDM|Cadence Capital
+CDO|Cadence Opportunities Fund
+CCM|Cadoux
+DXA|Caisse Francaise De Financement Local
+CX1|Caixabank, S.A
+CXL|Calix
+CMB|Cambium Bio
+CHL|Camplify Holdings
+CP8|Canadian Phosphate
+CAN|Cann Group
+CAE|Cannindah Resources
+CBY|Canterbury Resources
+CAY|Canyon Resources
+CX8|Capability X
+CAA|Capral
+CRS|Caprice Resources
+CMM|Capricorn Metals
+CSC|Capstone Copper
+CAQ|Caq Holdings
+CAR|Car Group
+CVV|Caravel Minerals
+CRB|Carbine Resources
+CG1|Carbonxt Group
+CTQ|Careteq
+CDP|Carindale Property Trust
+CIN|Carlton Investments
+CMA|Carma
+CVN|Carnarvon Energy
+CAV|Carnavale Resources
+CCE|Carnegie Clean Energy
+CCV|Cash Converters International
+CPN|Caspin Resources
+CMD|Cassius Mining
+CST|Castile Resources
+CTN|Catalina Resources
+CYL|Catalyst Metals
+CAT|Catapult Sports
+CXU|Cauldron Energy
+CVR|Cavalier Resources
+CAZ|Cazaly Resources
+CD1|Cd Private Equity Fund I
+CD2|Cd Private Equity Fund Ii
+CD3|Cd Private Equity Fund Iii
+CWP|Cedar Woods Properties
+CLA|Celsius Resources
+CTM|Centaurus Metals
+CTP|Central Petroleum
+CAF|Centrepoint Alliance
+CNI|Centuria Capital Group
+C2F|Centuria Funds Management
+CIP|Centuria Industrial REIT
+COF|Centuria Office REIT
+CTS|Ceretas
+CYV|Ceryvyn Therapeutics
+CTT|Cettire
+CGR|Cgn Resources
+CHN|Chalice Mining
+CEL|Challenger Gold
+CIM|Challenger Im Capital
+CGF|Challenger
+CIA|Champion Iron
+CCA|Change Financial
+CHI|Channel Infrastructure Nz
+CHR|Charger Metals
+CC9|Chariot Resources
+CDV|Charter Hall Deep Value Yield REIT
+CHC|Charter Hall Group
+CLW|Charter Hall Long Wale REIT
+CQR|Charter Hall Retail REIT
+CQE|Charter Hall Social Infrastructure REIT
+X2C|Chi-X Australia 200 Market Capitalisation Price Return Index
+CHW|Chilwa Minerals
+CHM|Chimeric Therapeutics
+CNU|Chorus
+C79|Chrysos
+CTO|Citigold
+CCX|City Chic Collective
+CVL|Civmec
+C7A|Clara Resources Australia
+CU6|Clarity Pharmaceuticals
+CNQ|Clean Teq Water
+CWY|Cleanaway Waste Management
+CSX|Cleanspace Holdings
+CPV|Clearvue Technologies
+COV|Cleo Diagnostics
+CC5|Clever Culture Systems
+CAM|Clime Capital
+CIW|Clime Investment Management
+CUV|Clinuvel Pharmaceuticals
+CLG|Close The Loop
+CLV|Clover
+CEH|Coast Entertainment Holdings
+COB|Cobalt Blue Holdings
+CBO|Cobram Estate Olives
+CBE|Cobre
+COH|Cochlear
+COD|Coda Minerals
+CDA|Codan
+CDE|Codeifai
+CDR|Codrus Minerals
+COG|Cog Financial Services
+CGS|Cogstate
+CKA|Cokal
+COL|Coles Group
+CKF|Collins Foods
+COI|Comet Ridge
+CBA|Commonwealth Bank Of Australia
+GSB|Commonwealth Of Australia
+GSI|Commonwealth Of Australia
+CCG|Comms Group
+CF1|Complii Fintech Solutions
+CMP|Compumedics
+CPU|Computershare
+CND|Condor Energy
+CNJ|Conico
+CML|Connected Minerals
+CQT|Conneqt Health
+CXZ|Connexion Mobility
+CRD|Conrad Asia Energy
+CR1|Constellation Resources
+CT1|Constellation Technologies
+CEN|Contact Energy
+CBL|Control Bionics
+CPM|Cooper Metals
+COY|Coppermoly
+CZN|Corazon Mining
+CR3|Core Energy Minerals
+CXO|Core Lithium
+CRN|Coronado Global Resources
+CTD|Corporate Travel Management
+CMO|Cosmo Metals
+COS|Cosol
+CUP|Count
+CB1|Coventry Bond Trust 2026-1
+CYG|Coventry Group
+CGO|Cpt Global
+CCR|Credit Clear
+CCP|Credit Corp Group
+CRG|Crigen Resources
+CRI|Critica
+CMG|Critical Minerals Group
+CRR|Critical Resources
+CMW|Cromwell Property Group
+CTE|Cryosite
+CPL|CSL Finance
+CSL|CSL
+CLX|Cti Logistics
+CUE|Cue Energy Resources
+CUF|Cufe
+CUL|Cullen Resources
+CPO|Culpeo Minerals
+CVB|Curvebeam Ai
+CCL|Cuscal
+CVC|Cvc
+CYQ|Cycliq Group
+CYC|Cyclopharm
+CYP|Cynata Therapeutics
+CYM|Cyprium Metals
+CZR|Czr Resources
+D3E|D3 Energy
+DAL|Dalaroo Metals
+DBI|Dalrymple Bay Infrastructure
+DLY|Daly Resources
+DNK|Danakali
+DTM|Dart Mining
+DTL|Data#3
+DDT|Datadot Technology
+DWG|Dataworks Group
+DTR|Dateline Resources
+DEM|De.Mem
+DAI|Decidr Ai Industries
+DYL|Deep Yellow
+DEL|Delorean
+DLI|Delta Lithium
+DGH|Desane Group Holdings
+DM1|Desert Metals
+DSM|Desert Minerals
+DES|Desoto Resources
+DRR|Deterra Royalties
+DVP|Develop Global
+DEV|Devex Resources
+DXS|Dexus
+DXC|Dexus Convenience Retail REIT
+DXI|Dexus Industria REIT
+DGL|Dgl Group
+DGR|Dgr Global
+DBO|Diablo Resources
+DRX|Diatreme Resources
+DDR|Dicker Data
+DGT|Digico Infrastructure REIT
+DCC|Digitalx
+DXB|Dimerix
+DAF|Discovery Resources
+DJW|Djerriwarrh Investments
+DOC|Doctor Care Anywhere Group
+DME|Dome Gold Mines
+DN1|Dominion Income Trust 1
+DMN|Dominion Investment Group
+DMP|Domino'S Pizza Enterprises
+DVL|Dorsavi
+DTZ|Dotz Nano
+DOW|Downer Edi
+DPM|Dpm Metals
+DRE|Dreadnought Resources
+DA8|Driver Australia Eight Trust
+D11|Driver Australia Eleven Trust
+DAM|Driver Australia Master Trust
+DA9|Driver Australia Nine Trust
+DAT|Driver Australia Seven Trust
+D10|Driver Australia Ten Trust
+DRO|Droneshield
+DUB|Dubber
+DUG|Dug Technology
+DKM|Duketon Mining
+DUN|Dundas Minerals
+DUR|Duratec
+DSK|Dusk Group
+DBF|Duxton Farms
+DXN|Dxn
+DYM|Dynamic Metals
+DNL|Dyno Nobel
+E79|E79 Gold Mines
+APE|Eagers Automotive
+EM2|Eagle Mountain Mining
+EPY|Earlypay
+EE1|Earths Energy
+EGA|Eastern Gas
+EFE|Eastern Resources
+EAU|Eau Lithium
+EBO|Ebos Group
+EBR|Ebr Systems
+ECH|Echelon Resources
+EIQ|Echoiq
+EPM|Eclipse Metals
+EGR|Ecograf
+ECP|Ecp Emerging Growth
+ECS|Ecs Botanics Holdings
+EDE|Eden Innovations
+EDU|Edu Holdings
+EDO|El Dorado Goldfields
+ELD|Elders
+EOS|Electro Optic Systems Holdings
+E25|Element 25
+ELT|Elementos
+EL8|Elevate Uranium
+ELV|Elevra Lithium
+EXL|Elixinol Wellness
+EXR|Elixir Energy
+ELK|Elk Range Mining
+ELS|Elsight
+EVO|Embark Early Education
+EMB|Embelton
+EM3|Emc Gold
+EHL|Emeco Holdings
+EMR|Emerald Resources
+EMT|Emetals
+EMA|Eminence Minerals
+EMI|Emirates Nbd Pjsc
+EML|Eml Payments
+EMD|Empax Group
+EMP|Emperor Energy
+ERL|Empire Resources
+EMU|Emu
+EMV|Emvision Medical Devices
+ENR|Encounter Resources
+EDV|Endeavour Group
+ERG|Eneco Refresh
+EAX|Energy Action
+EF2|Energy Fuels
+EME|Energy Metals
+EOL|Energy One
+ERA|Energy Resources Of Australia
+EGY|Energy Technologies
+ETM|Energy Transition Minerals
+EWC|Energy World
+EGG|Enero Group
+ENL|Enlitic
+ENV|Enova Mining
+ENT|Enterprise Metals
+ENP|Entropy Neurodynamics
+ECT|Environmental Clean Technologies
+EGL|Environmental Group Limited (The)
+EPI|Epiminder
+EPN|Epsilon Healthcare
+EPX|Epx
+EQR|Eq Resources
+EQT|Eqt Holdings
+EQX|Equatorial Resources
+EQU|Equus Energy
+ERD|Eroad
+ESR|Estrella Resources
+ESK|Etherstack
+EGH|Eureka Group Holdings
+EMN|Euro Manganese
+EUZ|Europa Metals
+EMH|European Metals Holdings
+ERE|European Resources
+EZL|Euroz Hartleys Group
+EVE|Eve Health Group
+EMC|Everest Metals
+EFR|Everflow Resources
+EG1|Evergold Minerals
+EV8|Everlast Minerals
+EVG|Evion Group
+EV1|Evolution Energy Minerals
+EVN|Evolution Mining
+EVT|Evt
+EVZ|Evz
+EXT|Excite Technology Services
+EXP|Experience Co
+10X|Exultant Mining
+EZZ|Ezz Life Science Holdings
+FAL|Falcon Metals
+FMN|Famien Resources
+FEG|Far East Gold
+FAR|Far
+FNR|Far Northern Resources
+FRM|Farm Pride Foods
+FPC|Fat Prophets Global Contrarian Fund
+FFG|Fatfish Group
+FBR|Fbr
+FDC|Fdc Consolidated Holdings
+FXG|Felix Gold
+FLX|Felix Group Holdings
+FEX|Fenix Resources
+FFI|Ffi Holdings
+FID|Fiducian Group
+FIN|Fin Resources
+FRI|Finbar Group
+FDR|Finder Energy Holdings
+FND|Findi
+FCL|Fineos Corporation Holdings
+FNX|Finexia Financial Group
+FRB|Firebird Metals
+FRE|Firebrick Pharma
+FFM|Firefly Metals
+FAU|First Au
+FGR|First Graphene
+FL1|First Lithium
+FSD|First Scandium
+FM3|Firstmac Mortgage Funding Trust No. 4 Series 1-2020
+FM5|Firstmac Mortgage Funding Trust No.4 Series 2-2020
+FCT|Firstwave Cloud Technology
+FPH|Fisher & Paykel Healthcare
+FZR|Fitzroy River
+FSI|Flagship Investments
+FLG|Flagship Minerals
+FPR|Fleetpartners Group
+FWD|Fleetwood
+FBU|Fletcher Building
+FRX|Flexiroam
+FLT|Flight Centre Travel Group
+FLC|Fluence
+FG1|Flynn Gold
+FMR|Fmr Resources
+FML|Focus Minerals
+FGH|Foresta Group Holdings
+FRS|Forrestania Resources
+FEL|Forte Energy
+FMG|Fortescue
+FUN|Fortuna Metals
+FOS|Fos Capital
+FHS|Freehill Mining
+FLN|Freelancer
+FRW|Freightways Group
+FCF|Fremantle Community Financial Services
+FDV|Frontier Digital Ventures
+FHE|Frontier Energy
+FSA|Fsa Group
+FUL|Fulcrum Lithium
+FGX|Future Generation Australia
+FGG|Future Generation Global
+FME|Future Metals
+G11|G11 Resources
+G50|G50
+GEM|G8 Education
+GLN|Galan Lithium
+GAP|Gale Pacific
+GAL|Galileo Mining
+GDF|Garda Property Group
+GML|Gateway Mining
+GBM|Gbm Resources
+GCM|Gcm
+GDI|Gdi Property Group
+GLF|Gemlife Communities Group
+GDG|Generation Development Group
+GNE|Genesis Energy
+GMD|Genesis Minerals
+GES|Genesis Resources
+GSS|Genetic Signatures
+GEN|Genmin
+GTK|Gentrack Group
+GNP|Genusplus Group
+GPR|Geopacific Resources
+GIB|Gib Mining
+GLM|Gilmore Metals
+GM1|Gladiator Metals
+GLC|Glencore
+GC1|Glennon Small Companies
+GLE|Glg
+GGM|Global Gold Mining
+GLH|Global Health
+GL1|Global Lithium Resources
+GFL|Global Masters Fund
+ETP|Global X Metal Securities Australia
+GOL|Global X Physical Gold Structured
+GLB|Globe International
+GBE|Globe Metals & Mining
+GM9|Gmd Dummy Underlying Eto
+GD8|Go-Dx Corporation (Aust)
+GHY|Gold Hydrogen
+GMN|Gold Mountain
+GA8|Goldarc Resources
+GED|Golden Deeps
+GDR|Golden Dragon Mining
+GGR|Golden Globe Resources
+GHM|Golden Horse Minerals
+G88|Golden Mile Resources
+GSM|Golden State Mining
+GMG|Goodman Group
+GG8|Gorilla Gold Mines
+GOW|Gowing Bros
+GPT|Gpt Group
+GQG|Gqg Partners
+GNG|Gr Engineering Services
+GNC|Graincorp
+GGE|Grand Gulf Energy
+GRR|Grange Resources
+GTI|Gratifii
+GBL|Great Bear Exploration
+GBR|Great Boulder Resources
+GR8|Great Dirt Resources
+GDM|Great Divide Mining
+GNM|Great Northern Minerals
+GSN|Great Southern Mining
+GTE|Great Western Exploration
+GGP|Greatland Resources
+GG1|Green & Gold Minerals
+GT1|Green Technology Metals
+GT3|Green360 Technologies
+GRE|Greentech Metals
+GRV|Greenvale Energy
+GW1|Greenwing Resources
+GRX|Greenx Metals
+G6M|Group 6 Metals
+G1C|Group One Capital
+GOZ|Growthpoint Properties Australia
+GCI|Gryphon Capital Income Trust
+GTN|Gtn
+GSE|Gulf Stream Energy
+GUL|Gullewa
+GUM|Gumtree Australia Markets
+GYG|Guzman Y Gomez
+GWA|Gwa Group
+GRS|Gwardar Resources
+GWR|Gwr Group
+HCF|H&G High Conviction
+H2G|H2G
+H3E|H3 Energy
+HAL|Halo Technologies Holdings
+HMG|Hamelin Gold
+HSN|Hansen Technologies
+HMY|Harmoney
+HT8|Harris Technology Group
+HVN|Harvey Norman Holdings
+HAS|Hastings Technology Metals
+HAV|Havilah Resources
+HWK|Hawk Resources
+HIO|Hawsons Iron
+HAW|Hawthorn Resources
+HZR|Hazer Group
+HLS|Healius
+HCW|Healthco Healthcare And Wellness REIT
+HGH|Heartland Group Holdings
+HM1|Hearts And Minds Investments
+HVY|Heavy Minerals
+HRE|Heavy Rare Earths
+HLI|Helia Group
+HE8|Helios Energy
+HLX|Helix Resources
+HLO|Helloworld Travel
+HMD|Heramed
+HPR|High Peak Royalties
+HCL|Highcom
+HFR|Highfield Resources
+HLM|Highland Metals
+HPG|Hipages Group Holdings
+HIT|Hitech Group Australia
+HIQ|Hitiq
+HMC|Hmc Capital
+HCT|Holista Colltech
+HDN|Homeco Daily Needs REIT
+HRN|Horizon Gold
+HZN|Horizon Oil
+HN8|Hornet Minerals
+HOR|Horseshoe Metals
+HCH|Hot Chili
+HC1|Household Capital 2025-1 Rmbs Trust
+HC2|Household Capital 2026-1 Rmbs Trust
+HUB|Hub24
+HFY|Hubify
+HUM|Humm Group
+HYD|Hydrix
+HYT|Hyterra
+IS3|I Synergy Group
+IF1|Iberdrola Finanzas, S.A.U
+ICL|Iceni Gold
+ICE|Icetana
+ID1|Identifai Genetics
+ID8|Identitii
+IEL|Idp Education
+IDT|Idt Australia
+IG6|Ig6 Advanced Materials
+IGN|Ignite
+IGO|Igo
+IKE|Ikegps Group
+IIC|Illuminator Investment Company
+ILT|Iltani Resources
+ILU|Iluka Resources
+IMA|Image Resources
+IBX|Imagion Biosystems
+IMD|Imdex
+IME|Imexhs
+IMC|Immuron
+IMM|Immutep
+IPC|Imperial Pacific
+IMR|Imricor Medical Systems
+IMU|Imugene
+IAM|Income Asset Management Group
+IDA|Indiana Resources
+IGM|Indigo Metals
+IBK|Industrial Bank Of Korea
+IND|Industrial Minerals
+I88|Infini Resources
+INF|Infinity Metals
+IMI|Infinity Mining
+IFG|Infocus Group Holdings
+ITS|Infotrust
+IFN|Infragreen Group
+IFT|Infratil
+INA|Ingenia Communities Group
+ING|Inghams Group
+INN|Innovaero Technologies
+IIQ|Inoviq
+IAG|Insurance Australia Group
+IDX|Integral Diagnostics
+IRI|Integrated Research
+ICR|Intelicare Holdings
+IMB|Intelligent Monitoring Group
+IEQ|International Equities
+IFX|International Finance
+IVG|Invert Graphite
+IVR|Investigator Silver
+ICU|Investor Centre
+INV|Investsmart Group
+IXC|Invex Therapeutics
+IVZ|Invictus Energy
+IVX|Invion
+IOD|Iodm
+IOV|Ion Video
+ION|Iondrive
+INR|Ioneer
+IXR|Ionic Rare Earths
+IPG|Ipd Group
+IPX|Iperionx
+IPH|Iph
+IRE|Iress
+IBR|Iron Bear Resources
+IRD|Iron Road
+IBC|Ironbark Balanced Income
+IAA|Ishares Asia 50 ETF
+IZZ|Ishares China Large-Cap ETF
+IEU|Ishares Europe ETF
+IOO|Ishares Global 100 ETF
+IVE|Ishares Msci Eafe ETF
+IEM|Ishares Msci Emerging Markets ETF
+IJP|Ishares Msci Japan ETF
+IKO|Ishares Msci South Korea ETF
+IVV|Ishares S&P 500 ETF
+IJH|Ishares S&P Mid-Cap ETF
+IJR|Ishares S&P Small-Cap ETF
+ILA|Island Pharmaceuticals
+ITM|Itech Minerals
+IGL|Ive Group
+JRL|Jacaranda Natural Resources
+JGH|Jade Gas Holdings
+JHX|James Hardie Industries
+JAL|Jameson Resources
+JAN|Janison Education Group
+JNS|Janus Electric Holdings
+JAT|Jatcorp
+JAV|Javelin Minerals
+JBH|Jb Hi-Fi
+JCS|Jcurve Solutions
+JLL|Jindalee Lithium
+JYC|Joyce
+JDO|Judo Capital Holdings
+JIN|Jumbo Interactive
+JNO|Juno Minerals
+JPR|Jupiter Energy
+JMS|Jupiter Mines
+KSC|K & S
+KAM|K2 Asset Management Holdings
+KLR|Kaili Resources
+KAU|Kaiser Reef
+KZR|Kalamazoo Resources
+KAL|Kalgoorlie Gold Mining
+KM1|Kali Metals
+KPO|Kalina Power
+KAN|Kantra Copper
+KAO|Kaoko Metals
+KIT|Kapstream Investment Trust
+KAR|Karoon Energy
+KAT|Katana Capital
+KPG|Kelly Partners Group Holdings
+KLS|Kelsian Group
+KEY|Key Petroleum
+KFW|Kfw
+KGL|Kgl Resources
+KLI|Killi Resources
+KSL|Kina Securities
+KYP|Kinatico
+KCC|Kincora Copper
+KKO|Kinetiko Energy
+KRR|King River Resources
+KFM|Kingfisher Mining
+KI1|Kingfisher Trust 2019-1
+KF1|Kingfisher Trust 2026-2
+KCN|Kingsgate Consolidated
+KNG|Kingsland Minerals
+KRM|Kingsrose Mining
+KSN|Kingston Resources
+KKC|Kkr Credit Income Fund
+KLV|Klevo Group
+KMD|Kmd Brands
+KNO|Knosys
+KOB|Koba Resources
+KGN|Kogan.Com
+KP2|Kore Potash
+KOV|Korvest
+KTA|Krakatoa Resources
+KTK|Ktek Aerosystems
+KNI|Kuniko
+KYN|Kyron Capital Group
+GLS|L1 Global Long Short Fund
+LGF|L1 Gold Fund
+L1G|L1 Group
+LSF|L1 Long Short Fund
+LR1|La Trobe Financial Capital Markets Trust 2023-1
+LR4|La Trobe Financial Capital Markets Trust 2023-2
+LR3|La Trobe Financial Capital Markets Trust 2024-1
+LR5|La Trobe Financial Capital Markets Trust 2024-2
+LR6|La Trobe Financial Capital Markets Trust 2024-3
+LR7|La Trobe Financial Capital Markets Trust 2025-1
+LR8|La Trobe Financial Capital Markets Trust 2026-1
+LR9|La Trobe Financial Capital Markets Trust 2026-2
+LA1|La Trobe Financial Capital Markets Trust 2026-3
+LF1|La Trobe Private Credit Fund
+LAC|Lac Gold
+LSA|Lachlan Star
+LSJ|Laishi Liquor
+LKE|Lake Resources
+LKO|Lakes Blue Energy
+LAM|Laramide Resources
+LRK|Lark Distilling Co
+LRV|Larvotto Resources
+LBL|Laserbond
+LAT|Latitude 66
+LCN|Latitude Australia Credit Card Loan Note Trust
+LC3|Latitude Australia Personal Loans Series 2025-2 Trust
+LFS|Latitude Group Holdings
+LMG|Latrobe Magnesium
+LCL|Lcl Resources
+LED|Ldr Capital Property Fund
+LEL|Le Minerals
+LM1|Leeuwin Metals
+LEX|Lefroy Exploration
+LCY|Legacy Iron Ore
+LGM|Legacy Minerals Holdings
+LEG|Legend Mining
+LLC|Lendlease Group
+LGI|Lgi
+LFT|Li-Ft Power
+LIS|Li-S Energy
+LFG|Liberty Financial Group
+LP1|Liberty Prime Series 2021-1
+360|Life360
+LIC|Lifestyle Communities
+LNW|Light & Wonder
+L1M|Lightning Minerals
+LML|Lincoln Minerals
+LIN|Lindian Resources
+LAU|Lindsay Australia
+LNQ|Linq Minerals
+LIO|Lion Energy
+LRM|Lion Rock Minerals
+LSX|Lion Selection Group
+LI8|Lion Series 2020-1 Trust
+LN1|Lion Series 2022-1 Trust
+LN2|Lion Series 2023-1 Trust
+LN3|Lion Series 2024-1 Trust
+LTR|Liontown
+LMS|Litchfield Minerals
+LPM|Lithium Plus Minerals
+LU7|Lithium Universe
+LGP|Little Green Pharma
+LIT|Livium
+LO1|Lloyds Banking Group
+LPE|Locality Planning Energy Holdings
+LKY|Locksley Resources
+LDR|Lode Resources
+LSR|Lodestar Minerals
+LCE|London City Equities
+LRD|Lord Resources
+LOT|Lotus Resources
+LVE|Love Group Global
+LOV|Lovisa Holdings
+LRT|Lowell Resources Fund
+LTP|Ltr Pharma
+LDX|Lumos Diagnostics Holdings
+LM8|Lunnon Metals
+LUX|Lux Copper
+LYL|Lycopodium
+LYC|Lynas Rare Earths
+MBM|M Battery Materials
+M3M|M3 Mining
+MA1|Ma Credit Income Trust
+MA2|Ma Credit Portfolio Holdings
+MAF|Ma Financial Group
+ML3|Ma Money Pinnacle Residential Securitisation Trust 2025-1
+ML4|Ma Money Residential Securitisation Trust 2024-1
+ML2|Ma Money Residential Securitisation Trust 2025-1
+ML5|Ma Money Residential Securitisation Trust 2026-1
+ML1|Ma Money Residential Securitisation Trust 2026-3
+MGH|Maas Group Holdings
+MNE|Macallum New Energy
+MIO|Macarthur Minerals
+M7T|Mach7 Technologies
+MAH|Macmahon Holdings
+MBL|Macquarie Bank
+MQG|Macquarie Group
+MAQ|Macquarie Technology Group
+M4M|Macro Metals
+MAD|Mader Group
+MBH|Maggie Beer Holdings
+MAG|Magmatic Resources
+MGT|Magnetite Mines
+MGU|Magnum Mining And Exploration
+MGL|Magontec
+M24|Mamba Exploration
+M79|Mammoth Minerals
+MRL|Manda Resources
+MAN|Mandrake Resources
+MNO|Mango Metals
+MHC|Manhattan Gold
+MTL|Mantle Minerals
+MKR|Manuka Resources
+MPK|Many Peaks Minerals
+MC2|Marimaca Copper
+MRT|Maritana Minerals
+MEU|Marmota
+MMA|Maronan Metals
+MQR|Marquee Resources
+MVL|Marvel Gold
+MYE|Mastermyne Group
+MAT|Matsa Resources
+M96|Maverick Minerals Australia
+MAV|Maverick Uranium
+MXI|Maxiparts
+MFD|Mayfield Childcare
+MYG|Mayfield Group Holdings
+MYX|Mayne Pharma Group
+MBG|Mb Gold
+MCM|Mc Mining
+MML|Mclaren Minerals
+MMS|Mcmillan Shakespeare
+MCP|Mcpherson'S
+MSG|Mcs Services
+MMR|Mec Resources
+MM8|Medallion Metals
+MZT|Medallion Trust Series 2016-2
+MZ1|Medallion Trust Series 2017-1
+MZ2|Medallion Trust Series 2017-2
+MPL|Medibank Private
+MVP|Medical Developments International
+MEK|Meeka Metals
+MEG|Megado Minerals
+MP1|Megaport
+MAY|Melbana Energy
+MEM|Memphasys
+MCY|Mercury Nz
+MEZ|Meridian Energy
+MNC|Merino & Co
+MSB|Mesoblast
+MBK|Metal Bank
+MHK|Metal Hawk
+MPW|Metal Powder Works
+MTM|Metallium
+MLS|Metals Australia
+MLX|Metals X
+MGA|Metalsgrove Mining
+MTS|Metcash
+MEI|Meteoric Resources
+MEL|Metgasco
+MOT|Metrics Income Opportunities Trust
+MXT|Metrics Master Income Trust
+MRE|Metrics Real Estate Multi-Strategy Fund
+MF3|Metro Finance 2023-1 Trust
+MF5|Metro Finance 2023-2 Trust
+MF4|Metro Finance 2024-1 Trust
+MF6|Metro Finance 2025-1 Trust
+MF8|Metro Finance 2026-1 Trust
+MMI|Metro Mining
+MPP|Metro Performance Glass
+MFF|Mff Capital Investments
+MGX|Mgx Resources
+MHJ|Michael Hill International
+MX1|Micro-X
+MAP|Microba Life Sciences
+MAM|Microequities Asset Management Group
+MM1|Midas Minerals
+MDI|Middle Island Resources
+MNB|Minbos Resources
+MDX|Mindax
+MIN|Mineral Resources
+MI6|Minerals 260
+MEX|Minerals Exploration
+M2R|Miramar Resources
+MSX|Miro Sciences
+MIR|Mirrabooka Investments
+MGR|Mirvac Group
+MSV|Mitchell Services
+MTH|Mithril Silver And Gold
+MLG|Mlg Oz
+MM2|Mme Autopay Abs 2024-1 Trust
+MM5|Mme Autopay Abs 2025-1 Trust
+MM4|Mme Pl 2025-1 Trust
+MOM|Moab Minerals
+MOH|Moho Resources
+MND|Monadelphous Group
+MVF|Monash Ivf Group
+MME|Moneyme
+MRZ|Mont Royal Resources
+MNV|Monvia
+ML8|Moonlight Resources
+1MC|Morella
+MEC|Morphic Ethical Equities Fund
+MXO|Motio
+MTO|Motorcycle Holdings
+MHM|Mount Hope Mining
+MRD|Mount Ridley Mines
+MOV|Move Logistics Group
+MPR|Mpr Australia
+MRQ|Mrg Metals
+M2M|Mt Malcolm Mines
+MSI|Multistack International
+MCA|Murray Cod Australia
+MPX|Mustera Property Group
+MCO|Myeco Group
+MYR|Myer Holdings
+MYS|Mystate
+N1H|N1 Holdings
+NAG|Nagambie Resources
+NC6|Nanollose
+NNO|Nanopac Innovation
+NAN|Nanosonics
+NVU|Nanoveu
+NCC|Naos Emerging Opportunities Company
+NAC|Naos Founders & Owners Company
+NSC|Naos Small Cap Opportunities Company
+NYM|Narryer Metals
+NAB|National Australia Bank
+NRO|National Rmbs Trust 2018-1 In Respect Of Series 2018-1
+NRP|National Rmbs Trust 2022-1 In Respect Of Series 2022-1
+RM1|National Rmbs Trust 2024-1
+NA1|National Rmbs Trust 2026-1
+NBS|Nationwide Building Society
+NMR|Native Mineral Resources Holdings
+NGI|Navigator Global Investments
+NCR|Ncr Resources
+NES|Nelson Resources
+NMT|Neometals
+NWL|Netwealth Group
+NHU|Neu Horizon Uranium
+NEU|Neuren Pharmaceuticals
+NRZ|Neurizer
+NUZ|Neurizon Therapeutics
+NTI|Neurotech International
+NAE|New Age Exploration
+NFM|New Frontier Minerals
+NHC|New Hope
+NMG|New Murchison Gold
+XNC|New South Wales Treasury
+NZK|New Zealand King Salmon Investments
+NEM|Newmont
+NPM|Newpeak Metals
+NWS|News
+NME|Nex Metals Exploration
+NX1|Nexalis Therapeutics
+NXG|Nexgen Energy (Canada)
+NXN|Nexsen
+NXT|Nextdc
+NXD|Nexted Group
+NXM|Nexus Minerals
+NGE|Nge Capital
+NGX|Ngx
+NH3|Nh3 Clean Energy
+NHF|Nib Holdings
+NCK|Nick Scali
+NIC|Nickel Industries
+NC1|Nico Resources
+NDO|Nido Education
+NIM|Nimy Resources
+NEC|Nine Entertainment Co. Holdings
+NHE|Noble Helium
+NOL|Nobleoak Life
+NS1|Nodestream
+NL8|Nol8
+NNL|Nordic Resources
+NFL|Norfolk Metals
+NMD|Normandy Minerals
+NRX|Noronex
+NSM|North Stawell Minerals
+NTU|Northern Minerals
+NST|Northern Star Resources
+NRL|Northstone Resources
+NWM|Norwest Minerals
+NOR|Norwood Systems
+EYE|Nova Eye Medical
+NVA|Nova Minerals
+NOV|Novatti Group
+NVQ|Noviqtech
+NVO|Novo Resources
+NVX|Novonix
+NW1|Now Trust 2024-1
+NOX|Noxopharm
+NWH|Nrw Holdings
+NTM|Nt Minerals
+NTD|Ntaw Holdings
+NUC|Nuchev
+NGY|Nuenergy Gas
+NFN|Nufarm Finance (Nz)
+NUF|Nufarm
+NXL|Nuix
+NGS|Nutritional Growth Solutions
+NYR|Nyrada
+NZM|Nzme
+OKJ|Oakajee
+OAK|Oakridge International
+OCL|Objective
+OSS|Ocean Sciences
+OCN|Oceana Metals
+OCA|Oceania Healthcare
+OCT|Octava Minerals
+ODE|Odessa Minerals
+ODY|Odyssey Gold
+OFX|Ofx Group
+OLI|Oliver'S Real Food
+OLY|Olympio Metals
+OYS|Olympus 2024-2 Trust
+OY1|Olympus 2025-1 Trust
+OMH|Om Materials Holdings
+OMA|Omega Oil & Gas
+OMG|Omg Group
+OBL|Omni Bridgeway
+OM1|Omnia Metals Group
+OSL|Oncosil Medical
+1CG|One Click Group
+ONE|Oneview Healthcare
+OLL|Openlearning
+OPH|Ophir High Conviction Fund
+OIL|Optiscan Imaging
+OBM|Ora Banda Mining
+OMX|Orange Minerals
+OBT|Orbit Resources
+OEC|Orbital
+OB1|Orbminco
+ODA|Orcoda
+OR2|Orde Series 2025-1 Trust
+OR4|Orde Series 2026-1 Trust
+ORD|Ordell Minerals
+ZOR|Ordinary (Unlisted/Listed - Cosacs)
+OR3|Ore Resources
+ORE|Orezone Gold
+ORI|Orica
+ORG|Origin Energy
+ORN|Orion Minerals
+ORA|Orora
+ORP|Orpheus Uranium
+OCC|Orthocell
+ORT|Ortus Minerals
+OSM|Osmond Resources
+OSX|Osteopore
+OEL|Otto Energy
+OVT|Ovanti
+OWL|Overwatch Technologies
+OZM|Ozaurum Resources
+OZZ|Ozz Resources
+PAC|Pacific Current Group
+PEB|Pacific Edge
+PLA|Pacific Lime And Cement
+PXR|Pacific Resources
+PCK|Painchek
+PDN|Paladin Energy
+PM1|Palisade Metals
+PAF|Pan African Resources
+PCL|Pancontinental Energy
+PA3|Panorama Auto Trust 2023-3
+PA2|Panorama Auto Trust 2024-1
+PA4|Panorama Auto Trust 2024-3
+PA5|Panorama Auto Trust 2025-1
+PA6|Panorama Auto Trust 2025-3
+PA7|Panorama Auto Trust 2026-1
+PA8|Panorama Auto Trust 2026-2
+PA9|Panorama Auto Trust 2026-3
+PFE|Pantera Minerals
+PNT|Panther Metals
+PNR|Pantoro Gold
+PPY|Papyrus Australia
+PBL|Parabellum Resources
+PAR|Paradigm Biopharmaceuticals
+PGC|Paragon Care
+PRB|Parbo Resources
+PKD|Parkd
+PWN|Parkway Corporate
+PL3|Patagonia Lithium
+PSL|Paterson Resources
+PKY|Pathkey.Ai
+PAT|Patriot Resources
+PTN|Patronus Resources
+PAB|Patrys
+PC2|Pc Gold
+PDI|Pdi Gold
+PKP|Peak Processing
+PKO|Peako
+PLG|Pearl Gull Iron
+PPC|Peet
+PMI|Pegmont Mines
+PCG|Pengana Capital Group
+PCX|Pengana Global Private Credit Trust
+PIA|Pengana International Equities
+PE1|Pengana Private Equity Trust
+PEN|Peninsula Energy
+5GG|Pentanet
+PPE|Peoplein
+PC3|Pepper Commercial And Residential Securities Trust No. 2
+PPM|Pepper Money
+PP2|Pepper Prime 2025-1 Trust
+PP3|Pepper Prime Trust 2026-1
+PEP|Pepper Residential Securities Trust No. 39
+PR4|Pepper Residential Securities Trust No. 40
+PR5|Pepper Residential Securities Trust No. 41
+PU8|Pepper Sparkz Trust No.8
+PU9|Pepper Sparkz Trust No.9
+PIL|Peppermint Innovation
+PER|Percheron Therapeutics
+PGD|Peregrine Gold
+PRN|Perenti
+PCI|Perpetual Credit Income Trust
+PIC|Perpetual Equity Investment Company
+PPT|Perpetual
+PEC|Perpetual Resources
+PRU|Perseus Mining
+PWR|Peter Warren Automotive Holdings
+PXA|Pexa Group
+PHX|Pharmx Technologies
+PHO|Phosco
+PET|Phoslock Environmental Technologies
+PR2|Piche Resources
+PGL|Pilbara Gold
+PGY|Pilot Energy
+PNI|Pinnacle Investment Management Group
+PIM|Pinnacle Minerals
+PNC|Pioneer Credit
+PMM|Pioneer Minerals
+PVT|Pivotal Metals
+PFM|Platformo
+PGM|Platina Resources
+PL8|Plato Income Maximiser
+PLY|Playside Studios
+PLC|Plc Resources
+PLT|Plenti Group
+PLS|Pls Group
+PGF|Pm Capital Global Opportunities Fund
+PMT|Pmet Resources
+PVE|Po Valley Energy
+POD|Podium Minerals
+3DP|Pointerra
+PBH|Pointsbet Holdings
+PXX|Polarx
+POL|Polymetals Resources
+PNV|Polynovo
+PNN|Power Minerals
+POW|Powerhaus Uranium
+PCP|Powerhouse Capital Partners
+PPK|Ppk Group
+PPS|Praemium
+PL9|Prairie Lithium
+PMV|Premier Investments
+PTX|Prescient Therapeutics
+PTL|Prestal Holdings
+PFG|Prime Financial Group
+PEQ|Pritchard Equity
+PRG|Prl Global
+PME|Pro Medicus
+PRX|Prodigy Gold
+POC|Progress 2022-1 Trust
+POF|Progress 2022-2 Trust
+POE|Progress 2023-1 Trust
+POH|Progress 2023-2 Trust
+POG|Progress 2024-1 Trust
+PGS|Progress 2024-2 Trust
+POI|Progress 2025-1 Trust
+PO2|Progress 2025-2 Trust
+POJ|Progress 2026-1 Trust
+PRM|Prominence Energy
+PFP|Propel Funeral Partners
+PRO|Prophecy International Holdings
+PSC|Prospect Resources
+PIQ|Proteomics International Laboratories
+PV1|Provaris Energy
+PRL|Province Resources
+ATM|Pt Antam (Persero) Tbk
+PTR|Ptr Minerals
+PUT|Puma Series 2023-1 Trust
+PUU|Puma Series 2024-1 Trust
+PS2|Puma Series 2024-2 Trust
+PUV|Puma Series 2025-1 Trust
+PUW|Puma Series 2026-1 Trust
+PFT|Pure Foods Tasmania
+P1E|Pure One
+PR1|Pure Resources
+PPL|Pureprofile
+PUR|Pursuit Minerals
+PWH|Pwr Holdings
+PYC|Pyc Therapeutics
+PYX|Pyx Resources
+QAN|Qantas Airways
+QBE|Qbe Insurance Group
+QEM|Qem
+QML|Qmines
+QNB|Qnb Finance
+QAL|Qualitas
+QRI|Qualitas Real Estate Income Fund
+QGL|Quantum Graphite
+XQL|Queensland Treasury
+QFE|Quickfee
+QXR|Qx Resources
+RAC|Racura Oncology
+RAD|Radiopharm Theranostics
+RAG|Ragnar Metals
+RAS|Ragusa Minerals
+RDN|Raiden Resources
+RZI|Raiz Invest
+REP|Ram Essential Services Property Fund
+RAM|Ram Income Capital
+RMS|Ramelius Resources
+RGS|Ramsay Generale De Sante Sa
+RHC|Ramsay Health Care
+RND|Rand Mining
+RAN|Range International
+RCM|Rapid Critical Metals
+RAP|Raptor Metals
+REE|Rarex
+RTH|Ras Technology Holdings
+RBR|Rbr Group
+REA|Rea Group
+RR1|Reach Resources
+RCL|Readcloud
+RDY|Readytech Holdings
+RCE|Recce Pharmaceuticals
+RKN|Reckon
+RFT|Rectifier Technologies
+RHI|Red Hill Minerals
+RDM|Red Metal
+RMX|Red Mountain Mining
+RRA|Red Ridge Australasia
+ROG|Red Sky Energy
+RC1|Redcastle Resources
+RDX|Redox
+RDS|Redstone Resources
+REH|Reece
+RLC|Reedy Lagoon
+RG8|Regal Asian Investments
+RF1|Regal Investment Fund
+RG1|Regal Partners Global Investments
+RPL|Regal Partners
+RGN|Region Group
+REG|Regis Healthcare
+RRL|Regis Resources
+REM|Remsense Technologies
+RNU|Renascor Resources
+RNX|Renegade Exploration
+RNV|Renerve
+RNT|Rent.Com.Au
+RMC|Resimac Group
+RA3|Resimac Series 2024-1Nc
+RMD|Resmed
+RSG|Resolute Mining
+RML|Resolution Minerals
+RHT|Resonance Health
+RBX|Resource Base
+RMI|Resource Minerals International
+REZ|Resources & Energy Group
+RAU|Resouro Strategic Metals
+RFG|Retail Food Group
+REV|Revolution Private Credit Income Trust
+RRR|Revolver Resources Holdings
+RWD|Reward Minerals
+RHY|Rhythm Biosciences
+SGL|Ricegrowers
+RVT|Richmond Vanadium Technology
+RIC|Ridley
+RIE|Riedel Resources
+RRE|Right Resources
+RIM|Rimfire Pacific Mining
+RCR|Rincon Resources
+RIO|Rio Tinto
+RIV|Rivco Australia
+RGL|Riversgold
+RLF|Rlf Agtech
+RMY|Rma Global
+ROC|Rocketboots
+RKT|Rocketdna
+RKB|Rokeby Resources
+RON|Ronin Resources
+RLG|Roolife Group
+RXL|Rox Resources
+RPM|Rpm Automotive Group
+RTG|Rtg Mining
+RWL|Rubicon Water
+RB6|Rubix Resources
+RTR|Rumble Resources
+RFF|Rural Funds Group
+RAR|Russell Investments Australian Responsible Investment ETF
+RDV|Russell Investments High Dividend Australian Shares ETF
+RYD|Ryder Capital
+RYM|Ryman Healthcare
+S2R|S2 Resources
+SBR|Sabre Resources
+SRH|Saferoads Holdings
+SAN|Sagalio Energy
+SB2|Salter Brothers Emerging Companies
+SLD|Saluda Medical
+SFR|Sandfire Resources
+SNC|Sandon Capital Investments
+SFM|Santa Fe Minerals
+SMI|Santana Minerals
+SFV|Santos Finance
+STO|Santos
+SP4|Sapphire Xxix Series 2024-1 Trust
+SP5|Sapphire Xxx Series 2024-2 Trust
+SP6|Sapphire Xxxi Series 2024-3 Trust
+SH1|Sapphire Xxxii Series 2025-1 Trust
+SP7|Sapphire Xxxiii Series 2025-2 Trust
+SH2|Sapphire Xxxiv Series 2026-1 Trust
+SP9|Sapphire Xxxv Series 2026-2 Trust
+SRR|Sarama Resources
+SGA|Sarytogan Graphite
+STN|Saturn Metals
+SND|Saunders International
+SVA|Sava Resources
+SVG|Savannah Goldfields
+SCP|Scalare Partners Holdings
+SCG|Scentre Group
+SCW|Scentre Group Trust 1
+SCA|Scentre Group Trust 1 And Scentre Group Trust 2
+SFC|Schaffer
+SBZ|Schoolblazer
+SDV|Scidev
+SCN|Scorpion Minerals
+SCX|Scx.Ai Holdings
+SEA|Sea Forest
+SFG|Seafarms Group
+SEK|Seek
+SHV|Select Harvests
+SEN|Senetas
+SNS|Sensen Networks
+SPS|Senterprisys
+SOX|Sentinel Exploration
+SNM|Sentinel Metals
+SEQ|Sequoia Financial Group
+BA2|Series 2019-1 Reds Trust
+WE1|Series 2019-1 Wst Trust
+WSE|Series 2021-1 Wst Trust
+WS1|Series 2024-1 Wst Trust
+WS2|Series 2024-2 Wst Trust
+WS3|Series 2026-1 Wst Trust
+SKO|Serko
+SRV|Servcorp
+SSM|Service Stream
+SMG|Seven Media Group
+SGH|Sgh
+SHA|Shape Australia
+SSG|Shaver Shop Group
+SFX|Sheffield Resources
+SHJ|Shine Justice
+SHZ|Shinhan Bank
+SC1|Shinhan Card Co
+SHM|Shriro Holdings
+SNX|Sierra Nevada Gold
+SSL|Sietel
+SIG|Sigma Healthcare
+SAU|Sigma Lithium
+SLX|Silex Systems
+SVL|Silver Mines
+SBK|Silverback Minerals
+SIS|Simble Solutions
+SIO|Simonds Group
+SGM|Sims
+SGC|Sinclair Gold
+SHG|Singular Health Group
+SNG|Siren Gold
+SDR|Siteminder
+SIV|Siv Capital
+SKN|Skin Elements
+SK1|Skinkandy
+SKS|Sks Technologies Group
+SKY|Sky Metals
+SKT|Sky Network Television
+SKC|Skycity Entertainment Group
+SKM|Skylark Minerals
+SPZ|Smart Parking
+SIQ|Smartgroup
+SOC|Soco
+SLA|Solara Minerals
+SET|Solaris Australian Equity Income Plus
+SLM|Solis Minerals
+SLS|Solstice Minerals
+SVR|Solvar
+SMM|Somerset Minerals
+SOM|Somnomed
+SHL|Sonic Healthcare
+S32|South32
+SXE|Southern Cross Electrical Engineering
+SX2|Southern Cross Gold Consolidated
+SUH|Southern Hemisphere Mining
+SPD|Southern Palladium
+SVM|Sovereign Metals
+SZH|Sozohealth Holdings
+SPA|Spacetalk
+SPN|Sparc Technologies
+SPK|Spark New Zealand
+SPG|Spc Global Holdings
+SP3|Spectur
+SPX|Spenda
+SEC|Spheria Emerging Companies
+SEG|Sports Entertainment Group
+SHO|Sportshero
+SIX|Sprintex
+SQX|Sqx Resources
+SRG|Srg Global
+SRJ|Srj Technologies Group
+SS2|Sse
+SSH|Ssh Group
+SBM|St Barbara
+SGQ|St George Mining
+SKK|Stakk
+SMR|Stanmore Resources
+S66|Star Combo Pharma
+SMS|Star Minerals
+SPL|Starpharma Holdings
+GAS|State Gas
+SYI|State Street Spdr Msci Aus Select High Dividend Yield ETF
+STW|State Street Spdr S&P/ASX 200 ETF
+OZF|State Street Spdr S&P/ASX 200 Financials Ex A-REIT ETF
+SLF|State Street Spdr S&P/ASX 200 Listed Property ETF
+OZR|State Street Spdr S&P/ASX 200 Resources ETF
+SFY|State Street Spdr S&P/ASX 50 ETF
+SSO|State Street Spdr S&P/ASX Small Ordinaries ETF
+GVF|Staude Capital Global Value Fund
+SVY|Stavely Minerals
+SDF|Steadfast Group
+SGI|Stealth Group Holdings
+SST|Steamships Trading Company
+SLB|Stelar Metals
+SRZ|Stellar Resources
+STP|Step One Clothing
+STH|Stepchange Holdings
+SGP|Stockland
+SHE|Stonehorse Energy
+SPP|Stonepeak-Plus Infra Debt
+SP2|Stonepeak-Plus Infra2 Trust
+SKG|Storage King Group
+SMX|Strata Minerals
+SOR|Strategic Elements
+SER|Strategic Energy Resources
+SP8|Streamplay Studio
+STK|Strickland Metals
+STX|Strike Energy
+SRK|Strike Resources
+SMN|Structural Monitoring Systems
+SUG|Sugar Terminals
+SLZ|Sultan Resources
+SNZ|Summerset Group Holdings
+SS1|Sun Silver
+SUN|Suncorp Group
+SRL|Sunrise Energy Metals
+SHN|Sunshine Metals
+STM|Sunstone Metals
+SUL|Super Retail Group
+SPQ|Superior Resources
+SLC|Superloop
+SNL|Supply Network
+SRN|Surefire Resources
+STV|Swift Tv
+SWP|Swoop Holdings
+SYL|Symal Group
+SOP|Synertec
+SM1|Synlait Milk
+SNT|Syntara
+SYR|Syrah Resources
+TAH|Tabcorp Holdings
+T88|Taiton Resources
+TLG|Talga Group
+TD1|Tali Digital
+TR2|Tali Resources
+TLM|Talisman Mining
+TAL|Talius Group
+TXR|Talonx Resources
+TWD|Tamawood
+TBN|Tamboran Resources
+TMB|Tambourah Metals
+TAM|Tanami Gold
+TNZ|Tanzanite I Trust
+TR8|Tarrina Resources
+TAT|Tartana Minerals
+TAR|Taruga Minerals
+TFL|Tasfoods
+TAS|Tasman Resources
+TEA|Tasmea
+TIP|Teaminvest Group
+TG1|Techgen Metals
+TNE|Technology One
+TFQ|Telefonica Emisiones, S.A.U
+TLX|Telix Pharmaceuticals
+TLS|Telstra Group
+TIO|Temas Resources
+TEM|Tempest Minerals
+TPW|Temple & Webster Group
+TMS|Tennant Minerals
+T92|Terra Critical Minerals
+TM1|Terra Metals
+TER|Terracom
+TGH|Terragen Holdings
+TMX|Terrain Minerals
+TZN|Terramin Australia
+TNM|Terranova Metals
+TSO|Tesoro Gold
+TES|Test Security
+TET|Tetragon Energy
+TTX|Tetratherix
+TG6|Tg Metals
+A2M|The A2 Milk Company
+AU1|The Agency Group Australia
+WAG|The Australian Wealth Advisors Group
+CCO|The Calmer Co International
+HPC|The Hydration Pharmaceuticals Company
+KOA|The Koala Company
+TLC|The Lottery
+SGR|The Star Entertainment Group
+TGM|Theta Gold Mines
+TT1|Think Tank Residential Series 2024-1 Trust
+TT2|Think Tank Residential Series 2025-2 Trust
+THR|Thor Energy
+TOP|Thorney Opportunities
+TEK|Thorney Technologies
+1TT|Thrive Tribe Technologies
+TIA|Tian An Australia
+TML|Timah Resources
+TNY|Tinybeans Group
+TRP|Tissue Repair
+TTM|Titan Minerals
+TSL|Titanium Sands
+TTT|Titomic
+TVN|Tivan
+TOU|Tlou Energy
+TMK|Tmk Energy
+TOK|Tolu Minerals
+TEE|Top End Energy
+TOR|Torque Metals
+TRE|Toubani Resources
+TVL|Touch Ventures
+THL|Tourism Holdings Rentals
+TWR|Tower
+TPC|Tpc Consolidated
+TPG|Tpg Telecom
+TWL|Trade Window Holdings
+TRJ|Trajan Group Holdings
+TCO|Transmetro
+TA1|Transurban Finance Company Pty
+TCL|Transurban Group
+XVG|Treasury Corporation Of Victoria
+TWE|Treasury Wine Estates
+TKM|Trek Metals
+TGF|Tribeca Global Natural Resources
+TBR|Tribune Resources
+TON|Triton Minerals
+TRI|Trivarx
+TNC|True North Copper
+TRM|Truscott Mining
+TRU|Truscreen Group
+TUA|Tuas
+TGN|Tungsten Mining
+TCG|Turaco Gold
+TRA|Turners Automotive Group
+TSR|Turnstone Resources
+TQ2|Turquoise V Trust
+TQ1|Turquoise Vii Trust
+TSK|Tusker Minerals
+TYX|Tyranna Resources
+TYR|Tyro Payments
+TZL|Tz
+UWC|Underwood Capital
+USL|Unico Silver
+USM|Union Star Metals
+UOS|United Overseas Australia
+UNT|Unith
+UM1|Unity Metals
+UNI|Universal Store Holdings
+UBN|Urbanise.Com
+URF|Us Masters Residential Property Fund
+USC|Us1 Critical Minerals
+UCM|Uscom
+VAL|Valiant Gold
+VR8|Vanadium Resources
+MVB|Vaneck Australian Banks ETF
+MVW|Vaneck Australian Equal Weight ETF
+MVA|Vaneck Australian Property ETF
+MVR|Vaneck Australian Resources ETF
+AQT|Vaneck Msci Australian Quality Plus ETF
+GRN|Vaneck Msci Australian Sustainable Equity ETF
+MVE|Vaneck S&P/ASX Midcap ETF
+MVS|Vaneck Small Companies Masters ETF
+VAN|Vantage Metals
+VBX|Vbx
+VR1|Vection Technologies
+VBS|Vectus Biosystems
+VEE|Veem
+VMS|Venari Minerals
+VNT|Ventia Services Group
+VMC|Venus Metals
+VBC|Verbrec
+VRS|Veris
+VRL|Verity Resources
+VTX|Vertex Minerals
+VGX|Vgx
+VHM|Vhm
+VCX|Vicinity Centres
+VCD|Vicinity Centres Trust
+VIG|Victor Group Holdings
+VTM|Victory Metals
+VKA|Viking Mines
+VEN|Vintage Energy
+VNL|Vinyl Group
+VIP|Vip Gloves
+VGN|Virgin Australia Holdings
+VMM|Viridis Mining And Minerals
+VFX|Visionflex Group
+VGL|Vista Group International
+VLS|Vita Life Sciences
+VTA|Vita Resources
+VHP|Vital Healthcare Property Trust
+VML|Vital Metals
+VHL|Vitasora Health
+VFY|Vitrafy Life Sciences
+VIT|Vitura Health
+VEA|Viva Energy Group
+VVA|Viva Leisure
+VMT|Vmoto
+VPG|Vodafone Group
+VPR|Volt Group
+VRC|Volt Resources
+VSR|Voltaic Strategic Resources
+VUL|Vulcan Energy Resources
+VSL|Vulcan Steel
+VYS|Vysarn
+WAU|Wa Gold
+WA1|Wa1 Resources
+WGN|Wagners Holding Company
+WAA|Wam Active
+WMA|Wam Alternative Assets
+WAM|Wam Capital
+WGB|Wam Global
+WMX|Wam Income Maximiser
+WLE|Wam Leaders
+WMI|Wam Microcap
+WAX|Wam Research
+WAR|Wam Strategic Value
+WTM|Waratah Minerals
+SOL|Washington H. Soul Pattinson And Company
+WAT|Waterco
+W2V|Way 2 Vat
+WPR|Waypoint REIT
+WQG|Wcm Global Growth
+WEF|Wea Finance Llc And Westfield Uk & Europe Finance
+WEB|Webbeds Group
+WJL|Webjet Group
+WBT|Weebit Nano
+WNX|Wellnex Life
+WES|Wesfarmers
+WAF|West African Resources
+WCE|West Coast Silver
+WC1|West Cobar Metals
+WWI|West Wits Mining
+WSR|Westar Resources
+WGR|Western Gold Resources
+WMG|Western Mines Group
+WRX|Western Ridge Resources
+WYX|Western Yilgarn
+WEN|Westfield Uk & Europe Finance
+WGX|Westgold Resources
+WBC|Westpac Banking
+WSI|Weststar Industrial
+WCN|White Cliff Minerals
+WEC|White Energy Company
+WHI|Whitefield Income
+WHF|Whitefield Industrials
+WHC|Whitehaven Coal
+WHK|Whitehawk
+WLC|Whiterock Lithium
+WIA|Wia Gold
+WOA|Wide Open Agriculture
+WC8|Wildcat Resources
+WMC|Wiluna Mining
+WIN|Win Metals
+WEL|Winchester Energy
+WNR|Wingara Ag
+WTN|Winton Land
+WTC|Wisetech Global
+WWG|Wiseway Group
+WZR|Wisr
+WT1|Wisr Momentum Trust 2026-1
+WDS|Woodside Energy Group
+WOW|Woolworths Group
+WOR|Worley
+WOT|Wotso
+WRK|Wrkr
+WTL|Wt Financial Group
+X2M|X2M Connect
+XGL|Xamble Group
+XEN|Xenitra
+XRA|Xenora Minerals
+XRO|Xero
+XL8|Xlr8 Metals
+XPD|Xpedra Resources
+XPN|Xpon Technologies Group
+XRG|Xreality Group
+XF1|Xref
+XRF|Xrf Scientific
+XST|Xstate Resources
+YAL|Yancoal Australia
+YRL|Yandal Resources
+YAR|Yari Resources
+YOJ|Yojee
+YOW|Yowie Group
+YUG|Yugo Metals
+ZLD|Zelira Therapeutics
+ZNC|Zenith Minerals
+ZEO|Zeotech
+ZEU|Zeus Resources
+ZGL|Zicom Group
+ZMM|Zimi
+ZIM|Zimplats Holdings
+ZMI|Zinc Of Ireland
+ZIP|Zip Co
+ZNO|Zoono Group
+ZAG|Zuleika Gold`.split("\n").map(l=>{ const i=l.indexOf("|"); return [l.slice(0,i), l.slice(i+1)]; });
+const US_DIR = [["AAPL","Apple"],["MSFT","Microsoft"],["NVDA","NVIDIA"],["AMZN","Amazon"],["GOOGL","Alphabet (Google)"],["META","Meta Platforms (Facebook)"],["TSLA","Tesla"],["BRK-B","Berkshire Hathaway"],["JPM","JPMorgan Chase"],["V","Visa"],["MA","Mastercard"],["UNH","UnitedHealth"],["XOM","Exxon Mobil"],["WMT","Walmart"],["PG","Procter & Gamble"],["JNJ","Johnson & Johnson"],["HD","Home Depot"],["COST","Costco"],["NFLX","Netflix"],["AMD","Advanced Micro Devices"],["INTC","Intel"],["CRM","Salesforce"],["ORCL","Oracle"],["ADBE","Adobe"],["BAC","Bank of America"],["KO","Coca-Cola"],["PEP","PepsiCo"],["DIS","Walt Disney"],["NKE","Nike"],["MCD","McDonald's"],["CSCO","Cisco"],["PFE","Pfizer"],["ABT","Abbott Laboratories"],["TMO","Thermo Fisher"],["AVGO","Broadcom"],["ACN","Accenture"],["LIN","Linde"],["DHR","Danaher"],["TXN","Texas Instruments"],["QCOM","Qualcomm"],["AMGN","Amgen"],["HON","Honeywell"],["IBM","IBM"],["GE","GE Aerospace"],["CAT","Caterpillar"],["GS","Goldman Sachs"],["MS","Morgan Stanley"],["BLK","BlackRock"],["SCHW","Charles Schwab"],["AXP","American Express"],["SPGI","S&P Global"],["BA","Boeing"],["MMM","3M"],["CVX","Chevron"],["LLY","Eli Lilly"],["MRK","Merck"],["ABBV","AbbVie"],["VZ","Verizon"],["T","AT&T"],["CMCSA","Comcast"],["WFC","Wells Fargo"],["C","Citigroup"],["UBER","Uber"],["ABNB","Airbnb"],["SHOP","Shopify"],["SQ","Block (Square)"],["PYPL","PayPal"],["SPOT","Spotify"],["ZM","Zoom"],["PLTR","Palantir"],["COIN","Coinbase"],["HOOD","Robinhood"],["SPY","SPDR S&P 500 ETF"],["QQQ","Invesco QQQ (Nasdaq-100) ETF"],["VOO","Vanguard S&P 500 ETF"],["VTI","Vanguard Total Stock Market ETF"],["DIA","SPDR Dow Jones ETF"],["IWM","iShares Russell 2000 ETF"],["GLD","SPDR Gold Shares ETF"],["TLT","iShares 20+ Year Treasury Bond ETF"],["EWA","iShares MSCI Australia ETF"]];
+function acLocal(q){
+  const t = q.trim().toUpperCase(); if(t.length < 2) return [];
+  const scored = [];
+  const scan = (list, exch, suffix, boost) => {
+    for(const [code,name] of list){
+      const nm = name.toUpperCase(); let sc = -1;
+      if(code === t) sc = 100;
+      else if(code.startsWith(t)) sc = 80;
+      else if(nm.startsWith(t)) sc = 70;
+      else if(nm.split(/[^A-Z0-9]+/).some(w=>w.startsWith(t))) sc = 55;
+      else if(nm.includes(t)) sc = 35;
+      if(sc >= 0) scored.push({sym:code+suffix, code, name, exch, sc:sc+boost});
+    }
+  };
+  scan(ASX_DIR, "ASX · Australia", ".AX", 5);
+  scan(US_DIR, "US", "", 0);
+  Object.entries(NAMES).forEach(([sym,name])=>{
+    if(sym.toUpperCase().includes(t) || name.toUpperCase().includes(t))
+      scored.push({sym, code:dispSym(sym), name, exch:"Index / market", sc:45});
+  });
+  scored.sort((a,b)=>b.sc-a.sc || a.name.length-b.name.length);
+  const seen = new Set(), out = [];
+  for(const r of scored){ if(!seen.has(r.sym)){ seen.add(r.sym); out.push(r); if(out.length>=8) break; } }
+  return out;
+}
+const acCache = new Map();
+async function acLive(q){
+  const key = q.trim().toLowerCase();
+  if(acCache.has(key)) return acCache.get(key);
+  const url = "https://query1.finance.yahoo.com/v1/finance/search?q=" + encodeURIComponent(q) + "&quotesCount=10&newsCount=0";
+  const data = await fetchJSON(PROXY(url), 7000);
+  const out = (data.quotes||[])
+    .filter(x=>x.symbol && ["EQUITY","ETF","INDEX","MUTUALFUND"].includes(x.quoteType))
+    .map(x=>({sym:x.symbol, code:dispSym(x.symbol), name:x.longname||x.shortname||x.symbol,
+              exch:(x.exchDisp||x.exchange||"") + (x.typeDisp ? " · "+x.typeDisp : "")}));
+  acCache.set(key, out);
+  return out;
+}
+function attachAutocomplete(input, onPick){
+  if(!input) return;
+  const box = document.createElement("div");
+  box.className = "ac-dropdown"; box.setAttribute("role","listbox");
+  input.parentNode.appendChild(box);
+  input.setAttribute("autocomplete","off");
+  let items = [], active = -1, timer = 0, seq = 0;
+  const close = () => { box.classList.remove("open"); box.innerHTML=""; items=[]; active=-1; };
+  const render = (list, note) => {
+    items = list; active = -1;
+    if(!list.length){ close(); return; }
+    box.innerHTML = list.map((r,i)=>
+      `<button type="button" class="ac-item" role="option" data-i="${i}"><span class="ac-code">${esc(r.code)}</span><span class="ac-name">${esc(r.name)}</span><span class="ac-exch">${esc(r.exch)}</span></button>`).join("")
+      + `<div class="ac-foot">${esc(note)}</div>`;
+    box.classList.add("open");
+    box.querySelectorAll(".ac-item").forEach(el=>{
+      el.addEventListener("pointerdown", e=>{ e.preventDefault(); pick(+el.dataset.i); });
+    });
+  };
+  const pick = i => { const r = items[i]; if(!r) return; close(); onPick(r); };
+  const highlight = () => box.querySelectorAll(".ac-item").forEach((el,i)=>el.classList.toggle("on", i===active));
+  const queryOf = () => {
+    let v = input.value;
+    if(input.id === "cmd"){
+      if(/^\s*(HELP|REFRESH|REMOVE|RM)\b/i.test(v)) return null;
+      v = v.replace(/^\s*ADD\s+/i, "");
+    }
+    return v.trim().length >= 2 ? v.trim() : null;
+  };
+  input.addEventListener("input", ()=>{
+    clearTimeout(timer);
+    const q = queryOf();
+    if(!q){ close(); return; }
+    const local = acLocal(q);
+    render(local, "Searching…");
+    const my = ++seq;
+    timer = setTimeout(async ()=>{
+      try{
+        const live = await acLive(q);
+        if(my !== seq || queryOf() !== q) return;
+        const seen = new Set(local.map(r=>r.sym));
+        const merged = local.concat(live.filter(r=>!seen.has(r.sym))).slice(0,8);
+        render(merged.length ? merged : live.slice(0,8), "Company search: Yahoo Finance · ASX directory fallback");
+      }catch(e){
+        if(my !== seq) return;
+        render(local, local.length ? "Live search unavailable — showing ASX/US directory matches" : "");
+      }
+    }, 300);
+  });
+  input.addEventListener("keydown", e=>{
+    if(!box.classList.contains("open")) return;
+    if(e.key === "ArrowDown"){ e.preventDefault(); active = Math.min(active+1, items.length-1); highlight(); }
+    else if(e.key === "ArrowUp"){ e.preventDefault(); active = Math.max(active-1, -1); highlight(); }
+    else if(e.key === "Enter" && active >= 0){ e.preventDefault(); e.stopPropagation(); pick(active); }
+    else if(e.key === "Escape"){ e.preventDefault(); close(); }
+  });
+  input.addEventListener("blur", ()=>setTimeout(close, 150));
+  document.addEventListener("pointerdown", e=>{ if(!box.contains(e.target) && e.target !== input) close(); });
+}
+attachAutocomplete($("cmd"), r=>{
+  const adding = /^\s*ADD\s+/i.test($("cmd").value);
+  $("cmd").value = ""; $("cmd").blur();
+  if(adding) addWatch(r.sym); else selectSymbol(r.sym);
+});
+attachAutocomplete($("wlinput"), r=>{ addWatch(r.sym); $("wlinput").value = ""; $("wlinput").focus(); });
 
 /* ================= commands & events ================= */
 function resolveTicker(raw){
