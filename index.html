@@ -263,7 +263,7 @@ body.client .mode-switch button.on{background:#14508c;color:#fff}
 /* client view: simplify — hide adviser detail (sources, amendments, timelines, methodology) */
 body.client .adviser-only,body.client .leg-card .amend,body.client .leg-timeline{display:none!important}
 
-/* ---------- live feeds + 12 month review ---------- */
+/* ---------- live feeds ---------- */
 #review{display:none;max-width:1900px;margin:0 auto;padding:6px}
 #review.open{display:block}
 body.reviewview main{display:none}
@@ -506,7 +506,6 @@ body.client #pdfmenu .pdf-note{color:#5b6b7a}
   <button class="sidebtn" data-view="legislation" title="Legislation">§<span> Legislation</span></button>
   <button class="sidebtn" data-view="macro" title="Macroeconomics">◈<span> Macro</span></button>
   <button class="sidebtn" data-view="financial-markets" title="Financial Markets">▲<span> Financial Markets</span></button>
-  <button class="sidebtn" data-view="12-month-review" title="12 Month Review">↺<span> 12 Month Review</span></button>
   <button class="sidebtn" data-view="factors" title="Dimensional &amp; Factors">◍<span> Dimensional &amp; Factors</span></button>
   <button class="sidebtn" data-view="watchlist" title="Watchlist">★<span> Watchlist</span></button>
   <button class="sidebtn" data-view="news" title="News">☰<span> News</span></button>
@@ -802,124 +801,6 @@ body.client #pdfmenu .pdf-note{color:#5b6b7a}
 <p style="color:var(--dim);font-size:11px;margin-top:8px">Source: Yahoo Finance dividend-adjusted (total-return) history for the ETF proxies shown, fetched via a public proxy; if that feed fails, cached or 1 Jan 2027 seed values are shown and labelled on each card. Delayed/indicative. Franking credits are not included in the Australian figure, so an Australian taxpayer's after-tax return may be higher.</p>
 </section>
 
-<section id="review" aria-label="12 Month Review">
-<div class="leg-head"><div class="mode-switch" role="group" aria-label="View mode: Adviser or Client"><button type="button" data-mode="adviser" class="on" aria-pressed="true">Adviser</button><button type="button" data-mode="client" aria-pressed="false">Client</button></div><h1>↺ 12 MONTH REVIEW — BALANCED PORTFOLIO &amp; THE YEAR THAT WAS</h1>
-<p class="adviser-only">Weekly commentary, updated with the Monday refresh job. <b style="color:var(--amber2)">Commentary dated 1 Jan 2027.</b> Model balanced portfolio below is an <b>illustrative 60% growth / 40% defensive</b> mix (25% Australian shares, 30% international shares, 5% listed property, 25% Australian bonds, 15% cash), not any actual client portfolio, before fees, tax and franking. Asset returns are total return (dividends/distributions reinvested) via the ETF proxies shown, Yahoo Finance dividend-adjusted history, live-refreshed where the feed loads. <b>Verdict thresholds for a balanced mix:</b> <span style="color:var(--green)"><b>GOOD</b></span> better than +7% (comfortably ahead of inflation) · <span style="color:var(--amber2)"><b>NEUTRAL</b></span> 0% to +7% · <span style="color:var(--red)"><b>BAD</b></span> negative. Past performance is not a reliable indicator of future performance. General information only, not personal advice.</p>
-<div class="src-label" id="lbl-rev-head" ><span class="lbl-adv"><span class="kind illus">◆ ILLUSTRATIVE model portfolio (60/40 mix chosen for this terminal, not a client portfolio) · asset returns: Yahoo Finance dividend-adjusted, LIVE where marked, otherwise last-known 1 Jan 2027 · commentary/timeline SNAPSHOT dated 1 Jan 2027</span></span><span class="lbl-cli"><span class="kind illus">Illustrative example portfolio only — not your portfolio · Returns come from Yahoo Finance fund history; commentary was written on 1 January 2027.</span></span></div><p class="live-line" id="revstatus">Portfolio returns: last-known 1 Jan 2027, live feed refreshing…</p></div>
-<div class="client-only client-note"><b>In plain English:</b> how a typical balanced portfolio — a mix of shares, property, bonds and cash — went over the last 12 months, why it did what it did, and the big economic events behind it. This is general information about markets, not personal advice about your portfolio, and past performance doesn't guarantee future returns.</div>
-<div class="fin-sum" id="revsum"></div>
-<div class="rev-grid" id="revgrid"></div>
-<div class="ret-card"><h2>MODEL ASSETS — RETURNS BY PERIOD</h2><div id="rev-returns"></div><div class="src-label" id="lbl-rev-returns"></div><div class="src-label"><span class="lbl-adv">1D–1Y, YTD (calendar), FYTD (from 1 Jul) and Last FY (1 Jul–30 Jun) cumulative %; 3/5/7/10Y annualised % p.a. Total return, distributions reinvested, before fees/tax/franking.</span><span class="lbl-cli">Short periods show the total change; 3–10 year figures are the average per year. Past performance does not guarantee future performance.</span></div></div>
-<h2 class="leg-sec">Commentary — week of 1 Jan 2027</h2><div class="src-label" id="lbl-commentary" ><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT · Written commentary dated 1 Jan 2027, based on the model returns above and ABS/RBA/APH sources linked on Macro &amp; Legislation tabs · refreshed weekly</span></span><span class="lbl-cli"><span class="kind snap">Written on 1 January 2027 from the figures above · Updated weekly</span></span></div>
-<div class="rev-card">
-<p class="adviser-only"><b>Adviser version:</b> The model balanced portfolio returned about <b>+6.0%</b> over the 12 months to 31 Dec 2026 — a <b>neutral-to-solid</b> year: ahead of headline inflation (4.9%/yr to Oct) by roughly 1 point in real terms, but short of the +7% "good year" bar. International shares did the heavy lifting (+10.3% via VGS, AUD unhedged), Australian shares contributed steadily (+6.3% total return via IOZ, dividends roughly doubling the +3.2% price-only index), and defensive assets finally earned their keep — bonds +4.1% (VAF) and cash +4.5% (AAA) with the RBA cash rate ending the year at 4.85% after a November hike. The drag was listed property (−7.0% via VAP), hurt by higher-for-longer rates and the CGT/negative-gearing reforms legislated in June. The story of the year was inflation that wouldn't die: trimmed mean rose to 3.8%, forcing the RBA, Fed, ECB, BoJ, RBNZ and Bank of Canada into December hikes, while unemployment drifted up to 4.8% and GDP grew just 1.9%/yr. For clients: diversification worked as designed — no single asset class carried or sank the portfolio — but real returns were thin, and the 1 Jul 2027 CGT/negative-gearing start date is now the key planning horizon for property holders.</p>
-<p><b>Client version:</b> If you had a balanced portfolio — roughly 60% in growth assets like shares and 40% in steadier assets like bonds and cash — it likely grew by about <b>6% over the year</b>. That's a fair, middle-of-the-road result: ahead of inflation, so your money went slightly forwards in real terms, but not a boom year. Overseas shares were the star, Australian shares chipped in steadily (dividends did a lot of the work), and bonds and cash paid a decent return for the first time in years because interest rates stayed high. Property trusts went backwards, which held the total down. The big backdrop was stubborn inflation, which kept central banks raising rates into December. The lesson of the year: spreading money across different asset types smoothed the ride — nothing carried the portfolio, and nothing sank it.</p>
-</div>
-<h2 class="leg-sec">Economic events — last 12 months</h2><div class="src-label" id="lbl-timeline" ><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT · Timeline compiled 1 Jan 2027 from ABS, RBA, APH Bills, Federal Register of Legislation &amp; central-bank decisions (linked on Macro/Legislation tabs)</span></span><span class="lbl-cli"><span class="kind snap">Compiled 1 January 2027 from ABS, Reserve Bank, Parliament and central-bank sources</span></span></div>
-<div class="rev-card"><div class="timeline">
-<div><b>13 Mar 2026</b> — Division 296 extra tax on super balances over $3m becomes law (applies from 1 Jul 2026).</div>
-<div><b>12 May 2026</b> — Federal Budget: CGT discount to be replaced by CPI indexation + 30% minimum tax; negative gearing limited to new builds, grandfathering cut-off Budget night.</div>
-<div><b>26 Jun 2026</b> — CGT/negative-gearing reforms pass with 33 Senate amendments (incl. SMSF residential borrowing ban added) and receive Royal Assent; new rules start 1 Jul 2027.</div>
-<div><b>1 Jul 2026</b> — Payday Super begins; Division 296 starts.</div>
-<div><b>10 Aug 2026</b> — SMSF ban on new residential-property limited recourse borrowing commences.</div>
-<div><b>Sep qtr 2026</b> — GDP +0.3% in the quarter, +1.9%/yr; household saving ratio falls to 5.1%; wages +3.5%/yr, still behind inflation.</div>
-<div><b>Oct 2026</b> — Headline CPI 4.9%/yr, trimmed mean 3.8%/yr (released 25 Nov) — inflation re-accelerating, well above the RBA's 2–3% band.</div>
-<div><b>3 Nov 2026</b> — RBA hikes cash rate +0.25 to 4.85%; holds on 8 Dec.</div>
-<div><b>Nov 2026</b> — Unemployment 4.8%; full-time jobs fall 41,800 in the month; business conditions weakest outside the pandemic since the GFC (NAB).</div>
-<div><b>2 Dec 2026</b> — Discretionary-trust 30% minimum tax and Tax Reform No. 3 clarifications receive assent; private health rebate age uplift removal legislated (starts 1 Apr 2027, Age Pensioners protected).</div>
-<div><b>Dec 2026</b> — Global tightening wave: Fed, ECB, Bank of Japan, RBNZ and Bank of Canada all hike; Bank of England holds 4.00%.</div>
-<div><b>31 Dec 2026</b> — Year closes: Japan the only "good" major share market (+11.0% total return); China −22.4%, India −6.4%; Australia +6.3% with dividends reinvested.</div>
-</div>
-<p class="src-label">Sources: ABS CPI/Labour Force/National Accounts/WPI, RBA, APH Bills, Federal Register of Legislation, central bank decisions — as linked on the Macro and Legislation tabs. Timeline and commentary refresh with the weekly Monday job; portfolio returns refresh live from Yahoo Finance where the feed loads.</p></div>
-</section>
-<!--MODELLING-->
-<style>
-#modelling{display:none;max-width:1900px;margin:0 auto;padding:6px}
-#modelling.open{display:block}
-body.modview main{display:none}
-body.modview header .mode-switch{display:none}
-.mod-grid{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:6px;align-items:start}
-@media(max-width:900px){.mod-grid{grid-template-columns:1fr}}
-.mod-card{background:var(--panel);border:1px solid var(--line);padding:12px 14px;margin-bottom:6px}
-.mod-card h2{color:var(--amber);letter-spacing:2px;font-size:13px;margin-bottom:8px}
-body.client .mod-card{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(16,42,67,.07);padding:18px 20px}
-body.client .mod-card h2{color:#102a43;letter-spacing:0;font-size:20px;text-transform:none}
-.mod-field{margin:10px 0}
-.mod-field label{display:block;color:var(--dim);font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px}
-body.client .mod-field label{font-size:14px;letter-spacing:0;text-transform:none;color:#33536e}
-.mod-field input,.mod-field select{width:100%;box-sizing:border-box;background:#000;color:var(--amber2);border:1px solid var(--line2);padding:10px;font-size:16px;font-family:inherit}
-body.client .mod-field input,body.client .mod-field select{background:#fff;color:#102a43;border-color:#b9c6d4;border-radius:8px}
-.mod-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.mod-help{color:var(--dim);font-size:11px;margin-top:3px;line-height:1.5}
-body.client .mod-help{font-size:13px}
-.mod-toggle{display:flex;border:1px solid var(--line2);margin-bottom:12px}
-.mod-toggle button{flex:1;min-height:48px;background:#000;color:var(--dim);border:0;font-size:14px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;font-family:inherit}
-.mod-toggle button.on{background:var(--amber);color:#000;font-weight:700}
-body.client .mod-toggle{border-color:#b9c6d4;border-radius:10px;overflow:hidden}
-body.client .mod-toggle button{background:#eef2f6;color:#5b6b7a;letter-spacing:0;text-transform:none;font-size:16px}
-body.client .mod-toggle button.on{background:#14508c;color:#fff}
-#mod-run{width:100%;min-height:52px;background:var(--amber);color:#000;border:0;font-weight:700;font-size:15px;letter-spacing:1px;cursor:pointer;margin-top:12px;font-family:inherit}
-body.client #mod-run{background:#14508c;color:#fff;border-radius:10px;letter-spacing:0}
-.mod-headline{font-size:44px;font-weight:700;line-height:1.1;color:var(--amber2)}
-body.client .mod-headline{color:#14508c;font-size:52px}
-.mod-bar{height:14px;background:#1a1405;position:relative;margin:8px 0 4px;border:1px solid var(--line2)}
-body.client .mod-bar{background:#e8eef4;border-color:#cfdce8;border-radius:7px;overflow:hidden}
-.mod-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--green)}
-body.client .mod-bar i{background:#177245}
-.mod-probs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:10px 0}
-.mod-prob{border:1px solid var(--line);padding:10px;text-align:center;background:var(--panel2,#0d0a02)}
-body.client .mod-prob{background:#eef2f6;border-radius:10px}
-.mod-prob b{font-size:26px;display:block;color:var(--white)}
-body.client .mod-prob b{color:#102a43}
-.mod-prob span{color:var(--dim);font-size:11px}
-body.client .mod-prob span{font-size:13px}
-#modelling-chart{width:100%;height:320px;display:block}
-.mod-table{width:100%;border-collapse:collapse;font-size:12px}
-.mod-table td,.mod-table th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;color:var(--text)}
-.mod-table th{color:var(--amber);letter-spacing:1px;text-transform:uppercase;font-size:10px}
-body.client .mod-table{font-size:15px}
-body.client .mod-table th{color:#102a43;letter-spacing:0;text-transform:none;font-size:14px}
-.mod-warn{border:1.5px solid var(--orange);padding:12px 14px;margin-bottom:6px;color:var(--text);background:var(--panel)}
-body.client .mod-warn{background:#fdf3e0;border-color:#e3b959;border-radius:14px;color:#22303d}
-</style>
-<!--FACTORS-AGENDA-->
-<style>
-#factors,#agenda{display:none;max-width:1900px;margin:0 auto;padding:6px}
-#factors.open,#agenda.open{display:block}
-body.facview main,body.agview main{display:none}
-body.facview header .mode-switch,body.agview header .mode-switch{display:none}
-.fac-verdicts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px;margin:6px 0}
-.fac-card{background:var(--panel);border:1px solid var(--line);padding:12px 14px}
-.fac-card h3{color:var(--amber);letter-spacing:1px;font-size:13px}
-body.client .fac-card{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(16,42,67,.07);padding:18px 20px}
-body.client .fac-card h3{color:#102a43;letter-spacing:0;font-size:18px}
-.fac-big{font-size:26px;font-weight:700;margin:6px 0}
-.ag-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px;margin:6px 0}
-.ag-tile{background:var(--panel);border:2px solid var(--line);padding:12px;cursor:pointer;text-align:left;color:var(--text);font:inherit;width:100%}
-.ag-tile h3{color:var(--amber);font-size:13px;letter-spacing:.5px;margin-bottom:4px}
-.ag-tile p{color:var(--dim);font-size:11px}
-.ag-tile .ag-prompt{color:var(--amber2);font-size:11px;margin-top:6px}
-.ag-tile.sel{border-color:var(--amber);background:#1d1503}
-.ag-tile.sel h3:before{content:"✓ "}
-body.client .ag-tile{background:#fff;border-color:#d5dee8;border-radius:14px;padding:16px}
-body.client .ag-tile h3{color:#102a43;font-size:17px}
-body.client .ag-tile p{color:#44586c;font-size:14px}
-body.client .ag-tile.sel{border-color:#14508c;background:#eaf2fa}
-.ag-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:8px 0}
-.ag-controls label{font-size:11px;color:var(--dim);display:block}
-.ag-controls input{background:#000;border:1px solid var(--line2);color:var(--text);padding:9px;font:inherit}
-body.client .ag-controls input{background:#fff;border-color:#b9c6d4;border-radius:8px;color:#102a43}
-.ag-btn{background:var(--amber);color:#000;border:0;padding:11px 18px;font-weight:700;cursor:pointer;font:inherit}
-.ag-btn.ghost{background:none;border:1px solid var(--line2);color:var(--amber)}
-body.client .ag-btn{background:#14508c;color:#fff;border-radius:999px}
-body.client .ag-btn.ghost{background:#fff;color:#14508c;border-color:#14508c}
-.ag-item{display:flex;gap:8px;align-items:flex-start;border-bottom:1px solid var(--line);padding:10px 2px}
-.ag-item .ag-num{font-weight:700;color:var(--amber);min-width:26px}
-body.client .ag-item .ag-num{color:#14508c}
-.ag-item .ag-body{flex:1}
-.ag-item button{background:none;border:1px solid var(--line2);color:var(--dim);cursor:pointer;padding:4px 9px;font:inherit}
-body.client .ag-item button{border-color:#b9c6d4;color:#14508c;border-radius:6px}
-</style>
 <section id="factors" aria-label="Dimensional and Factors">
 <div class="leg-head"><div class="mode-switch" role="group" aria-label="View mode: Adviser or Client"><button type="button" data-mode="adviser" class="on" aria-pressed="true">Adviser</button><button type="button" data-mode="client" aria-pressed="false">Client</button></div><h1>◍ DIMENSIONAL &amp; FACTORS — HAVE THE TILTS ADDED VALUE?</h1>
 <p><span class="lbl-adv">Factor premiums (Value HML, Profitability RMW, Small cap SMB) from the Ken French Data Library, Fama/French 5 Factors (2×3), Asia Pacific ex Japan and North America. Dimensional fund performance from Dimensional Australia fact sheets. Active vs passive from the SPIVA Australia Scorecard.</span><span class="lbl-cli">We invest with tilts towards smaller companies, cheaper (value) companies and more profitable companies. This page checks honestly whether each tilt has actually added value — and how active managers, index funds and factor funds have compared.</span></p>
@@ -2878,11 +2759,11 @@ init();
   var btns=document.querySelectorAll('.sidebtn');
   function show(view){
     btns.forEach(function(b){b.classList.toggle('on',b.dataset.view===view||(view==='watchlist'||view==='news')&&b.dataset.view===view);});
-    var leg=view==='legislation';var mac=view==='macro';var fin=view==='financial-markets';var rev=view==='12-month-review';var modv=view==='modelling';var facv=view==='factors';var agv=view==='agenda';
+    var leg=view==='legislation';var mac=view==='macro';var fin=view==='financial-markets';var modv=view==='modelling';var facv=view==='factors';var agv=view==='agenda';
     var ntViews=['cash-flow','centrelink','super-tax','insurance','goals','next-steps','strategy-paper'];
     var ntv=ntViews.indexOf(view)>=0;
-    document.body.classList.toggle('legview',leg);document.body.classList.toggle('macroview',mac);document.body.classList.toggle('finview',fin);document.body.classList.toggle('reviewview',rev);document.body.classList.toggle('modview',modv);document.body.classList.toggle('facview',facv);document.body.classList.toggle('agview',agv);document.body.classList.toggle('ntview',ntv);document.getElementById('factors').classList.toggle('open',facv);document.getElementById('agenda').classList.toggle('open',agv);
-    ntViews.forEach(function(v){var el=document.getElementById(v);if(el)el.classList.toggle('open',v===view);});document.getElementById('modelling').classList.toggle('open',modv);if(modv&&window.loadModelling)window.loadModelling();document.getElementById('review').classList.toggle('open',rev);if(rev&&window.loadReview)window.loadReview();if(rev&&window.loadReturnTables)window.loadReturnTables('review');document.getElementById('macro').classList.toggle('open',mac);document.getElementById('finmarkets').classList.toggle('open',fin);if(fin&&window.loadFin)window.loadFin();if(fin&&window.loadReturnTables)window.loadReturnTables('fin');
+    document.body.classList.toggle('legview',leg);document.body.classList.toggle('macroview',mac);document.body.classList.toggle('finview',fin);document.body.classList.toggle('modview',modv);document.body.classList.toggle('facview',facv);document.body.classList.toggle('agview',agv);document.body.classList.toggle('ntview',ntv);document.getElementById('factors').classList.toggle('open',facv);document.getElementById('agenda').classList.toggle('open',agv);
+    ntViews.forEach(function(v){var el=document.getElementById(v);if(el)el.classList.toggle('open',v===view);});document.getElementById('modelling').classList.toggle('open',modv);if(modv&&window.loadModelling)window.loadModelling();document.getElementById('macro').classList.toggle('open',mac);document.getElementById('finmarkets').classList.toggle('open',fin);if(fin&&window.loadFin)window.loadFin();if(fin&&window.loadReturnTables)window.loadReturnTables('fin');
     document.getElementById('legislation').classList.toggle('open',leg);
     if(view==='watchlist'||view==='news'){
       var el=document.getElementById(view+'-panel');
@@ -2891,7 +2772,7 @@ init();
     try{history.replaceState(null,'','#'+view);}catch(e){}
   }
   btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.view);});});
-  if(location.hash==='#legislation')show('legislation');if(location.hash==='#macro')show('macro');if(location.hash==='#financial-markets')show('financial-markets');if(location.hash==='#12-month-review')show('12-month-review');if(location.hash==='#modelling')show('modelling');if(location.hash==='#factors')show('factors');if(location.hash==='#agenda')show('agenda');['#cash-flow','#centrelink','#super-tax','#insurance','#goals','#next-steps','#strategy-paper'].forEach(function(h){if(location.hash===h)show(h.slice(1));});
+  if(location.hash==='#legislation')show('legislation');if(location.hash==='#macro')show('macro');if(location.hash==='#financial-markets')show('financial-markets');if(location.hash==='#modelling')show('modelling');if(location.hash==='#factors')show('factors');if(location.hash==='#agenda')show('agenda');['#cash-flow','#centrelink','#super-tax','#insurance','#goals','#next-steps','#strategy-paper'].forEach(function(h){if(location.hash===h)show(h.slice(1));});
   var fbtns=document.querySelectorAll('#legfilters .fbtn');
   fbtns.forEach(function(b){b.addEventListener('click',function(){
     fbtns.forEach(function(x){x.classList.toggle('on',x===b);});
@@ -3015,7 +2896,7 @@ init();
 })();
 </script>
 <script>
-/* ---------- live API feeds: legislation stages, cash rates, CPI attempt, 12-month review ----------
+/* ---------- live API feeds: legislation stages, cash rates, CPI attempt ----------
    Sources verified CORS-friendly / keyless 1 Jan 2027:
    - Bill stages: billwatch bills.json (Parliament of Australia data, rebuilt twice daily, CORS *)
    - RBA cash rate: DBnomics mirror of RBA table F1 (CORS)
@@ -3115,69 +2996,6 @@ init();
        if(lab)lab.innerHTML='<span class="lbl-adv"><span class="kind live">● LIVE</span> Source: ABS Data API (CPI) · fetched '+new Date().toLocaleString('en-AU')+' · reference period '+last[ti]+' · commentary is 1 Jan 2027 snapshot</span><span class="lbl-cli"><span class="kind live">Updated today</span> · Source: Australian Bureau of Statistics · Fetched '+new Date().toLocaleString('en-AU')+'</span>';
      }
    }).catch(function(){ /* ABS API unavailable — snapshot stands */ });
-
-  /* ---------- 12 Month Review: model balanced portfolio ---------- */
-  var ASSETS=[
-    ['Australian shares',25,'IOZ.AX','iShares Core S&P/ASX 200 (IOZ)',6.33],
-    ['International shares',30,'VGS.AX','Vanguard MSCI Intl Shares (VGS, AUD unhedged)',10.30],
-    ['Listed property',5,'VAP.AX','Vanguard Australian Property Securities (VAP)',-7.02],
-    ['Australian bonds',25,'VAF.AX','Vanguard Australian Fixed Interest (VAF)',4.05],
-    ['Cash',15,'AAA.AX','BetaShares Australian High Interest Cash (AAA)',4.50]
-  ];
-  var revCache={}; try{revCache=JSON.parse(localStorage.getItem('mt_review')||'{}');}catch(e){}
-  var revTimes={}; try{revTimes=JSON.parse(localStorage.getItem('mt_review_times')||'{}');}catch(e){}
-  var revLive={};
-  var revLoaded=false;
-  function revVerdict(r){return r>7?['good','● GOOD YEAR']:r>=0?['neutral','● NEUTRAL YEAR']:['bad','● BAD YEAR'];}
-  function renderReview(){
-    var grid=document.getElementById('revgrid'); if(!grid)return;
-    var total=0,html='';
-    ASSETS.forEach(function(a){
-      var ret=(revCache[a[2]]!=null?revCache[a[2]]:a[4]);
-      var contrib=a[1]/100*ret; total+=contrib;
-      var col=ret>=0?'var(--green)':'var(--red)';
-      html+='<div class="rev-card"><h3>'+a[0]+' — '+a[1]+'% of portfolio</h3><div class="proxy" style="color:var(--dim);font-size:11px">'+a[3]+' · total return, distributions reinvested</div>'
-        +'<div class="fin-ret" style="color:'+col+'">'+(ret>=0?'+':'')+ret.toFixed(1)+'%</div>'
-        +'<div class="fin-meta">Contribution to portfolio: <b>'+(contrib>=0?'+':'')+contrib.toFixed(2)+' points</b></div>'
-        +'<div class="src-label"><span class="lbl-adv">'+(revLive[a[2]]?'<span class="kind live">● LIVE</span> Source: Yahoo Finance dividend-adjusted history via proxy · fetched '+new Date(revTimes[a[2]]).toLocaleString('en-AU')+' · 12 months to latest close'
-          :revCache[a[2]]!=null?'<span class="kind cache">◐ CACHED</span> Source: Yahoo Finance dividend-adjusted history · last fetched '+(revTimes[a[2]]?new Date(revTimes[a[2]]).toLocaleString('en-AU'):'earlier (time not recorded)')
-          :'<span class="kind snap">◐ SNAPSHOT</span> Source: Yahoo Finance dividend-adjusted history · seed value checked 1 Jan 2027 (12 months to 31 Dec 2026)')+'</span>'
-        +'<span class="lbl-cli">'+(revLive[a[2]]?'<span class="kind live">Updated today</span> · Source: Yahoo Finance, distributions reinvested'
-          :revCache[a[2]]!=null?'<span class="kind cache">Saved figure</span> · Source: Yahoo Finance · Last fetched '+(revTimes[a[2]]?new Date(revTimes[a[2]]).toLocaleString('en-AU'):'earlier')
-          :'<span class="kind snap">Checked 1 Jan 2027</span> · Source: Yahoo Finance, distributions reinvested')+'</span></div></div>';
-    });
-    grid.innerHTML=html;
-    var v=revVerdict(total);
-    document.getElementById('revsum').innerHTML=
-      '<div><b style="color:'+(total>=0?'var(--green)':'var(--red)')+'">'+(total>=0?'+':'')+total.toFixed(1)+'%</b>model balanced portfolio, 12 months<br><span style="color:var(--dim)">60% growth / 40% defensive, before fees &amp; tax</span></div>'
-     +'<div><b class="fin-badge '+v[0]+'" style="font-size:16px">'+v[1]+'</b><br><span style="color:var(--dim)">good &gt; +7% · neutral 0 to +7% · bad &lt; 0%</span></div>'
-     +'<div><b>$'+Math.round(100000*(1+total/100)).toLocaleString('en-AU')+'</b>$100,000 a year ago became<br><span style="color:var(--dim)">◆ ILLUSTRATIVE model only, not a client portfolio · 60/40 mix chosen for this terminal · before fees, tax &amp; franking</span></div>';
-  }
-  window.loadReview=function(){
-    renderReview();
-    if(revLoaded)return; revLoaded=true;
-    var done=0,ok=0;
-    ASSETS.forEach(function(a){
-      var url='https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(a[2])+'?range=1y&interval=1d&events=div';
-      fetchYahoo(url,2).then(function(d){
-        var r=d.chart.result[0],ts=r.timestamp||[],
-            adj=(r.indicators.adjclose&&r.indicators.adjclose[0].adjclose)||[],pairs=[];
-        ts.forEach(function(t,i){if(adj[i])pairs.push(adj[i]);});
-        if(pairs.length<50)throw new Error('short');
-        revCache[a[2]]=(pairs[pairs.length-1]/pairs[0]-1)*100; revTimes[a[2]]=Date.now(); revLive[a[2]]=true; ok++;
-      }).catch(function(){}).then(function(){
-        done++; renderReview();
-        try{localStorage.setItem('mt_review',JSON.stringify(revCache));localStorage.setItem('mt_review_times',JSON.stringify(revTimes));}catch(e){}
-        if(done===ASSETS.length){
-          var el=document.getElementById('revstatus');
-          if(el)el.innerHTML=ok===ASSETS.length
-            ?'<span class="lbl-adv"><span class="kind live">● LIVE</span> All asset returns fetched just now · Yahoo Finance dividend-adjusted history via proxy · '+new Date().toLocaleString('en-AU')+' · model mix is ILLUSTRATIVE · commentary/timeline SNAPSHOT dated 1 Jan 2027, refreshed weekly.</span><span class="lbl-cli"><span class="kind live">Updated today</span> · Illustrative example portfolio · Source: Yahoo Finance · Commentary written 1 January 2027.</span>'
-            :'<span class="lbl-adv"><span class="kind cache">◐ PARTLY CACHED</span> '+ok+' of '+ASSETS.length+' asset classes live just now (Yahoo Finance via proxy); the rest are cached or 1 Jan 2027 seed values — each card is labelled. Model mix is ILLUSTRATIVE; commentary SNAPSHOT dated 1 Jan 2027.</span><span class="lbl-cli"><span class="kind cache">Partly saved</span> · Illustrative example portfolio · '+ok+' of '+ASSETS.length+' parts updated today; the rest show last-known figures, labelled on each card.</span>';
-        }
-      });
-    });
-  };
-  renderReview();
 })();
 </script>
 <!--RETURNS-->
@@ -3334,11 +3152,6 @@ window.loadReturnTables=function(which){
       ['QQQ','US tech — Nasdaq-100 (QQQ)'],['EWU','United Kingdom (EWU)'],['EWJ','Japan (EWJ)'],
       ['EWH','Hong Kong (EWH)'],['FEZ','Europe — Euro Stoxx 50 (FEZ)'],['INDA','India (INDA)'],
       ['MCHI','China (MCHI)'],['EWC','Canada (EWC)'],['ENZL','New Zealand (ENZL)']]);
-  }else if(which==='review'){
-    renderInto('rev-returns','lbl-rev-returns',[
-      ['IOZ.AX','Australian shares (IOZ)','25% of model'],['VGS.AX','International shares (VGS)','30% of model'],
-      ['VAP.AX','Listed property (VAP)','5% of model'],['VAF.AX','Australian bonds (VAF)','25% of model'],
-      ['AAA.AX','Cash (AAA)','15% of model']]);
   }else if(which==='markets'){
     var idx=[['^AXJO','ASX 200'],['^AORD','All Ords'],['^GSPC','S&P 500'],['^IXIC','Nasdaq'],
       ['^DJI','Dow Jones'],['^FTSE','FTSE 100'],['^N225','Nikkei 225'],['^HSI','Hang Seng'],['^STOXX50E','Euro Stoxx 50']];
@@ -3362,7 +3175,7 @@ window.__returns={computeReturns:computeReturns,PERIODS:PERIODS};
 (function(){
 "use strict";
 var wrap=document.createElement('span'); wrap.id='pdfwrap';
-var PDF_SECTIONS=[['agenda','Agenda'],['goals','Goals & Life Events'],['cashflow','Cash Flow & Position'],['modelling','Modelling'],['strategypaper','Strategy Paper'],['nextsteps','Next Steps'],['centrelink','Centrelink Estimator'],['supertax','Super & Tax'],['insurance','Insurance Needs'],['markets','Markets'],['legislation','Legislation'],['macro','Macro'],['financial','Financial Markets'],['review','12 Month Review'],['factors','Dimensional & Factors'],['news','News']];
+var PDF_SECTIONS=[['agenda','Agenda'],['goals','Goals & Life Events'],['cashflow','Cash Flow & Position'],['modelling','Modelling'],['strategypaper','Strategy Paper'],['nextsteps','Next Steps'],['centrelink','Centrelink Estimator'],['supertax','Super & Tax'],['insurance','Insurance Needs'],['markets','Markets'],['legislation','Legislation'],['macro','Macro'],['financial','Financial Markets'],['factors','Dimensional & Factors'],['news','News']];
 wrap.innerHTML='<button class="hbtn" id="pdfbtn" type="button" aria-haspopup="true" aria-expanded="false">⬇ PDF REPORT</button>'
  +'<span id="pdfmenu" role="menu"><span class="pdf-note">Download a PDF of terminal data as currently loaded, with sources &amp; dates.</span>'
  +'<div class="pdf-h">Version</div><div class="pdf-seg">'
@@ -3385,7 +3198,7 @@ function curSection(){
   var on=document.querySelector('.sidebtn.on');
   var v=on?on.dataset.view:'markets';
   return {markets:'markets',watchlist:'markets',legislation:'legislation',macro:'macro',
-    'financial-markets':'financial','12-month-review':'review',modelling:'modelling',factors:'factors',agenda:'agenda',news:'news',
+    'financial-markets':'financial',modelling:'modelling',factors:'factors',agenda:'agenda',news:'news',
     'cash-flow':'cashflow',centrelink:'centrelink','super-tax':'supertax',insurance:'insurance',goals:'goals','next-steps':'nextsteps','strategy-paper':'strategypaper'}[v]||'markets';
 }
 function paintMenu(){
@@ -3580,8 +3393,8 @@ function buildReportEl(version,scope){
   var typeLabel=version==='client'?'Client Report':'Adviser Report';
   var r=document.createElement('div');
   r.id='print-report'; r.className='rpt-'+version;
-  var ALL=['agenda','goals','cashflow','modelling','strategypaper','nextsteps','centrelink','supertax','insurance','markets','legislation','macro','financial','review','factors','news'];
-  var TITLES={agenda:'Meeting agenda',goals:'Goals & life events',cashflow:'Cash flow & position',modelling:'Modelling — will the money last?',strategypaper:'Strategy paper — strategies proposed',nextsteps:'Next steps — agreed actions',centrelink:'Centrelink — Age Pension estimate',supertax:'Super & tax FY2026–27',insurance:'Insurance needs',markets:'Markets snapshot',legislation:'Legislation',macro:'Macroeconomics',financial:'Financial markets — last 12 months',review:'12 Month Review — balanced portfolio',factors:'Dimensional & Factors — have the tilts added value?',news:'News headlines'};
+  var ALL=['agenda','goals','cashflow','modelling','strategypaper','nextsteps','centrelink','supertax','insurance','markets','legislation','macro','financial','factors','news'];
+  var TITLES={agenda:'Meeting agenda',goals:'Goals & life events',cashflow:'Cash flow & position',modelling:'Modelling — will the money last?',strategypaper:'Strategy paper — strategies proposed',nextsteps:'Next steps — agreed actions',centrelink:'Centrelink — Age Pension estimate',supertax:'Super & tax FY2026–27',insurance:'Insurance needs',markets:'Markets snapshot',legislation:'Legislation',macro:'Macroeconomics',financial:'Financial markets — last 12 months',factors:'Dimensional & Factors — have the tilts added value?',news:'News headlines'};
   var explicit=Array.isArray(scope);
   var include=(explicit?scope:ALL).filter(function(k){return ALL.indexOf(k)>=0;});
   if(!explicit&&!window.__modellingRun)include=include.filter(function(k){return k!=='modelling';});
@@ -3612,7 +3425,6 @@ function buildReportEl(version,scope){
     legislation:function(){return [cleanClone(sectionEl('legislation'),version)];},
     macro:function(){return [cleanClone(sectionEl('macro'),version)];},
     financial:function(){return [cleanClone(sectionEl('finmarkets'),version)];},
-    review:function(){return [cleanClone(sectionEl('review'),version)];},
     modelling:function(){
       if(window.__modellingRun)return [cleanClone(document.getElementById('modelling-results'),version)];
       var note=document.createElement('p');
@@ -3636,7 +3448,7 @@ function buildReportEl(version,scope){
   d.innerHTML='<h1>Important information</h1>'
     +'<p><b>General information only.</b> This report was generated from the Parrott Market &amp; Policy Terminal. It contains general information about markets, legislation and the economy. It is not personal financial advice and does not take into account any person’s objectives, financial situation or needs. Consider whether it is appropriate for you, and read the relevant disclosure documents, before acting. Legislation summaries are a guide only — verify stages and details at aph.gov.au and the Federal Register of Legislation before relying on them.</p>'
     +'<p><b>Delayed data.</b> Market prices are delayed and indicative, not real-time; outside trading hours the last close is shown. Figures labelled snapshot or cached are as at the date shown on each item and may have changed since. Sources are shown with each figure.</p>'
-    +'<p><b>Past performance</b> is not a reliable indicator of future performance. Twelve-month returns include dividends/distributions reinvested where stated, are before fees, tax and franking credits, and overseas returns include currency movement as noted. The balanced portfolio and Australia financial-health dial are illustrative models only — not an actual client portfolio and not an official statistic.</p>'
+    +'<p><b>Past performance</b> is not a reliable indicator of future performance. Twelve-month returns include dividends/distributions reinvested where stated, are before fees, tax and franking credits, and overseas returns include currency movement as noted. The Australia financial-health dial is an illustrative model only — not an official statistic.</p>'
     +'<p>Report generated '+when+' (Australia/Sydney) · Parrott Market &amp; Policy Terminal · joshparrott.github.io/market-intelligence-terminal</p>';
   var foot=document.querySelector('footer');
   if(foot){ var fc=cleanClone(foot,version); if(fc) d.appendChild(fc); }
