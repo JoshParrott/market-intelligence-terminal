@@ -302,6 +302,16 @@ body.client .parl-legend{font-size:14px}
 .elec-table .outcome .poll{color:var(--dim);font-size:11px}
 body.client .elec-table .outcome b{color:#14508c}
 body.client .elec-table .outcome .poll{font-size:13px}
+.elec-table .basis{min-width:118px}
+.basis-toggle{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 11px;background:var(--panel2);color:var(--amber2);border:1px solid var(--line2);font:inherit;font-size:12px;font-weight:700;cursor:pointer;text-align:left;white-space:nowrap}
+.basis-toggle:hover,.basis-toggle:focus-visible{border-color:var(--amber);color:var(--white);outline:none}
+.basis-toggle .basis-chev{display:inline-block;transition:transform .15s ease;font-size:11px}
+.basis-toggle[aria-expanded="true"] .basis-chev{transform:rotate(90deg)}
+.basis-detail{margin-top:8px;max-width:300px;line-height:1.5}
+.basis-detail[hidden]{display:none}
+body.client .basis-toggle{background:#eef2f6;color:#14508c;border-color:#b9c6d4;border-radius:99px;font-size:14px;padding:9px 14px}
+body.client .basis-toggle:hover,body.client .basis-toggle:focus-visible{background:#dcebf7;color:#102a43;border-color:#14508c}
+body.client .basis-detail{font-size:14px;color:#33536e}
 body.client .parl-card{border-radius:14px;box-shadow:0 2px 10px rgba(16,42,67,.07);padding:18px 20px}
 body.client .parl-card h3{font-size:19px}
 body.client .parl-big{color:#14508c;font-size:34px}
@@ -605,6 +615,8 @@ body.client #pdfmenu .pdf-note{color:#5b6b7a}
 #print-report table{width:100%;border-collapse:collapse;font-size:9pt}
 #print-report.rpt-adviser table{font-size:8.5pt}
 #print-report th,#print-report td{border-bottom:1px solid #e1e9f0;padding:3.5pt 5pt;text-align:left;vertical-align:top;color:#102a43!important;background:transparent!important;white-space:normal!important}
+#print-report .basis-detail{display:block!important;max-width:none;margin-top:0}
+#print-report .basis-toggle{display:none!important}
 #print-report thead{display:table-header-group}
 #print-report tr{break-inside:avoid}
 #print-report .up{color:#137333!important}#print-report .dn{color:#b3261e!important}#print-report .flat{color:#5b6b7a!important}
@@ -5558,6 +5570,11 @@ function cleanClone(el,version){
       cv.parentNode.replaceChild(img,cv);
     }catch(e){ cv.remove(); }
   });
+  /* election date-basis toggles: keep the Fixed/Flexible label as text in print; detail expands via CSS */
+  c.querySelectorAll('.basis-toggle').forEach(function(b){
+    var s=document.createElement('b'); s.textContent=(b.querySelector('.basis-short')||b).textContent;
+    b.parentNode.replaceChild(s,b);
+  });
   c.querySelectorAll('.mode-switch,.leg-filters,button,input,select,form,script,.rbtns').forEach(function(n){n.remove();});
   if(version==='client'){
     c.querySelectorAll('.lbl-adv,.adviser-only,.amend,.leg-timeline').forEach(function(n){n.remove();});
@@ -5804,13 +5821,29 @@ function countdown(iso,today){
   var human=yrs>0?(yrs+"y "+mos+"m"):(months>=1?months+" mo":days+"d");
   return days.toLocaleString("en-AU")+" days (~"+human+")";
 }
+function basisShort(basis){
+  if(/^Fixed/i.test(basis))return "Fixed term";
+  if(/^Flexible/i.test(basis))return "Flexible";
+  return "Date basis";
+}
 var tbody=document.querySelector("#elec-table tbody");
 if(tbody){
-  tbody.innerHTML=ELECTIONS.slice().sort(function(a,b){return a[0]<b[0]?-1:1;}).map(function(e){
+  tbody.innerHTML=ELECTIONS.slice().sort(function(a,b){return a[0]<b[0]?-1:1;}).map(function(e,i){
     return '<tr><td class="when">'+e[1]+'</td><td><b>'+e[2]+'</b></td><td class="cd">'+countdown(e[0])+
       '</td><td class="outcome"><b>'+e[5]+'</b><br><span class="poll">'+e[6]+' <a href="'+e[7]+'" target="_blank" rel="noopener">poll source</a></span></td>'+
-      '<td class="note">'+e[3]+' · <a href="'+e[4]+'" target="_blank" rel="noopener">source</a></td></tr>';
+      '<td class="note basis"><button type="button" class="basis-toggle" aria-expanded="false" aria-controls="basis-detail-'+i+'" title="Show how this election date is set"><span class="basis-short">'+basisShort(e[3])+'</span><span class="basis-chev" aria-hidden="true">▸</span></button>'+
+      '<div class="basis-detail" id="basis-detail-'+i+'" hidden>'+e[3]+' · <a href="'+e[4]+'" target="_blank" rel="noopener">source</a></div></td></tr>';
   }).join("");
+  tbody.addEventListener("click",function(ev){
+    var btn=ev.target.closest?ev.target.closest(".basis-toggle"):null;
+    if(!btn)return;
+    var detail=document.getElementById(btn.getAttribute("aria-controls"));
+    if(!detail)return;
+    var open=btn.getAttribute("aria-expanded")==="true";
+    btn.setAttribute("aria-expanded",open?"false":"true");
+    btn.title=open?"Show how this election date is set":"Hide how this election date is set";
+    if(open)detail.setAttribute("hidden","");else detail.removeAttribute("hidden");
+  });
 }
 window.__parl={house:HOUSE,senate:SENATE,houseSum:sum(HOUSE.parties),senateSum:sum(SENATE.parties),
   elections:ELECTIONS,countdown:countdown};
