@@ -202,9 +202,12 @@ body.client .side-sub button.on{color:#fff;border-left-color:#fff}
 .macro-subpage.open{display:block}
 @media(min-width:761px){
  .side-wrap{position:relative}
- .side-sub{position:fixed;left:152px;top:0;height:100%;width:190px;background:#0d0a04;border-right:2px solid var(--amber);padding:64px 0 10px;z-index:49;box-shadow:8px 0 24px rgba(0,0,0,.5)}
+ .side-sub{position:fixed;left:150px;top:0;height:100%;width:192px;background:#0d0a04;border-right:2px solid var(--amber);padding:64px 0 10px;z-index:60;box-shadow:8px 0 24px rgba(0,0,0,.5);pointer-events:auto}
+ /* invisible hover bridge across the sidebar/flyout seam so the pointer
+    never crosses a dead gap on its way to a sub-item */
+ .side-sub::before{content:"";position:absolute;left:-16px;top:0;width:16px;height:100%}
  body.client .side-sub{background:#16324f;border-right:0}
- .side-sub button{padding:11px 16px;font-size:12px}
+ .side-sub button{padding:11px 16px;font-size:12px;pointer-events:auto}
 }
 @media(max-width:760px){.side-sub button{text-align:center;padding:8px 1px;font-size:14px}.side-sub button span{display:block;font-size:7px;letter-spacing:0;text-transform:none}}
 @media(max-width:760px){body{padding-left:52px}#sidebar{width:52px}#sidebar .side-logo small,#sidebar .side-foot,.sidebtn span{display:none}.sidebtn{text-align:center;padding:10px 2px;font-size:15px}#sidebar .side-logo{padding:2px 4px 8px;text-align:center}}
@@ -842,7 +845,7 @@ body.client #pdfmenu .pdf-note{color:#5b6b7a}
     <div class="map-detail" id="map-detail">Tap a coloured country for its index, level and day move. Grey = no feed loaded for that country.</div>
     <div class="map-movers" id="map-movers"></div>
     <div class="heat-legend"><span class="hl-neg" id="map-legend-neg">▼ −2% or more (1D)</span><span class="hl-flat">■ flat / grey = no data</span><span class="hl-pos" id="map-legend-pos">▲ +2% or more (1D)</span><span id="map-night-label">🌙 shaded = night now</span></div>
-    <div class="src-label" id="lbl-worldmap"><span class="lbl-adv"><span class="kind live">● LIVE (delayed)</span> Colour = % change over the selected period (1D/5D/1M/1Y cumulative; 5Y/10Y annualised % p.a.), one main index per country (named on tap; South Africa, Indonesia, Poland and Saudi Arabia use iShares MSCI ETF proxies — no free index feed). 1D: CNBC delayed quotes. Longer periods: CNBC bar history (Yahoo via proxy fallback), cached up to 12h; index series are price return (dividends excluded), ETF proxies adjusted total return in USD. Grey = no history loaded, never estimated. Dark shading = night, computed from the sun's position and updated every minute (PDF snapshot shows shading as at generation). Map outline: Natural Earth (public domain), simplified.</span><span class="lbl-cli">Green countries' share markets rose over the selected period, red fell — prices are delayed, grey means no data, and 5/10-year figures are the average per year. Dark shading shows where it's night right now.</span></div></div>
+    <div class="src-label" id="lbl-worldmap"><span class="lbl-adv"><span class="kind live">● LIVE (delayed)</span> Colour = % change over the selected period (1D/5D/1M/1Y cumulative; 5Y/10Y annualised % p.a.), one main index per country (named on tap; South Africa, Indonesia, Poland and Saudi Arabia use iShares MSCI ETF proxies — no free index feed). 1D: CNBC delayed quotes. Longer periods: CNBC bar history (Yahoo via proxy fallback), cached up to 12h; index series are price return (dividends excluded), ETF proxies adjusted total return in USD. Grey = no history loaded, never estimated. On the 1D view only, dark shading = night, computed from the sun's position and updated every minute (PDF snapshot likewise only shades on 1D). Map outline: Natural Earth (public domain), simplified.</span><span class="lbl-cli">Green countries' share markets rose over the selected period, red fell — prices are delayed, grey means no data, and 5/10-year figures are the average per year. On the 1-day view, dark shading shows where it's night right now.</span></div></div>
   </section>
 
   <section class="panel c12">
@@ -2780,10 +2783,17 @@ function renderMap(){
     const fill=(mapMarketsOn&&w)?mapColor(v,per.scale):"#3d3d38";
     svg+=`<circle class="country${mapSel===iso?" sel":""}" data-iso="${iso}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${fill}"><title>${esc(w[1]+" · "+w[2])}</title></circle>`;
   }
-  if(mapNightOn) svg+=nightOverlaySVG();
+  /* Day/night shading only makes sense on the 1D view; longer periods
+     hide it (and its toggle/legend) and restore it back on 1D. */
+  const nightShown=mapNightOn&&mapPeriod==="1D";
+  if(nightShown) svg+=nightOverlaySVG();
   el.innerHTML=svg+"</svg>";
   const nl=$("map-night-label");
-  if(nl) nl.textContent=mapNightOn?("🌙 shaded = night now · updated "+new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Sydney",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date())+" Sydney time"):"";
+  if(nl){ nl.style.display=mapPeriod==="1D"?"":"none";
+    nl.textContent=nightShown?("🌙 shaded = night now · updated "+new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Sydney",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date())+" Sydney time"):""; }
+  const nb=$("map-night-btn");
+  if(nb){ nb.style.display=mapPeriod==="1D"?"":"none"; nb.disabled=mapPeriod!=="1D";
+    nb.classList.toggle("on",mapNightOn); nb.setAttribute("aria-pressed",mapNightOn?"true":"false"); }
   const sub=$("map-sub"); if(sub) sub.textContent="country colour = main index % change over "+mapPeriod+(per.ann?" (annualised)":"")+" · tap a country for detail";
   const ln=$("map-legend-neg"), lp=$("map-legend-pos");
   if(ln) ln.textContent="▼ −"+per.scale+"% or more ("+mapPeriod+(per.ann?" p.a.":"")+")";
@@ -2823,7 +2833,7 @@ function mapDetailCountry(iso){
     if(mapPeriod!=="1D") ensureMapHistory(); else renderMap();
   }));
   if(nb) nb.addEventListener("click",()=>{ mapNightOn=!mapNightOn; nb.classList.toggle("on",mapNightOn); nb.setAttribute("aria-pressed",mapNightOn?"true":"false"); renderMap(); });
-  setInterval(()=>{ if(mapNightOn&&!document.hidden) renderMap(); },60000);
+  setInterval(()=>{ if(mapNightOn&&mapPeriod==="1D"&&!document.hidden) renderMap(); },60000);
   if(el) el.addEventListener("click",e=>{
     const c=e.target.closest?e.target.closest("[data-iso]"):null;
     if(c) mapDetailCountry(c.dataset.iso);
@@ -5740,14 +5750,39 @@ renderMacroSubs();
     try{history.replaceState(null,'','#'+view+(view==='macro'&&sub&&sub!=='overview'?'/'+sub:''));}catch(e){}
   }
   var macroBtn=document.getElementById('macro-btn'), macroMenu=document.getElementById('macro-submenu');
+  var wrap=macroBtn?macroBtn.closest('.side-wrap'):null;
+  var menuPinned=false, closeTimer=null, suppressFocusOpen=false;
+  function menuOpen(){return !!(macroMenu&&macroMenu.classList.contains('open'));}
   function setMenu(open){ if(macroMenu)macroMenu.classList.toggle('open',open);
     if(macroBtn)macroBtn.setAttribute('aria-expanded',open?'true':'false'); }
+  function cancelClose(){ if(closeTimer){clearTimeout(closeTimer);closeTimer=null;} }
+  function openMenu(){ cancelClose(); setMenu(true); }
+  function closeMenu(){ cancelClose(); menuPinned=false; setMenu(false); }
+  /* Forgiving hover: leaving the button/flyout only schedules a close
+     400ms later, cancelled by re-entering either. A pinned (clicked-open)
+     menu or keyboard focus inside never auto-closes. */
+  function scheduleClose(){
+    if(menuPinned)return;
+    cancelClose();
+    closeTimer=setTimeout(function(){
+      closeTimer=null;
+      if(menuPinned)return;
+      if(wrap&&wrap.contains(document.activeElement))return;
+      setMenu(false);
+    },400);
+  }
   btns.forEach(function(b){b.addEventListener('click',function(){
-    if(b.dataset.view==='macro'){ setMenu(!(macroMenu&&macroMenu.classList.contains('open'))); show('macro',window.__macro?window.__macro.sub:'overview'); }
-    else { setMenu(false); show(b.dataset.view); }
+    if(b.dataset.view==='macro'){
+      show('macro',window.__macro?window.__macro.sub:'overview');
+      /* Click pins the flyout open (hover may already have opened it —
+         clicking must not toggle it shut). Clicking again unpins/closes. */
+      if(menuPinned){ closeMenu(); }
+      else { menuPinned=true; openMenu(); }
+    }
+    else { closeMenu(); show(b.dataset.view); }
   });});
   document.querySelectorAll('[data-macro-sub]').forEach(function(b){
-    b.addEventListener('click',function(){ show('macro',b.dataset.macroSub); if(window.innerWidth>760)setMenu(false); });
+    b.addEventListener('click',function(){ show('macro',b.dataset.macroSub); closeMenu(); });
   });
   document.querySelectorAll('[data-recdash]').forEach(function(b){
     b.addEventListener('click',function(){
@@ -5755,10 +5790,29 @@ renderMacroSubs();
       recdashCountry=b.dataset.recdash; renderRecdash();
     });
   });
-  var wrap=macroBtn?macroBtn.closest('.side-wrap'):null;
-  if(wrap&&window.matchMedia('(hover:hover) and (min-width:761px)').matches){
-    wrap.addEventListener('mouseenter',function(){setMenu(true);});
-    wrap.addEventListener('mouseleave',function(){setMenu(false);});
+  if(wrap){
+    /* Hover intent (desktop): open on enter, delayed close on leave.
+       Listeners always attached; on touch/phone the accordion is driven
+       by click-to-pin above and mouse events simply don't fire. */
+    wrap.addEventListener('mouseenter',function(){ if(window.innerWidth>760)openMenu(); });
+    wrap.addEventListener('mouseleave',function(){ if(window.innerWidth>760)scheduleClose(); });
+    if(macroMenu){
+      macroMenu.addEventListener('mouseenter',cancelClose);
+      macroMenu.addEventListener('mouseleave',function(){ if(window.innerWidth>760)scheduleClose(); });
+    }
+    /* Keyboard: focus inside keeps it open; leaving focus closes it. */
+    wrap.addEventListener('focusin',function(){ if(suppressFocusOpen)return; if(window.innerWidth>760)openMenu(); });
+    wrap.addEventListener('focusout',function(e){
+      if(e.relatedTarget&&wrap.contains(e.relatedTarget))return;
+      scheduleClose();
+    });
+    /* Click anywhere else closes a pinned menu. */
+    document.addEventListener('click',function(e){
+      if(menuOpen()&&!wrap.contains(e.target))closeMenu();
+    });
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&menuOpen()){ closeMenu(); suppressFocusOpen=true; if(macroBtn)macroBtn.focus(); setTimeout(function(){suppressFocusOpen=false;},0); }
+    });
   }
   if(location.hash==='#legislation')show('legislation');if(location.hash.indexOf('#macro')===0)show('macro',location.hash.split('/')[1]||'overview');if(location.hash==='#financial-markets')show('financial-markets');if(location.hash==='#modelling')show('modelling');if(location.hash==='#factors')show('factors');if(location.hash==='#agenda')show('agenda');['#centrelink','#super-tax','#next-steps','#strategy-paper'].forEach(function(h){if(location.hash===h)show(h.slice(1));});
   var fbtns=document.querySelectorAll('#legfilters .fbtn');
