@@ -145,6 +145,7 @@ body{padding-left:152px}
 .sidebtn{background:none;border:0;border-left:3px solid transparent;color:var(--dim);text-align:left;padding:9px 12px;cursor:pointer;font-size:12px;letter-spacing:1px;text-transform:uppercase}
 .sidebtn:hover{color:var(--amber2);background:#171106}
 .sidebtn.on{color:#000;background:var(--amber);font-weight:700}
+a.sidebtn{display:block;text-decoration:none;font-family:inherit}
 #sidebar .side-foot{margin-top:auto;padding:8px 12px;color:#6b5c33;font-size:9px;line-height:1.5}
 @media(max-width:760px){body{padding-left:52px}#sidebar{width:52px}#sidebar .side-logo small,#sidebar .side-foot,.sidebtn span{display:none}.sidebtn{text-align:center;padding:10px 2px;font-size:15px}#sidebar .side-logo{padding:2px 4px 8px;text-align:center}}
 /* ---------- legislation ---------- */
@@ -563,6 +564,7 @@ body.client #pdfmenu .pdf-note{color:#5b6b7a}
   <div class="side-group">Advice areas</div>
   <button class="sidebtn" data-view="centrelink" title="Centrelink Estimator">⌂<span> Centrelink</span></button>
   <button class="sidebtn" data-view="super-tax" title="Super &amp; Tax">⬢<span> Super &amp; Tax</span></button>
+  <a class="sidebtn" href="https://caamb.github.io/caaneedscalculator/" target="_blank" rel="noopener" title="Insurance Needs Calculator — Coastal Advisory Australia (opens in a new tab)">⛨<span> Insurance ↗</span></a>
   <div class="side-group">Markets &amp; policy</div>
   <button class="sidebtn on" data-view="markets" title="Markets">▦<span> Markets</span></button>
   <button class="sidebtn" data-view="legislation" title="Legislation">§<span> Legislation</span></button>
@@ -4946,7 +4948,7 @@ init();
 
 /* ---------- sidebar views + legislation filters ---------- */
 (function(){
-  var btns=document.querySelectorAll('.sidebtn');
+  var btns=document.querySelectorAll('.sidebtn[data-view]');
   function show(view){
     btns.forEach(function(b){b.classList.toggle('on',b.dataset.view===view||(view==='watchlist'||view==='news')&&b.dataset.view===view);});
     var leg=view==='legislation';var mac=view==='macro';var fin=view==='financial-markets';var modv=view==='modelling';var facv=view==='factors';var agv=view==='agenda';
