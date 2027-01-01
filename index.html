@@ -496,6 +496,8 @@ body.client #pdfmenu .pdf-note{color:#5b6b7a}
   <button class="sidebtn" data-view="financial-markets" title="Financial Markets">▲<span> Financial Markets</span></button>
   <button class="sidebtn" data-view="12-month-review" title="12 Month Review">↺<span> 12 Month Review</span></button>
   <button class="sidebtn" data-view="modelling" title="Modelling">ƒ<span> Modelling</span></button>
+  <button class="sidebtn" data-view="factors" title="Dimensional & Factors">◍<span> Dimensional &amp; Factors</span></button>
+  <button class="sidebtn" data-view="agenda" title="Agenda">☑<span> Agenda</span></button>
   <button class="sidebtn" data-view="watchlist" title="Watchlist">★<span> Watchlist</span></button>
   <button class="sidebtn" data-view="news" title="News">☰<span> News</span></button>
   <div class="side-foot">Delayed data.<br>Not financial advice.<br>Legislation stages &amp; key rates auto-update via API; summaries checked 1 Jan 2027.<br>Adviser/Client switch: top right of each tab (or add ?client=1)</div>
@@ -563,6 +565,19 @@ body.client #pdfmenu .pdf-note{color:#5b6b7a}
         <button class="hbtn" type="submit">+ ADD</button>
       </form>
       <div class="hint">ASX codes can be typed bare. Stored in your browser only.</div><div class="src-label" id="lbl-watchlist" ><span class="lbl-adv"><span class="kind live">● LIVE · Source: CNBC delayed quotes · loading…</span></span><span class="lbl-cli"><span class="kind live">Source: CNBC market prices (delayed) · Loading…</span></span></div>
+    </div>
+  </section>
+
+  <section class="panel c12" id="returns-panel">
+    <h2>RETURNS BY PERIOD <span class="sub">scroll sideways · 3–10Y are % p.a.</span></h2>
+    <div class="body">
+      <h3 style="color:var(--amber);font-size:11px;letter-spacing:1px;margin:4px 0">MAJOR INDICES — PRICE RETURN</h3>
+      <div id="mkt-returns"></div><div class="src-label" id="lbl-mkt-returns"></div>
+      <h3 style="color:var(--amber);font-size:11px;letter-spacing:1px;margin:12px 0 4px">ASX BIG NAMES — TOTAL RETURN (DIVIDENDS REINVESTED)</h3>
+      <div id="asx-returns"></div><div class="src-label" id="lbl-asx-returns"></div>
+      <h3 style="color:var(--amber);font-size:11px;letter-spacing:1px;margin:12px 0 4px">MY WATCHLIST — TOTAL RETURN WHERE AVAILABLE</h3>
+      <div id="wl-returns"></div><div class="src-label" id="lbl-wl-returns"></div>
+      <div class="src-label"><span class="lbl-adv">1D–1Y, YTD (calendar), FYTD (from 1 Jul) and Last FY (1 Jul–30 Jun) cumulative %; 3/5/7/10Y annualised % p.a. Index series are price return (dividends excluded) — compare with total-return tables with care. n/a = insufficient history.</span><span class="lbl-cli">Short periods show the total change; 3–10 year figures are the average per year. Index figures exclude dividends. Past performance does not guarantee future performance.</span></div>
     </div>
   </section>
 
@@ -773,6 +788,7 @@ body.client #pdfmenu .pdf-note{color:#5b6b7a}
 <div class="client-only client-note"><b>In plain English:</b> each card shows what happened to $10,000 invested in that share market a year ago, with dividends put back in. Green means a good year, amber means roughly flat-to-modest, red means a poor year. One year is a short time in investing — markets swing around, and what matters most is staying invested for your long-term goals.</div>
 <div class="fin-sum" id="finsum"></div>
 <div class="fin-grid" id="fingrid"></div>
+<div class="ret-card"><h2>RETURNS BY PERIOD — TOTAL RETURN</h2><div id="fin-returns"></div><div class="src-label" id="lbl-fin-returns"></div><div class="src-label"><span class="lbl-adv">1D–1Y, YTD (calendar), FYTD (from 1 Jul) and Last FY (1 Jul–30 Jun) are cumulative %; 3/5/7/10Y are annualised % p.a. n/a = insufficient history (e.g. newer ETFs). Overseas ETFs in USD; franking excluded.</span><span class="lbl-cli">Short periods show the total change; 3–10 year figures are the average per year. FYTD means since 1 July. Past performance does not guarantee future performance.</span></div></div>
 <p style="color:var(--dim);font-size:11px;margin-top:8px">Source: Yahoo Finance dividend-adjusted (total-return) history for the ETF proxies shown, fetched via a public proxy; if that feed fails, cached or 1 Jan 2027 seed values are shown and labelled on each card. Delayed/indicative. Franking credits are not included in the Australian figure, so an Australian taxpayer's after-tax return may be higher.</p>
 </section>
 
@@ -783,6 +799,7 @@ body.client #pdfmenu .pdf-note{color:#5b6b7a}
 <div class="client-only client-note"><b>In plain English:</b> how a typical balanced portfolio — a mix of shares, property, bonds and cash — went over the last 12 months, why it did what it did, and the big economic events behind it. This is general information about markets, not personal advice about your portfolio, and past performance doesn't guarantee future returns.</div>
 <div class="fin-sum" id="revsum"></div>
 <div class="rev-grid" id="revgrid"></div>
+<div class="ret-card"><h2>MODEL ASSETS — RETURNS BY PERIOD</h2><div id="rev-returns"></div><div class="src-label" id="lbl-rev-returns"></div><div class="src-label"><span class="lbl-adv">1D–1Y, YTD (calendar), FYTD (from 1 Jul) and Last FY (1 Jul–30 Jun) cumulative %; 3/5/7/10Y annualised % p.a. Total return, distributions reinvested, before fees/tax/franking.</span><span class="lbl-cli">Short periods show the total change; 3–10 year figures are the average per year. Past performance does not guarantee future performance.</span></div></div>
 <h2 class="leg-sec">Commentary — week of 1 Jan 2027</h2><div class="src-label" id="lbl-commentary" ><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT · Written commentary dated 1 Jan 2027, based on the model returns above and ABS/RBA/APH sources linked on Macro &amp; Legislation tabs · refreshed weekly</span></span><span class="lbl-cli"><span class="kind snap">Written on 1 January 2027 from the figures above · Updated weekly</span></span></div>
 <div class="rev-card">
 <p class="adviser-only"><b>Adviser version:</b> The model balanced portfolio returned about <b>+6.0%</b> over the 12 months to 31 Dec 2026 — a <b>neutral-to-solid</b> year: ahead of headline inflation (4.9%/yr to Oct) by roughly 1 point in real terms, but short of the +7% "good year" bar. International shares did the heavy lifting (+10.3% via VGS, AUD unhedged), Australian shares contributed steadily (+6.3% total return via IOZ, dividends roughly doubling the +3.2% price-only index), and defensive assets finally earned their keep — bonds +4.1% (VAF) and cash +4.5% (AAA) with the RBA cash rate ending the year at 4.85% after a November hike. The drag was listed property (−7.0% via VAP), hurt by higher-for-longer rates and the CGT/negative-gearing reforms legislated in June. The story of the year was inflation that wouldn't die: trimmed mean rose to 3.8%, forcing the RBA, Fed, ECB, BoJ, RBNZ and Bank of Canada into December hikes, while unemployment drifted up to 4.8% and GDP grew just 1.9%/yr. For clients: diversification worked as designed — no single asset class carried or sank the portfolio — but real returns were thin, and the 1 Jul 2027 CGT/negative-gearing start date is now the key planning horizon for property holders.</p>
@@ -855,6 +872,251 @@ body.client .mod-table th{color:#102a43;letter-spacing:0;text-transform:none;fon
 .mod-warn{border:1.5px solid var(--orange);padding:12px 14px;margin-bottom:6px;color:var(--text);background:var(--panel)}
 body.client .mod-warn{background:#fdf3e0;border-color:#e3b959;border-radius:14px;color:#22303d}
 </style>
+<!--FACTORS-AGENDA-->
+<style>
+#factors,#agenda{display:none;max-width:1900px;margin:0 auto;padding:6px}
+#factors.open,#agenda.open{display:block}
+body.facview main,body.agview main{display:none}
+body.facview header .mode-switch,body.agview header .mode-switch{display:none}
+.fac-verdicts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px;margin:6px 0}
+.fac-card{background:var(--panel);border:1px solid var(--line);padding:12px 14px}
+.fac-card h3{color:var(--amber);letter-spacing:1px;font-size:13px}
+body.client .fac-card{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(16,42,67,.07);padding:18px 20px}
+body.client .fac-card h3{color:#102a43;letter-spacing:0;font-size:18px}
+.fac-big{font-size:26px;font-weight:700;margin:6px 0}
+.ag-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px;margin:6px 0}
+.ag-tile{background:var(--panel);border:2px solid var(--line);padding:12px;cursor:pointer;text-align:left;color:var(--text);font:inherit;width:100%}
+.ag-tile h3{color:var(--amber);font-size:13px;letter-spacing:.5px;margin-bottom:4px}
+.ag-tile p{color:var(--dim);font-size:11px}
+.ag-tile .ag-prompt{color:var(--amber2);font-size:11px;margin-top:6px}
+.ag-tile.sel{border-color:var(--amber);background:#1d1503}
+.ag-tile.sel h3:before{content:"✓ "}
+body.client .ag-tile{background:#fff;border-color:#d5dee8;border-radius:14px;padding:16px}
+body.client .ag-tile h3{color:#102a43;font-size:17px}
+body.client .ag-tile p{color:#44586c;font-size:14px}
+body.client .ag-tile.sel{border-color:#14508c;background:#eaf2fa}
+.ag-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:8px 0}
+.ag-controls label{font-size:11px;color:var(--dim);display:block}
+.ag-controls input{background:#000;border:1px solid var(--line2);color:var(--text);padding:9px;font:inherit}
+body.client .ag-controls input{background:#fff;border-color:#b9c6d4;border-radius:8px;color:#102a43}
+.ag-btn{background:var(--amber);color:#000;border:0;padding:11px 18px;font-weight:700;cursor:pointer;font:inherit}
+.ag-btn.ghost{background:none;border:1px solid var(--line2);color:var(--amber)}
+body.client .ag-btn{background:#14508c;color:#fff;border-radius:999px}
+body.client .ag-btn.ghost{background:#fff;color:#14508c;border-color:#14508c}
+.ag-item{display:flex;gap:8px;align-items:flex-start;border-bottom:1px solid var(--line);padding:10px 2px}
+.ag-item .ag-num{font-weight:700;color:var(--amber);min-width:26px}
+body.client .ag-item .ag-num{color:#14508c}
+.ag-item .ag-body{flex:1}
+.ag-item button{background:none;border:1px solid var(--line2);color:var(--dim);cursor:pointer;padding:4px 9px;font:inherit}
+body.client .ag-item button{border-color:#b9c6d4;color:#14508c;border-radius:6px}
+</style>
+<section id="factors" aria-label="Dimensional and Factors">
+<div class="leg-head"><div class="mode-switch" role="group" aria-label="View mode: Adviser or Client"><button type="button" data-mode="adviser" class="on" aria-pressed="true">Adviser</button><button type="button" data-mode="client" aria-pressed="false">Client</button></div><h1>◍ DIMENSIONAL &amp; FACTORS — HAVE THE TILTS ADDED VALUE?</h1>
+<p><span class="lbl-adv">Factor premiums (Value HML, Profitability RMW, Small cap SMB) from the Ken French Data Library, Fama/French 5 Factors (2×3), Asia Pacific ex Japan and North America. Dimensional fund performance from Dimensional Australia fact sheets. Active vs passive from the SPIVA Australia Scorecard.</span><span class="lbl-cli">We invest with tilts towards smaller companies, cheaper (value) companies and more profitable companies. This page checks honestly whether each tilt has actually added value — and how active managers, index funds and factor funds have compared.</span></p>
+<div class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> Factor data as at 30 Oct 2026 (French library publishes with a lag; no live CORS feed exists) · Dimensional fact sheets as at 30 Sep 2026 · SPIVA Australia Mid-Year 2026 as at 30 Jun 2026 · all checked 1 Jan 2027, refreshed by the weekly job</span><span class="lbl-cli"><span class="kind snap">Checked figures</span> · Factor research data to 30 October 2026 · Dimensional fund figures to 30 September 2026 · Active-manager scorecard to 30 June 2026</span></div></div>
+
+<div class="fac-verdicts">
+<article class="fac-card"><h3>VALUE (cheaper companies)</h3><div class="fac-big" style="color:var(--green)">✓ Added value</div>
+<p><span class="lbl-adv">Asia Pacific ex Japan HML +5.9% p.a. over 10 years, +20.9% last year. North America HML −2.9% p.a. over 10 years but +23.1% last year — value's long US drought has sharply reversed recently.</span><span class="lbl-cli">Cheaper companies have beaten expensive ones strongly in our region over 10 years, and value has bounced back hard in the US in the last year after a long lean patch.</span></p></article>
+<article class="fac-card"><h3>PROFITABILITY (quality companies)</h3><div class="fac-big" style="color:var(--green)">✓ Added value</div>
+<p><span class="lbl-adv">Asia Pacific ex Japan RMW +7.0% p.a. over 10 years — the strongest of the three. North America +2.2% p.a. over 10 years, though −6.0% last year.</span><span class="lbl-cli">More profitable companies have beaten less profitable ones consistently in our region — the most reliable of the three tilts over the last decade.</span></p></article>
+<article class="fac-card"><h3>SMALL CAP (smaller companies)</h3><div class="fac-big" style="color:var(--red)">✗ Detracted</div>
+<p><span class="lbl-adv">Asia Pacific ex Japan SMB −4.8% p.a. over 10 years; North America −3.3% p.a. Small cap has been a headwind for a decade in both regions, despite +8.0% last Australian financial year in Asia Pacific ex Japan.</span><span class="lbl-cli">Smaller companies have lagged larger ones for a decade. That tilt has cost returns recently — it is kept for diversification and because premiums have historically come in bursts, not because it has paid lately.</span></p></article>
+</div>
+
+<div class="ret-card"><h2>FACTOR PREMIUMS BY PERIOD — ASIA PACIFIC EX JAPAN (INCLUDES AUSTRALIA)</h2><div id="fac-apac"></div>
+<div class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> Ken French Data Library, Fama/French 5 Factors (2×3) Asia Pacific ex Japan daily, compounded · as at 30 Oct 2026 · USD, long–short research premiums, not investable returns · 1M–Last FY cumulative, 3–10Y annualised · no 1D (monthly publication lag)</span><span class="lbl-cli"><span class="kind snap">Research figures to 30 Oct 2026</span> · Positive means the tilt beat its opposite (e.g. value beat growth). These are research measures, not a fund you can buy.</span></div></div>
+
+<div class="ret-card"><h2>FACTOR PREMIUMS BY PERIOD — NORTH AMERICA (US &amp; CANADA)</h2><div id="fac-na"></div>
+<div class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> Ken French Data Library, Fama/French 5 Factors (2×3) North America daily, compounded · as at 30 Oct 2026 · USD, long–short research premiums</span><span class="lbl-cli"><span class="kind snap">Research figures to 30 Oct 2026</span> · North America matters because global portfolios are mostly US shares.</span></div></div>
+
+<div class="ret-card"><h2>GROWTH OF $100 IN EACH FACTOR PREMIUM — 10 YEARS TO 30 OCT 2026</h2><div id="fac-growth"></div>
+<div class="src-label"><span class="lbl-adv">Asia Pacific ex Japan: profitability $100→$196, value $100→$177, small cap $100→$61. North America: profitability $125, value $75, small cap $71. Illustrative compounding of long–short premiums before costs/tax — a real fund captures only part of a premium through tilts, and cannot short the other side like the research portfolio.</span><span class="lbl-cli">If the research premium itself were an investment, $100 in the profitability tilt in our region would have grown to about $196 over 10 years, value to $177, while small companies shrank to $61. Real funds capture only part of these effects.</span></div></div>
+
+<div class="ret-card"><h2>DIMENSIONAL FUNDS — RETURN VS REFERENCE INDEX (% P.A.)</h2><div id="fac-dim"></div>
+<div class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> Dimensional Australia fact sheets as at 30 Sep 2026, checked 1 Jan 2027 · net of management fees/costs and transaction costs, distributions reinvested, AUD, before tax · reference index for comparison only. Australian Core Equity has beaten the S&amp;P/ASX 300 over 1/3/5/10 years; Global Core has lagged MSCI World ex Australia over 3/5/10 years — shown honestly, not cherry-picked. No public Dimensional API/CORS feed exists; adviser portal data is login-only.</span><span class="lbl-cli"><span class="kind snap">Dimensional figures to 30 Sep 2026</span> · After fund fees, before tax. The Australian fund is ahead of its index over every period shown; the global fund is behind its index over 3–10 years. Past performance does not guarantee future performance.</span></div></div>
+
+<div class="ret-card"><h2>ACTIVE vs PASSIVE vs FACTOR — WHO WON?</h2><div id="fac-avp"></div>
+<div class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> Active: SPIVA Australia Mid-Year 2026 (S&amp;P Dow Jones Indices), Australian Equity General funds vs S&amp;P/ASX 200 to 30 Jun 2026, after fees, survivorship-bias corrected (dead funds included; ~40% merged/liquidated over 10 years). Average active fund returns via VanEck's SPIVA summary. Factor: Dimensional Australian Core Equity excess over S&amp;P/ASX 300 (fact sheet, 30 Sep 2026). Passive index returns before fund fees/tax — see Financial Markets tab for live IOZ total returns. Not perfectly like-for-like: active = share of funds beating benchmark; factor = one fund's excess; periods/as-at dates differ slightly.</span><span class="lbl-cli"><span class="kind snap">Scorecard to 30 Jun 2026</span> · Over 10 years, about 88 out of 100 active Australian share funds did worse than simply owning the index. The Dimensional factor fund was ahead of its index. Past performance does not guarantee future performance.</span></div></div>
+
+<div class="ret-card"><h2>HOW TO READ THIS — METHODOLOGY &amp; LIMITS</h2>
+<p><span class="lbl-adv"><b>Factor definitions (Fama/French 2×3 sorts):</b> SMB = small minus big (market cap), HML = high minus low book-to-market (value), RMW = robust minus weak operating profitability. Premiums are long–short research returns in USD including dividends, before costs and tax; Asia Pacific ex Japan = Australia, Hong Kong, NZ, Singapore (not Australia alone). Dimensional portfolios tilt towards these characteristics in long-only funds, so they capture part of any premium, minus fees and trading costs, and also carry full market risk. Premiums are volatile and can be negative for a decade (small cap and US value both were). Worst calendar years in Asia Pacific ex Japan since 1991: SMB −26.0% (2008), HML −20.2% (2020), RMW −11.0% (1993). Sources: mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html · dimensional.com/au-en/funds · SPIVA Australia via S&amp;P Dow Jones Indices. General information only, not personal advice.</span>
+<span class="lbl-cli">These tilts are based on decades of academic research, but they do not pay every year — sometimes not for ten years. They are one ingredient in a diversified portfolio, not a promise. What matters is the whole portfolio, your goals, and staying the course. General information only, not personal advice.</span></p></div>
+</section>
+
+<section id="agenda" aria-label="Meeting Agenda">
+<div class="leg-head"><div class="mode-switch" role="group" aria-label="View mode: Adviser or Client"><button type="button" data-mode="adviser" class="on" aria-pressed="true">Adviser</button><button type="button" data-mode="client" aria-pressed="false">Client</button></div><h1>☑ MEETING AGENDA</h1>
+<p><span class="lbl-adv">Tap tiles to build the agenda for this meeting. Add custom items, reorder, then PDF or share it. Reset clears everything for the next client. Nothing is saved on this device.</span><span class="lbl-cli">Choose what you'd like to talk about today — tap a topic to add it to our agenda, tap again to remove it. You can also ask for anything else to be added.</span></p></div>
+<div class="ag-controls">
+<div><label for="ag-name">Client name (optional, not saved)</label><input id="ag-name" type="text" autocomplete="off" placeholder="e.g. John &amp; Mary Smith"></div>
+<div><label for="ag-date">Meeting date</label><input id="ag-date" type="date"></div>
+<div><label for="ag-total">Estimated length (minutes, editable)</label><input id="ag-total" type="number" min="0" step="5" style="width:110px"></div>
+<button type="button" class="ag-btn ghost" id="ag-reset">↺ Reset for next meeting</button>
+</div>
+<div class="ag-tiles" id="ag-tiles"></div>
+<div class="ag-controls">
+<div style="flex:1;min-width:220px"><label for="ag-custom-title">Add your own topic</label><input id="ag-custom-title" type="text" style="width:100%" placeholder="Topic title"></div>
+<div style="flex:1;min-width:220px"><label for="ag-custom-note">Note (optional)</label><input id="ag-custom-note" type="text" style="width:100%" placeholder="Anything specific to cover"></div>
+<button type="button" class="ag-btn" id="ag-add">+ Add topic</button>
+</div>
+<div class="ret-card" id="agenda-summary"><h2 id="ag-sum-title">AGENDA</h2><div id="ag-list"></div>
+<p id="ag-sum-meta" style="color:var(--dim);margin-top:8px"></p>
+<div class="src-label"><span class="lbl-adv">General information only — agenda topics do not constitute personal advice. Modelling figures, if discussed, are illustrative only.</span><span class="lbl-cli">This agenda is a guide for our conversation. Anything we discuss is general information until we consider your personal circumstances.</span></div></div>
+<div class="ag-controls">
+<button type="button" class="ag-btn" id="ag-pdf">⬇ PDF agenda</button>
+<button type="button" class="ag-btn ghost" id="ag-share">Share / email agenda</button>
+</div>
+</section>
+<script>
+/* ===== Factors & Agenda ===== */
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+function fmt(v){if(v==null)return '<td class="ret-na">n/a</td>';return '<td class="'+(v>0?'ret-pos':v<0?'ret-neg':'')+'">'+(v>0?'+':'')+v.toFixed(1)+'%</td>';}
+var P=['1M','6M','1Y','YTD','FYTD','Last FY','3Y p.a.','5Y p.a.','7Y p.a.','10Y p.a.'];
+var FAC={
+ apac:[['Value (HML) — cheap vs expensive',[3.4,3.8,20.9,15.0,9.6,16.5,13.9,15.1,8.1,5.9]],
+       ['Profitability (RMW) — strong vs weak',[3.7,18.8,12.6,13.3,7.7,3.0,5.3,6.4,6.4,7.0]],
+       ['Small cap (SMB) — small vs large',[-5.1,-10.1,-10.3,-12.1,-7.7,8.0,-2.1,-5.2,-2.5,-4.8]]],
+ na:[['Value (HML)',[2.8,3.3,23.1,12.4,2.9,16.0,4.2,4.9,-0.1,-2.9]],
+     ['Profitability (RMW)',[3.7,-2.9,-6.0,-5.2,7.0,-16.0,-6.5,1.5,1.7,2.2]],
+     ['Small cap (SMB)',[2.6,-1.5,5.3,4.0,-2.8,7.9,-2.3,-4.1,-3.1,-3.3]]]};
+function facTable(rows){
+ return '<div class="ret-wrap"><table class="ret-table"><thead><tr><th>Factor premium</th>'+P.map(function(p){return '<th>'+p+'</th>';}).join('')+'</tr></thead><tbody>'
+ +rows.map(function(r){return '<tr><td><b>'+r[0]+'</b></td>'+r[1].map(fmt).join('')+'</tr>';}).join('')+'</tbody></table></div>';
+}
+if($('fac-apac'))$('fac-apac').innerHTML=facTable(FAC.apac);
+if($('fac-na'))$('fac-na').innerHTML=facTable(FAC.na);
+if($('fac-growth')){
+ var g=[['Profitability — Asia Pacific ex Japan',196],['Value — Asia Pacific ex Japan',177],['Profitability — North America',125],['Value — North America',75],['Small cap — North America',71],['Small cap — Asia Pacific ex Japan',61]];
+ $('fac-growth').innerHTML=g.map(function(x){
+   var w=Math.min(100,x[1]/2),col=x[1]>=100?'var(--green)':'var(--red)';
+   return '<div style="display:flex;align-items:center;gap:10px;margin:6px 0"><span style="min-width:240px">'+x[0]+'</span><span style="flex:1;background:var(--line);height:16px;position:relative"><span style="position:absolute;left:0;top:0;bottom:0;width:'+w+'%;background:'+col+'"></span></span><b style="color:'+col+'">$'+x[1]+'</b></div>';
+ }).join('');
+}
+if($('fac-dim')){
+ var dim=[
+  ['Australian Core Equity Trust','S&P/ASX 300 TR',5.00,2.39,12.83,11.33,8.71,7.47,9.53,8.98],
+  ['Global Core Equity Trust (unhedged)','MSCI World ex Aust AUD',10.47,9.87,16.92,18.54,11.95,12.82,12.59,13.99],
+  ['Global Core Equity Trust (AUD hedged)','MSCI World ex Aust hedged',17.02,16.32,18.73,20.67,10.71,11.60,11.10,12.51],
+  ['Short Term Fixed Interest Trust','Bloomberg AusBond Bank Bill',3.81,4.06,4.25,4.22,2.97,3.34,2.15,2.26]];
+ $('fac-dim').innerHTML='<div class="ret-wrap"><table class="ret-table"><thead><tr><th>Fund / reference index</th><th>1Y fund</th><th>1Y index</th><th>1Y excess</th><th>3Y fund</th><th>3Y index</th><th>3Y excess</th><th>5Y fund</th><th>5Y index</th><th>5Y excess</th><th>10Y fund</th><th>10Y index</th><th>10Y excess</th></tr></thead><tbody>'
+ +dim.map(function(r){
+   var cells=[r[2],r[3],r[2]-r[3],r[4],r[5],r[4]-r[5],r[6],r[7],r[6]-r[7],r[8],r[9],r[8]-r[9]];
+   return '<tr><td><b>'+r[0]+'</b><br><span style="color:var(--dim);font-size:10px">vs '+r[1]+'</span></td>'+cells.map(function(v,i){return i%3===2?fmt(v):'<td>'+v.toFixed(2)+'%</td>';}).join('')+'</tr>';
+ }).join('')+'</tbody></table></div>';
+}
+if($('fac-avp')){
+ var avp=[
+  ['1 year','78.9% of active funds lost to the index','Average active fund +2.3%','Index (passive) won for most','Dimensional Aust Core +2.61% p.a. ahead of ASX 300','Factor / Passive'],
+  ['3 years p.a.','82.9% underperformed','Average active +7.9% p.a.','Passive won for most','Dimensional +1.50% p.a. ahead','Factor / Passive'],
+  ['5 years p.a.','81.6% underperformed','Average active +6.0% p.a.','Passive won for most','Dimensional +1.24% p.a. ahead','Factor / Passive'],
+  ['10 years p.a.','88.2% underperformed','Average active +8.0% p.a.','Passive won for most','Dimensional +0.55% p.a. ahead','Factor / Passive'],
+  ['15 years p.a.','89.0% underperformed','—','Passive won for most','—','Passive']];
+ $('fac-avp').innerHTML='<div class="ret-wrap"><table class="ret-table"><thead><tr><th>Period</th><th>Active (SPIVA)</th><th>Average active return</th><th>Passive (index)</th><th>Factor (Dimensional Aust Core)</th><th>Verdict</th></tr></thead><tbody>'
+ +avp.map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td style="text-align:left;white-space:normal">'+r[1]+'</td><td style="text-align:left;white-space:normal">'+r[2]+'</td><td style="text-align:left;white-space:normal">'+r[3]+'</td><td style="text-align:left;white-space:normal">'+r[4]+'</td><td><b style="color:var(--green)">'+r[5]+'</b></td></tr>';}).join('')
+ +'</tbody></table></div><p style="margin-top:8px"><span class="lbl-adv">Half-year to 30 Jun 2026: 78% of active funds underperformed; S&amp;P/ASX 200 +2.4%, average fund +0.2% equal-weighted. Persistence is poor: only 22% of top-quartile funds stayed top-quartile over the next 5 years.</span><span class="lbl-cli">In the first half of 2026 alone, 78 out of 100 active funds did worse than the index. Picking last period\'s winner rarely works — most fall back.</span></p>';
+}
+
+/* ---------- Agenda ---------- */
+var TILES=[
+ ['goals','Goals & priorities','What matters most to you now, and anything that has changed.','Life changes since last review; goal timeframes; priorities ranking.',10],
+ ['cashflow','Cash flow & budget','Money in, money out, and whether the plan still fits your life.','Surplus/deficit; savings rate; upcoming big expenses.',10],
+ ['performance','Portfolio performance','How your investments have gone and why.','Returns vs benchmark; factor tilts; 12-month review tab.',10],
+ ['allocation','Asset allocation & rebalancing','Whether your mix of growth and defensive assets is still right.','Drift vs target; risk profile; rebalancing trades.',10],
+ ['super','Super contributions','Making the most of super caps and tax benefits.','Concessional/non-concessional caps; carry-forward; spouse contributions.',10],
+ ['pension','Pension & drawdown','Income from super and how long it needs to last.','Minimum drawdowns; tax components; account-based pension vs accumulation.',10],
+ ['modelling','Retirement modelling','Testing whether your money lasts — live scenarios.','Open Modelling tab; deterministic vs Monte Carlo; sustainable withdrawal.',15],
+ ['centrelink','Centrelink','Age Pension and benefits — entitlements and reporting.','Assets/income test; deeming; reporting obligations; concessions.',10],
+ ['tax','Tax planning','Structuring things tax-effectively, including new CGT rules.','CGT changes from 1 Jul 2027; trust minimum tax; Division 296; timing gains.',10],
+ ['property','Investment property','Your property holdings, loans and plans.','Negative gearing changes; rent/yield; hold/sell analysis.',10],
+ ['debt','Debt & lending','Home and investment loans, rates and repayment strategy.','Rate review; offset vs redraw; debt recycling suitability.',10],
+ ['insurance','Insurance review','Cover for life, income and health — enough, and not too much.','Needs analysis; stepped vs level; super vs retail ownership.',10],
+ ['estate','Estate planning & beneficiaries','Wills, super death benefit nominations and powers of attorney.','Binding nominations expiry; testamentary trusts; enduring powers.',10],
+ ['smsf','SMSF','Your self-managed super fund — compliance and strategy.','Investment strategy review; LRBA ban; audit/admin; trustee duties.',10],
+ ['agedcare','Aged care','Planning ahead for care needs and costs.','Home care vs residential; means testing; family home treatment.',10],
+ ['legislation','Legislation changes affecting you','New laws that could change your plan.','Open Legislation tab; CGT, super and Centrelink changes.',10],
+ ['fees','Fees & services','What you pay, what you get, and whether it still suits you.','Ongoing fee arrangement; services delivered; value discussion.',5],
+ ['next','Next steps & actions','Agreeing who does what, and by when.','Action list; responsibilities; next review date.',5]
+];
+var selected=[]; /* ordered list of {id,title,desc,mins,custom} */
+var totalOverride=null;
+function tileById(id){return TILES.filter(function(t){return t[0]===id;})[0];}
+function renderTiles(){
+ var el=$('ag-tiles'); if(!el)return;
+ el.innerHTML=TILES.map(function(t){
+   var sel=selected.some(function(s){return s.id===t[0];});
+   return '<button type="button" class="ag-tile'+(sel?' sel':'')+'" data-tile="'+t[0]+'" aria-pressed="'+sel+'"><h3>'+t[1]+'</h3><p>'+t[2]+'</p>'
+     +'<p class="ag-prompt adviser-only">Talking points: '+t[3]+'</p><p style="margin-top:4px">~'+t[4]+' min</p></button>';
+ }).join('');
+ el.querySelectorAll('[data-tile]').forEach(function(b){
+   b.addEventListener('click',function(){
+     var id=b.dataset.tile,i=selected.findIndex(function(s){return s.id===id;});
+     if(i>=0)selected.splice(i,1);
+     else{var t=tileById(id);selected.push({id:id,title:t[1],desc:t[2],prompt:t[3],mins:t[4]});}
+     totalOverride=null;renderTiles();renderAgenda();
+   });
+ });
+}
+function estTotal(){return totalOverride!=null?totalOverride:selected.reduce(function(a,s){return a+s.mins;},0);}
+function renderAgenda(){
+ var list=$('ag-list'); if(!list)return;
+ var name=$('ag-name').value.trim(),date=$('ag-date').value;
+ var dateStr=date?new Date(date+'T12:00:00').toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
+ $('ag-sum-title').textContent='AGENDA'+(name?' — '+name:'')+(dateStr?' · '+dateStr:'');
+ if(!selected.length){list.innerHTML='<p style="color:var(--dim)">No topics selected yet — tap tiles above to build the agenda.</p>';}
+ else list.innerHTML=selected.map(function(s,i){
+   return '<div class="ag-item"><span class="ag-num">'+(i+1)+'.</span><div class="ag-body"><b>'+s.title+'</b> <span style="color:var(--dim)">(~'+s.mins+' min)</span><br><span style="color:var(--dim)">'+s.desc+'</span>'
+     +(s.prompt?'<br><span class="adviser-only" style="color:var(--amber2)">Talking points: '+s.prompt+'</span>':'')
+     +'</div><button type="button" data-up="'+i+'" aria-label="Move up">↑</button><button type="button" data-down="'+i+'" aria-label="Move down">↓</button><button type="button" data-del="'+i+'" aria-label="Remove">✕</button></div>';
+ }).join('');
+ list.querySelectorAll('[data-up]').forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.up;if(i>0){var t=selected[i-1];selected[i-1]=selected[i];selected[i]=t;renderAgenda();}});});
+ list.querySelectorAll('[data-down]').forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.down;if(i<selected.length-1){var t=selected[i+1];selected[i+1]=selected[i];selected[i]=t;renderAgenda();}});});
+ list.querySelectorAll('[data-del]').forEach(function(b){b.addEventListener('click',function(){selected.splice(+b.dataset.del,1);totalOverride=null;renderTiles();renderAgenda();});});
+ $('ag-total').value=estTotal();
+ $('ag-sum-meta').textContent=selected.length?selected.length+' topic'+(selected.length===1?'':'s')+' · estimated '+estTotal()+' minutes'+(dateStr?' · '+dateStr:''):'';
+}
+function agendaText(){
+ var name=$('ag-name').value.trim(),date=$('ag-date').value;
+ var lines=['Meeting agenda'+(name?' — '+name:'')+(date?' · '+new Date(date+'T12:00:00').toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):''),
+   'Estimated length: '+estTotal()+' minutes',''];
+ selected.forEach(function(s,i){lines.push((i+1)+'. '+s.title+' (~'+s.mins+' min)');if(s.desc)lines.push('   '+s.desc);});
+ lines.push('','General information only — agenda topics do not constitute personal advice.');
+ return lines.join('\n');
+}
+window.__agenda={get selected(){return selected;},addCustom:function(title,note){selected.push({id:'custom-'+Date.now(),title:title,desc:note||'',mins:10,custom:true});renderAgenda();},
+ reset:function(){selected=[];totalOverride=null;$('ag-name').value='';$('ag-custom-title').value='';$('ag-custom-note').value='';setToday();renderTiles();renderAgenda();},text:agendaText};
+function setToday(){var d=new Date();$('ag-date').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+if($('ag-tiles')){
+ setToday();renderTiles();renderAgenda();
+ $('ag-name').addEventListener('input',renderAgenda);
+ $('ag-date').addEventListener('change',renderAgenda);
+ $('ag-total').addEventListener('change',function(){var v=parseInt(this.value,10);totalOverride=isNaN(v)?null:v;renderAgenda();});
+ $('ag-add').addEventListener('click',function(){
+   var t=$('ag-custom-title').value.trim(); if(!t){$('ag-custom-title').focus();return;}
+   window.__agenda.addCustom(t,$('ag-custom-note').value.trim());
+   $('ag-custom-title').value='';$('ag-custom-note').value='';
+ });
+ $('ag-reset').addEventListener('click',function(){
+   var hasCustom=selected.some(function(s){return s.custom;});
+   if((hasCustom||selected.length)&&!window.confirm('Reset the agenda? This clears all selected topics, custom items and the client name for the next meeting.'))return;
+   window.__agenda.reset();
+ });
+ $('ag-pdf').addEventListener('click',function(){
+   if(!selected.length){window.alert('Select at least one topic first.');return;}
+   if(window.__pdfGenerate)window.__pdfGenerate(['agenda']);
+ });
+ $('ag-share').addEventListener('click',function(){
+   if(!selected.length){window.alert('Select at least one topic first.');return;}
+   var text=agendaText();
+   if(navigator.share){navigator.share({title:'Meeting agenda',text:text}).catch(function(){});}
+   else{window.location.href='mailto:?subject='+encodeURIComponent('Meeting agenda')+'&body='+encodeURIComponent(text);}
+ });
+}
+})();
+</script>
+<!--/FACTORS-AGENDA-->
+
 <section id="modelling" aria-label="Modelling">
 <div class="leg-head"><div class="mode-switch" role="group" aria-label="View mode: Adviser or Client"><button type="button" data-mode="adviser" class="on" aria-pressed="true">Adviser</button><button type="button" data-mode="client" aria-pressed="false">Client</button></div>
 <h1>ƒ MODELLING — WILL THE MONEY LAST?</h1>
@@ -1919,8 +2181,8 @@ init();
   var btns=document.querySelectorAll('.sidebtn');
   function show(view){
     btns.forEach(function(b){b.classList.toggle('on',b.dataset.view===view||(view==='watchlist'||view==='news')&&b.dataset.view===view);});
-    var leg=view==='legislation';var mac=view==='macro';var fin=view==='financial-markets';var rev=view==='12-month-review';var modv=view==='modelling';
-    document.body.classList.toggle('legview',leg);document.body.classList.toggle('macroview',mac);document.body.classList.toggle('finview',fin);document.body.classList.toggle('reviewview',rev);document.body.classList.toggle('modview',modv);document.getElementById('modelling').classList.toggle('open',modv);if(modv&&window.loadModelling)window.loadModelling();document.getElementById('review').classList.toggle('open',rev);if(rev&&window.loadReview)window.loadReview();document.getElementById('macro').classList.toggle('open',mac);document.getElementById('finmarkets').classList.toggle('open',fin);if(fin&&window.loadFin)window.loadFin();
+    var leg=view==='legislation';var mac=view==='macro';var fin=view==='financial-markets';var rev=view==='12-month-review';var modv=view==='modelling';var facv=view==='factors';var agv=view==='agenda';
+    document.body.classList.toggle('legview',leg);document.body.classList.toggle('macroview',mac);document.body.classList.toggle('finview',fin);document.body.classList.toggle('reviewview',rev);document.body.classList.toggle('modview',modv);document.body.classList.toggle('facview',facv);document.body.classList.toggle('agview',agv);document.getElementById('factors').classList.toggle('open',facv);document.getElementById('agenda').classList.toggle('open',agv);document.getElementById('modelling').classList.toggle('open',modv);if(modv&&window.loadModelling)window.loadModelling();document.getElementById('review').classList.toggle('open',rev);if(rev&&window.loadReview)window.loadReview();if(rev&&window.loadReturnTables)window.loadReturnTables('review');document.getElementById('macro').classList.toggle('open',mac);document.getElementById('finmarkets').classList.toggle('open',fin);if(fin&&window.loadFin)window.loadFin();if(fin&&window.loadReturnTables)window.loadReturnTables('fin');
     document.getElementById('legislation').classList.toggle('open',leg);
     if(view==='watchlist'||view==='news'){
       var el=document.getElementById(view+'-panel');
@@ -1929,7 +2191,7 @@ init();
     try{history.replaceState(null,'','#'+view);}catch(e){}
   }
   btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.view);});});
-  if(location.hash==='#legislation')show('legislation');if(location.hash==='#macro')show('macro');if(location.hash==='#financial-markets')show('financial-markets');if(location.hash==='#12-month-review')show('12-month-review');if(location.hash==='#modelling')show('modelling');
+  if(location.hash==='#legislation')show('legislation');if(location.hash==='#macro')show('macro');if(location.hash==='#financial-markets')show('financial-markets');if(location.hash==='#12-month-review')show('12-month-review');if(location.hash==='#modelling')show('modelling');if(location.hash==='#factors')show('factors');if(location.hash==='#agenda')show('agenda');
   var fbtns=document.querySelectorAll('#legfilters .fbtn');
   fbtns.forEach(function(b){b.addEventListener('click',function(){
     fbtns.forEach(function(x){x.classList.toggle('on',x===b);});
@@ -2218,12 +2480,189 @@ init();
   renderReview();
 })();
 </script>
+<!--RETURNS-->
+<style>
+.ret-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ret-table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}
+.ret-table th,.ret-table td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:right;color:var(--text)}
+.ret-table th{color:var(--amber);letter-spacing:.5px;font-size:10px;text-transform:uppercase}
+.ret-table th:first-child,.ret-table td:first-child{text-align:left;position:sticky;left:0;background:var(--panel);z-index:1;min-width:150px;white-space:normal}
+body.client .ret-table{font-size:14px}
+body.client .ret-table th{color:#102a43;text-transform:none;letter-spacing:0;font-size:13px}
+body.client .ret-table th:first-child,body.client .ret-table td:first-child{background:#fff}
+.ret-pos{color:var(--green)!important}.ret-neg{color:var(--red)!important}.ret-na{color:var(--dim)!important}
+.ret-card{background:var(--panel);border:1px solid var(--line);padding:12px 14px;margin:6px 0}
+body.client .ret-card{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(16,42,67,.07);padding:18px 20px}
+.ret-card h2{color:var(--amber);letter-spacing:2px;font-size:13px;margin-bottom:6px}
+body.client .ret-card h2{color:#102a43;letter-spacing:0;font-size:20px}
+@media print{#print-report .ret-table{font-size:7.5pt}#print-report .ret-table th:first-child,#print-report .ret-table td:first-child{background:#fff!important;position:static;min-width:0}}
+</style>
+<script>
+/* ===== Return tables: 1D 1M 6M 1Y YTD FYTD Last FY 3/5/7/10Y p.a. ===== */
+(function(){
+"use strict";
+var PERIODS=['1D','1M','6M','1Y','YTD','FYTD','Last FY','3Y p.a.','5Y p.a.','7Y p.a.','10Y p.a.'];
+function baseAt(pairs,targetMs){
+  /* last close on/before target; n/a if series starts >10 days after target */
+  if(!pairs.length||pairs[0][0]*1000>targetMs+10*864e5)return null;
+  var lo=0,hi=pairs.length-1,ans=null;
+  while(lo<=hi){var mid=(lo+hi)>>1; if(pairs[mid][0]*1000<=targetMs){ans=pairs[mid];lo=mid+1;}else hi=mid-1;}
+  if(!ans&&pairs[0][0]*1000<=targetMs+10*864e5)ans=pairs[0];
+  return ans;
+}
+function computeReturns(pairs){
+  if(!pairs||pairs.length<2)return null;
+  var last=pairs[pairs.length-1],lastMs=last[0]*1000,lastVal=last[1];
+  var d=new Date(lastMs);
+  function monthsAgo(n){var t=new Date(lastMs);t.setMonth(t.getMonth()-n);return t.getTime();}
+  function yearsAgo(n){var t=new Date(lastMs);t.setFullYear(t.getFullYear()-n);return t.getTime();}
+  function cum(targetMs){
+    var b=baseAt(pairs,targetMs); if(!b||!b[1])return null;
+    return (lastVal/b[1]-1)*100;
+  }
+  function ann(years){
+    var b=baseAt(pairs,yearsAgo(years)); if(!b||!b[1])return null;
+    var days=(lastMs-b[0]*1000)/864e5; if(days<years*365*0.9)return null;
+    return (Math.pow(lastVal/b[1],365.25/days)-1)*100;
+  }
+  var ytdBase=new Date(d.getFullYear(),0,1).getTime()-1;
+  var fyStartYear=d.getMonth()>=6?d.getFullYear():d.getFullYear()-1;
+  var fytdBase=new Date(fyStartYear,6,1).getTime()-1;
+  /* Last FY: 1 Jul (fyStartYear-1) to 30 Jun fyStartYear */
+  var lastFyEnd=new Date(fyStartYear,6,1).getTime()-1;
+  var lastFyStart=new Date(fyStartYear-1,6,1).getTime()-1;
+  var lfEnd=baseAt(pairs,lastFyEnd),lfStart=baseAt(pairs,lastFyStart);
+  var lastFy=(lfEnd&&lfStart&&lfStart[1])?(lfEnd[1]/lfStart[1]-1)*100:null;
+  var prev=pairs[pairs.length-2];
+  return {asAt:last[0],values:[
+    prev&&prev[1]?(lastVal/prev[1]-1)*100:null,
+    cum(monthsAgo(1)),cum(monthsAgo(6)),cum(yearsAgo(1)),
+    cum(ytdBase),cum(fytdBase),lastFy,
+    ann(3),ann(5),ann(7),ann(10)
+  ]};
+}
+var cache={};
+try{cache=JSON.parse(localStorage.getItem('mt_returns_v1')||'{}');}catch(e){}
+var inflight={};
+function fetchReturns(sym){
+  var c=cache[sym];
+  if(c&&Date.now()-c.fetchedAt<12*3600e3)return Promise.resolve(Object.assign({cached:true},c));
+  if(inflight[sym])return inflight[sym];
+  var url='https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(sym)+'?range=10y&interval=1d&events=div';
+  inflight[sym]=fetchYahoo(url,2).then(function(data){
+    var r=data&&data.chart&&data.chart.result&&data.chart.result[0]; if(!r)throw new Error('no data');
+    var ts=r.timestamp||[],adj=(r.indicators.adjclose&&r.indicators.adjclose[0].adjclose)||[],
+        close=(r.indicators.quote&&r.indicators.quote[0].close)||[],pairs=[],usedAdj=false;
+    ts.forEach(function(t,i){
+      var v=adj[i]||close[i];
+      if(adj[i])usedAdj=true;
+      if(t&&v)pairs.push([t,v]);
+    });
+    if(pairs.length<30)throw new Error('short series');
+    var out=computeReturns(pairs);
+    out.fetchedAt=Date.now(); out.totalReturn=usedAdj; out.stale=false;
+    cache[sym]=out;
+    try{localStorage.setItem('mt_returns_v1',JSON.stringify(cache));}catch(e){}
+    return out;
+  }).catch(function(err){
+    if(c)return Object.assign({cached:true,stale:true},c);
+    throw err;
+  }).then(function(v){delete inflight[sym];return v;},function(e){delete inflight[sym];throw e;});
+  return inflight[sym];
+}
+function fmtRet(v){
+  if(v==null||!isFinite(v))return '<td class="ret-na">n/a</td>';
+  var cls=v>0?'ret-pos':v<0?'ret-neg':'';
+  return '<td class="'+cls+'">'+(v>0?'+':'')+v.toFixed(1)+'%</td>';
+}
+function tableHtml(rows){
+  return '<div class="ret-wrap"><table class="ret-table"><thead><tr><th>Instrument</th>'
+    +PERIODS.map(function(p){return '<th>'+p+'</th>';}).join('')+'</tr></thead><tbody>'
+    +rows.map(function(r){
+      return '<tr><td><b>'+r.name+'</b>'+(r.sub?'<br><span style="color:var(--dim);font-size:10px">'+r.sub+'</span>':'')+'</td>'
+        +(r.values?r.values.map(fmtRet).join(''):PERIODS.map(function(){return '<td class="ret-na">…</td>';}).join(''))
+        +'</tr>';
+    }).join('')+'</tbody></table></div>';
+}
+function labelHtml(state,asAt,totalReturn){
+  var when=asAt?new Date(asAt*1000).toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'}):'';
+  var basis=totalReturn===false?'price return only (no dividend adjustment available for this series)':'total return, dividends/distributions reinvested (Yahoo dividend-adjusted)';
+  if(state==='live')return '<span class="lbl-adv"><span class="kind live">● LIVE</span> Source: Yahoo Finance history via proxy · '+basis+' · as at '+when+' · 1D–1Y/YTD/FYTD/Last FY cumulative; 3/5/7/10Y annualised % p.a. · FY = Australian financial year (1 Jul–30 Jun)</span>'
+    +'<span class="lbl-cli"><span class="kind live">Updated today</span> · Source: Yahoo Finance, dividends reinvested · As at '+when+' · Longer periods (3–10 years) are shown as average per year.</span>';
+  if(state==='cached')return '<span class="lbl-adv"><span class="kind cache">◐ CACHED</span> Source: Yahoo Finance history · '+basis+' · as at '+when+' · live fetch failed or cache under 12h old · 3/5/7/10Y annualised % p.a.</span>'
+    +'<span class="lbl-cli"><span class="kind cache">Saved figures</span> · Source: Yahoo Finance · As at '+when+'</span>';
+  return '<span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> Live history unavailable — n/a where shown, nothing invented · checked '+new Date().toLocaleDateString('en-AU')+'</span>'
+    +'<span class="lbl-cli"><span class="kind snap">Some figures unavailable right now</span> · Shown as n/a rather than guessed.</span>';
+}
+var loaded={};
+function renderInto(elId,labelId,instruments){
+  var el=document.getElementById(elId); if(!el)return;
+  var rows=instruments.map(function(x){return {name:x[1],sub:x[2]||x[0],values:null};});
+  el.innerHTML=tableHtml(rows);
+  var done=0,ok=0,anyCache=false,asAt=null,totalReturn=true;
+  var queue=instruments.slice(),active=0;
+  function next(){
+    while(active<4&&queue.length){
+      var item=queue.shift(); active++;
+      (function(item){
+        fetchReturns(item[0]).then(function(out){
+          var i=instruments.indexOf(item);
+          rows[i].values=out.values; ok++;
+          if(out.cached||out.stale)anyCache=true;
+          if(out.totalReturn===false)totalReturn=false;
+          if(!asAt||out.asAt>asAt)asAt=out.asAt;
+        }).catch(function(){
+          var i=instruments.indexOf(item);
+          rows[i].values=PERIODS.map(function(){return null;});
+          if(item[3]!=null)rows[i].values[3]=item[3]; /* 1Y seed fallback where supplied */
+        }).then(function(){
+          active--;done++;el.innerHTML=tableHtml(rows);
+          var lab=document.getElementById(labelId);
+          if(lab)lab.innerHTML=labelHtml(ok===0?'snap':anyCache?'cached':'live',asAt,totalReturn);
+          next();
+        });
+      })(item);
+    }
+  }
+  next();
+}
+window.loadReturnTables=function(which){
+  if(loaded[which])return; loaded[which]=true;
+  if(which==='fin'){
+    renderInto('fin-returns','lbl-fin-returns',[
+      ['IOZ.AX','Australia — S&P/ASX 200 (IOZ)'],['SPY','United States — S&P 500 (SPY)'],
+      ['QQQ','US tech — Nasdaq-100 (QQQ)'],['EWU','United Kingdom (EWU)'],['EWJ','Japan (EWJ)'],
+      ['EWH','Hong Kong (EWH)'],['FEZ','Europe — Euro Stoxx 50 (FEZ)'],['INDA','India (INDA)'],
+      ['MCHI','China (MCHI)'],['EWC','Canada (EWC)'],['ENZL','New Zealand (ENZL)']]);
+  }else if(which==='review'){
+    renderInto('rev-returns','lbl-rev-returns',[
+      ['IOZ.AX','Australian shares (IOZ)','25% of model'],['VGS.AX','International shares (VGS)','30% of model'],
+      ['VAP.AX','Listed property (VAP)','5% of model'],['VAF.AX','Australian bonds (VAF)','25% of model'],
+      ['AAA.AX','Cash (AAA)','15% of model']]);
+  }else if(which==='markets'){
+    var idx=[['^AXJO','ASX 200'],['^AORD','All Ords'],['^GSPC','S&P 500'],['^IXIC','Nasdaq'],
+      ['^DJI','Dow Jones'],['^FTSE','FTSE 100'],['^N225','Nikkei 225'],['^HSI','Hang Seng'],['^STOXX50E','Euro Stoxx 50']];
+    renderInto('mkt-returns','lbl-mkt-returns',idx);
+    var asx=[['CBA.AX','CommBank'],['BHP.AX','BHP'],['CSL.AX','CSL'],['NAB.AX','NAB'],['WBC.AX','Westpac'],
+      ['ANZ.AX','ANZ'],['MQG.AX','Macquarie'],['WES.AX','Wesfarmers'],['TLS.AX','Telstra'],['FMG.AX','Fortescue'],
+      ['RIO.AX','Rio Tinto'],['WOW.AX','Woolworths']];
+    renderInto('asx-returns','lbl-asx-returns',asx);
+    var wl=(typeof watchlist!=='undefined'?watchlist:[]).map(function(s){return [s,s.replace('.AX','')];});
+    if(wl.length)renderInto('wl-returns','lbl-wl-returns',wl);
+  }
+};
+window.__returns={computeReturns:computeReturns,PERIODS:PERIODS};
+})();
+</script>
+<!--/RETURNS-->
+
+<script>setTimeout(function(){if(window.loadReturnTables)window.loadReturnTables('markets');},2500);</script>
 <script>
 /* ===== PDF report (print view built from current page state) ===== */
 (function(){
 "use strict";
 var wrap=document.createElement('span'); wrap.id='pdfwrap';
-var PDF_SECTIONS=[['markets','Markets'],['legislation','Legislation'],['macro','Macro'],['financial','Financial Markets'],['review','12 Month Review'],['modelling','Modelling'],['news','News']];
+var PDF_SECTIONS=[['markets','Markets'],['legislation','Legislation'],['macro','Macro'],['financial','Financial Markets'],['review','12 Month Review'],['modelling','Modelling'],['factors','Dimensional & Factors'],['agenda','Agenda'],['news','News']];
 wrap.innerHTML='<button class="hbtn" id="pdfbtn" type="button" aria-haspopup="true" aria-expanded="false">⬇ PDF REPORT</button>'
  +'<span id="pdfmenu" role="menu"><span class="pdf-note">Download a PDF of terminal data as currently loaded, with sources &amp; dates.</span>'
  +'<div class="pdf-h">Version</div><div class="pdf-seg">'
@@ -2246,7 +2685,7 @@ function curSection(){
   var on=document.querySelector('.sidebtn.on');
   var v=on?on.dataset.view:'markets';
   return {markets:'markets',watchlist:'markets',legislation:'legislation',macro:'macro',
-    'financial-markets':'financial','12-month-review':'review',modelling:'modelling',news:'news'}[v]||'markets';
+    'financial-markets':'financial','12-month-review':'review',modelling:'modelling',factors:'factors',agenda:'agenda',news:'news'}[v]||'markets';
 }
 function paintMenu(){
   menu.querySelectorAll('[data-rpt]').forEach(function(b){b.classList.toggle('sel',b.dataset.rpt===pdfVersion);});
@@ -2257,7 +2696,7 @@ btn.addEventListener('click',function(e){
   e.stopPropagation();
   if(!menu.classList.contains('open')){
     pdfVersion=curMode();
-    pdfScope=curSection()==='modelling'?'page':'all';
+    pdfScope=(curSection()==='modelling'||curSection()==='agenda')?'page':'all';
     paintMenu();
   }
   menu.classList.toggle('open');
@@ -2440,11 +2879,12 @@ function buildReportEl(version,scope){
   var typeLabel=version==='client'?'Client Report':'Adviser Report';
   var r=document.createElement('div');
   r.id='print-report'; r.className='rpt-'+version;
-  var ALL=['markets','legislation','macro','financial','review','modelling','news'];
-  var TITLES={markets:'Markets snapshot',legislation:'Legislation',macro:'Macroeconomics',financial:'Financial markets — last 12 months',review:'12 Month Review — balanced portfolio',modelling:'Modelling — Monte Carlo longevity',news:'News headlines'};
+  var ALL=['markets','legislation','macro','financial','review','modelling','factors','agenda','news'];
+  var TITLES={markets:'Markets snapshot',legislation:'Legislation',macro:'Macroeconomics',financial:'Financial markets — last 12 months',review:'12 Month Review — balanced portfolio',modelling:'Modelling — Monte Carlo longevity',factors:'Dimensional & Factors — have the tilts added value?',agenda:'Meeting agenda',news:'News headlines'};
   var explicit=Array.isArray(scope);
   var include=(explicit?scope:ALL).filter(function(k){return ALL.indexOf(k)>=0;});
   if(!explicit&&!window.__modellingRun)include=include.filter(function(k){return k!=='modelling';});
+  if(!explicit)include=include.filter(function(k){return k!=='agenda';});
   var whenShort=now.toLocaleString('en-AU',{timeZone:'Australia/Sydney',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true});
   var contents=include.map(function(k){return TITLES[k];}).concat(['Important information &amp; disclaimers']);
   r.innerHTML='<div class="rpt-running">Generated as at '+whenShort+' (Australia/Sydney)</div><div class="rpt-cover"><div class="rpt-brand">Parrott Market &amp; Policy Terminal</div>'
@@ -2464,7 +2904,7 @@ function buildReportEl(version,scope){
     r.appendChild(s);
   }
   /* 1 Markets */
-  var marketPanels=['chart','indices','asx','watchlist','fx','commodities','crypto','yields','heat','convamt','clocks']
+  var marketPanels=['chart','indices','asx','watchlist','mkt-returns','fx','commodities','crypto','yields','heat','convamt','clocks']
     .map(function(id){ return cleanClone(panelByTable(id==='chart'?'chart':id)||document.getElementById(id)?.closest('.panel'),version); });
   var builders={
     markets:function(){return marketPanels;},
@@ -2478,6 +2918,8 @@ function buildReportEl(version,scope){
       note.textContent='Modelling was selected but no simulation had been run when this report was generated. Open the Modelling tab, run a simulation, then generate the PDF again to include the results.';
       return [note];
     },
+    factors:function(){return [cleanClone(sectionEl('factors'),version)];},
+    agenda:function(){return [cleanClone(document.getElementById('agenda-summary'),version)];},
     news:function(){return [cleanClone(panelByTable('news'),version)];}
   };
   include.forEach(function(k,i){ addSection((i+1)+' · '+TITLES[k],builders[k](),i===0); });
@@ -2495,6 +2937,7 @@ function buildReportEl(version,scope){
   return {el:r,whenShort:whenShort,filename:'Parrott-Market-Policy-Report-'+(version==='client'?'Client':'Adviser')+'-'+iso+'.pdf'};
 }
 window.buildTerminalReport=function(version){ generatePdf(version); };
+window.__pdfGenerate=function(scope){ generatePdf(curMode(),scope); };
 })();
 </script>
 </body>
