@@ -556,8 +556,6 @@ body.client #pdfmenu .pdf-note{color:#5b6b7a}
   <div class="side-logo">PARROTT<small>MARKET &amp; POLICY TERMINAL</small></div>
   <div class="side-group">Meeting</div>
   <button class="sidebtn" data-view="agenda" title="Agenda">☑<span> Agenda</span></button>
-  <button class="sidebtn" data-view="goals" title="Goals &amp; Life Events">⚑<span> Goals &amp; Life Events</span></button>
-  <button class="sidebtn" data-view="cash-flow" title="Cash Flow &amp; Position">⇄<span> Cash Flow</span></button>
   <button class="sidebtn" data-view="modelling" title="Modelling">ƒ<span> Modelling</span></button>
   <button class="sidebtn" data-view="strategy-paper" title="Strategy Paper">✎<span> Strategy Paper</span></button>
   <button class="sidebtn" data-view="next-steps" title="Next Steps">➤<span> Next Steps</span></button>
@@ -1569,20 +1567,6 @@ body.client .nt-tag{font-size:12px;letter-spacing:0;text-transform:none;border-r
 #print-report .nt-kpi{border:1px solid #cfdce8;border-radius:6pt;background:#f4f7fa!important}
 </style>
 
-<section id="cash-flow" class="nt-view" aria-label="Cash Flow and Position">
-<div class="leg-head"><div class="mode-switch" role="group" aria-label="View mode: Adviser or Client"><button type="button" data-mode="adviser" class="on" aria-pressed="true">Adviser</button><button type="button" data-mode="client" aria-pressed="false">Client</button></div><h1>⇄ CASH FLOW &amp; POSITION</h1>
-<p><span class="lbl-adv">Annual income, expenses, surplus, assets, liabilities, net worth and key ratios. Edit any row, add your own. Figures are not saved.</span><span class="lbl-cli">A snapshot of money in, money out, what you own and what you owe. Nothing typed here is saved.</span></p>
-<p class="src-label"><span class="lbl-adv"><span class="kind illus">◆ ILLUSTRATIVE</span> Calculator only — totals from figures entered in the meeting. Blank rows are placeholders, not client data.</span><span class="lbl-cli"><span class="kind illus">Illustrative</span> · Worked out from the figures we enter together.</span></p></div>
-<div class="nt-grid">
-<div class="nt-card"><h2>INCOME ($ PER YEAR)</h2><div id="cf-income"></div><button type="button" class="nt-mini" data-cf-add="income">+ Add income</button>
-<h2 style="margin-top:16px">EXPENSES ($ PER YEAR)</h2><div id="cf-expenses"></div><button type="button" class="nt-mini" data-cf-add="expenses">+ Add expense</button></div>
-<div class="nt-card"><h2>ASSETS ($)</h2><div id="cf-assets"></div><button type="button" class="nt-mini" data-cf-add="assets">+ Add asset</button>
-<h2 style="margin-top:16px">LIABILITIES ($)</h2><div id="cf-liabilities"></div><button type="button" class="nt-mini" data-cf-add="liabilities">+ Add liability</button></div>
-</div>
-<div class="nt-card" id="cf-summary"><h2>SUMMARY</h2><div id="cf-out"></div>
-<div class="src-label">General information only, not personal advice. Ratios are rules of thumb for discussion (e.g. emergency fund 3–6 months of expenses), not benchmarks that suit everyone.</div></div>
-<button type="button" class="nt-btn ghost" id="cf-reset">↺ Clear all figures</button>
-</section>
 
 <section id="centrelink" class="nt-view" aria-label="Centrelink Age Pension estimator">
 <div class="leg-head"><div class="mode-switch" role="group" aria-label="View mode: Adviser or Client"><button type="button" data-mode="adviser" class="on" aria-pressed="true">Adviser</button><button type="button" data-mode="client" aria-pressed="false">Client</button></div><h1>⌂ CENTRELINK — AGE PENSION ESTIMATOR</h1>
@@ -1620,25 +1604,6 @@ body.client .nt-tag{font-size:12px;letter-spacing:0;text-transform:none;border-r
 </section>
 
 
-<section id="goals" class="nt-view" aria-label="Goals and Life Events">
-<div class="leg-head"><div class="mode-switch" role="group" aria-label="View mode: Adviser or Client"><button type="button" data-mode="adviser" class="on" aria-pressed="true">Adviser</button><button type="button" data-mode="client" aria-pressed="false">Client</button></div><h1>⚑ GOALS &amp; LIFE EVENTS</h1>
-<p><span class="lbl-adv">Capture goals (amount, year, priority) and life events on one timeline. Total funding need feeds the Modelling conversation. Entries are not saved.</span><span class="lbl-cli">What are we aiming for, and when? Add your goals and big life events — nothing is saved.</span></p>
-<p class="src-label"><span class="lbl-adv"><span class="kind illus">◆ ILLUSTRATIVE</span> Planning capture tool; amounts in today's dollars unless noted. General information only.</span><span class="lbl-cli"><span class="kind illus">Illustrative</span> · A planning list to talk through together.</span></p></div>
-<div class="nt-grid"><div class="nt-card"><h2>ADD A GOAL</h2>
-<div class="nt-field"><label for="gl-name">Goal</label><input id="gl-name" type="text" placeholder="e.g. Retire at 65, help kids with house deposit"></div>
-<div class="nt-field"><label for="gl-amount">Target amount ($, optional)</label><input id="gl-amount" type="number" inputmode="decimal" min="0" step="1000" placeholder="e.g. 100000"></div>
-<div class="nt-field"><label for="gl-year">Target year</label><input id="gl-year" type="number" inputmode="numeric" min="2027" max="2080" step="1" placeholder="e.g. 2035"></div>
-<div class="nt-field"><label for="gl-priority">Priority</label><select id="gl-priority"><option>Must have</option><option selected>Important</option><option>Nice to have</option></select></div>
-<button type="button" class="nt-btn" id="gl-add">+ Add goal</button>
-<h2 style="margin-top:16px">ADD A LIFE EVENT</h2>
-<div class="nt-field"><label for="gl-event">Event</label><input id="gl-event" type="text" placeholder="e.g. Youngest finishes school, downsize home"></div>
-<div class="nt-field"><label for="gl-event-year">Year</label><input id="gl-event-year" type="number" inputmode="numeric" min="2027" max="2080" step="1" placeholder="e.g. 2032"></div>
-<button type="button" class="nt-btn" id="gl-add-event">+ Add event</button>
-<button type="button" class="nt-btn ghost" id="gl-reset">↺ Reset</button></div>
-<div class="nt-card" id="gl-summary"><h2>TIMELINE</h2><div id="gl-out"><p class="nt-help">No goals or events yet — add the first one.</p></div>
-<p class="nt-help">Next: test whether the money lasts in the <a href="#modelling">Modelling tab</a>, and capture agreed actions in <a href="#next-steps">Next Steps</a>.</p>
-<div class="src-label">General information only, not personal advice.</div></div></div>
-</section>
 
 <section id="next-steps" class="nt-view" aria-label="Next Steps">
 <div class="leg-head"><div class="mode-switch" role="group" aria-label="View mode: Adviser or Client"><button type="button" data-mode="adviser" class="on" aria-pressed="true">Adviser</button><button type="button" data-mode="client" aria-pressed="false">Client</button></div><h1>➤ NEXT STEPS</h1>
@@ -1679,7 +1644,7 @@ body.client .nt-tag{font-size:12px;letter-spacing:0;text-transform:none;border-r
 <p class="nt-help" id="sp-copy-msg"></p>
 </section>
 <script>
-/* ===== New tabs: Cash Flow, Centrelink, Super & Tax, Goals, Next Steps, Strategy Paper ===== */
+/* ===== New tabs: Centrelink, Super & Tax, Next Steps, Strategy Paper ===== */
 (function(){
 "use strict";
 function $(id){return document.getElementById(id);}
@@ -1688,58 +1653,6 @@ function money(v){if(v==null||!isFinite(v))return '—';var s=v<0?'-$':'$';retur
 function money2(v){return '$'+Number(v||0).toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2});}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function advCli(a,c){return '<span class="lbl-adv">'+a+'</span><span class="lbl-cli">'+c+'</span>';}
-
-/* ---------- Cash Flow & Position ---------- */
-var CF={
- income:[['Salary / wages',''],['Business / self-employment',''],['Investment income (rent, dividends, interest)',''],['Super pension / annuity',''],['Centrelink / government payments',''],['Other income','']],
- expenses:[['Housing (rent/mortgage, rates, insurance)',''],['Groceries & household',''],['Utilities & communications',''],['Transport (fuel, rego, insurance, servicing)',''],['Health & medical',''],['Children & education',''],['Entertainment, dining & holidays',''],['Insurance premiums (personal)',''],['Loan repayments (other debt)',''],['Other expenses','']],
- assets:[['Home (market value)',''],['Superannuation',''],['Investments (shares, managed funds)',''],['Bank / cash / offset',''],['Investment property',''],['Vehicles & personal assets',''],['Other assets','']],
- liabilities:[['Home loan',''],['Investment loans',''],['Car / personal loans',''],['Credit cards',''],['Other liabilities','']]
-};
-function cfRender(){
- Object.keys(CF).forEach(function(key){
-  var host=$('cf-'+key);if(!host)return;
-  host.innerHTML=CF[key].map(function(row,i){
-   return '<div class="nt-row"><input class="nt-name" data-cf-name="'+key+':'+i+'" type="text" value="'+esc(row[0])+'" aria-label="Item name">'
-    +'<input class="nt-amt" data-cf-amt="'+key+':'+i+'" type="number" inputmode="decimal" min="0" step="100" value="'+esc(row[1])+'" placeholder="$" aria-label="Amount">'
-    +'<button type="button" data-cf-del="'+key+':'+i+'" aria-label="Remove row">✕</button></div>';
-  }).join('');
- });
- document.querySelectorAll('[data-cf-name]').forEach(function(inp){inp.addEventListener('input',function(){var p=inp.dataset.cfName.split(':');CF[p[0]][+p[1]][0]=inp.value;cfOut();});});
- document.querySelectorAll('[data-cf-amt]').forEach(function(inp){inp.addEventListener('input',function(){var p=inp.dataset.cfAmt.split(':');CF[p[0]][+p[1]][1]=inp.value;cfOut();});});
- document.querySelectorAll('[data-cf-del]').forEach(function(b){b.addEventListener('click',function(){var p=b.dataset.cfDel.split(':');CF[p[0]].splice(+p[1],1);cfRender();});});
- cfOut();
-}
-function cfSum(key){return CF[key].reduce(function(a,r){var v=parseFloat(r[1]);return a+(isFinite(v)?v:0);},0);}
-function cfOut(){
- var out=$('cf-out');if(!out)return;
- var inc=cfSum('income'),exp=cfSum('expenses'),sur=inc-exp,ass=cfSum('assets'),lia=cfSum('liabilities'),nw=ass-lia;
- var cashRow=CF.assets.filter(function(r){return /bank|cash|offset/i.test(r[0]);}).reduce(function(a,r){var v=parseFloat(r[1]);return a+(isFinite(v)?v:0);},0);
- var saveRate=inc>0?(sur/inc*100):null;
- var dta=ass>0?(lia/ass*100):null;
- var emerg=exp>0?(cashRow/(exp/12)):null;
- function bar(label,val,max,color){var w=max>0?Math.min(100,Math.abs(val)/max*100):0;
-  return '<div>'+label+' — <b>'+money(val)+'</b></div><div class="nt-bar"><i style="width:'+w+'%;background:'+color+'"></i></div>';}
- var maxCF=Math.max(inc,exp,1),maxBS=Math.max(ass,lia,1);
- out.innerHTML='<div class="nt-kpis">'
-  +'<div class="nt-kpi"><b style="color:'+(sur>=0?'var(--green)':'var(--red)')+'">'+money(sur)+'</b><span>Annual surplus / (deficit)</span></div>'
-  +'<div class="nt-kpi"><b>'+money(nw)+'</b><span>Net worth (assets − liabilities)</span></div>'
-  +'<div class="nt-kpi"><b>'+(saveRate==null?'—':saveRate.toFixed(1)+'%')+'</b><span>Savings rate (surplus ÷ income)</span></div>'
-  +'<div class="nt-kpi"><b>'+(dta==null?'—':dta.toFixed(1)+'%')+'</b><span>Debt-to-assets</span></div>'
-  +'<div class="nt-kpi"><b>'+(emerg==null?'—':emerg.toFixed(1)+' months')+'</b><span>Emergency fund (cash ÷ monthly expenses)</span></div></div>'
-  +bar('Income',inc,maxCF,'var(--green)')+bar('Expenses',exp,maxCF,'var(--red)')
-  +bar('Assets',ass,maxBS,'var(--amber)')+bar('Liabilities',lia,maxBS,'var(--orange)')
-  +'<div class="nt-wrap"><table class="nt-table"><tbody>'
-  +[['Total income',inc],['Total expenses',exp],['Surplus / (deficit)',sur],['Total assets',ass],['Total liabilities',lia],['Net worth',nw]]
-   .map(function(r){return '<tr><td>'+r[0]+'</td><td><b>'+money(r[1])+'</b></td></tr>';}).join('')
-  +'</tbody></table></div>'
-  +'<p class="nt-help">'+advCli('Rules of thumb for discussion: emergency fund 3–6 months of expenses; savings rate and debt-to-assets trended over time matter more than any single benchmark. Home included in net worth — also note net worth excluding home and super where relevant.',
-                                 'A common guide is keeping 3–6 months of expenses in cash for emergencies. We will talk about what suits your situation.')+'</p>';
-}
-document.querySelectorAll('[data-cf-add]').forEach(function(b){b.addEventListener('click',function(){CF[b.dataset.cfAdd].push(['','']);cfRender();});});
-if($('cf-reset'))$('cf-reset').addEventListener('click',function(){Object.keys(CF).forEach(function(k){CF[k]=CF[k].map(function(r){return [r[0],''];});});cfRender();});
-window.__cashFlow={sum:cfSum,set:function(k,i,v){CF[k][i][1]=String(v);cfRender();}};
-cfRender();
 
 /* ---------- 3. Centrelink Age Pension estimator ---------- */
 /* Services Australia rates 20 Sep 2026–19 Mar 2027; free areas/deeming thresholds from 1 Jul 2026; checked 1 Jan 2027 */
@@ -1812,38 +1725,6 @@ if($('cl-single')){
 window.__centrelink={calc:clCalc,deemed:clDeemed,rates:CL};
 clToggle();
 
-
-/* ---------- 6. Goals & Life Events ---------- */
-var glItems=[];
-function glRender(){
- var out=$('gl-out');if(!out)return;
- if(!glItems.length){out.innerHTML='<p class="nt-help">No goals or events yet — add the first one.</p>';return;}
- var sorted=glItems.slice().sort(function(a,b){return (a.year||9999)-(b.year||9999);});
- var total=glItems.filter(function(x){return x.kind==='goal';}).reduce(function(a,x){return a+(x.amount||0);},0);
- var nowY=2027;
- out.innerHTML=sorted.map(function(x){
-  var idx=glItems.indexOf(x);
-  return '<div class="nt-item"><div class="nt-body"><span class="nt-tag">'+(x.kind==='goal'?'Goal':'Life event')+'</span> '
-   +'<b>'+esc(x.name)+'</b> — '+(x.year?x.year+(x.year>=nowY?' (in '+(x.year-nowY)+' yrs)':''):'year TBC')
-   +(x.kind==='goal'?(x.amount?' · '+money(x.amount):'')+' · '+esc(x.priority):'')
-   +'</div><button type="button" data-gl-del="'+idx+'" aria-label="Remove">✕</button></div>';
- }).join('')
- +'<p style="margin-top:10px"><b>Total goal funding need: '+money(total)+'</b> <span class="nt-help">(today\'s dollars, before investment earnings/inflation)</span></p>';
- out.querySelectorAll('[data-gl-del]').forEach(function(b){b.addEventListener('click',function(){glItems.splice(+b.dataset.glDel,1);glRender();});});
-}
-if($('gl-add')){
- $('gl-add').addEventListener('click',function(){
-  var name=$('gl-name').value.trim();if(!name)return;
-  glItems.push({kind:'goal',name:name,amount:num('gl-amount'),year:parseInt($('gl-year').value,10)||null,priority:$('gl-priority').value});
-  $('gl-name').value='';$('gl-amount').value='';$('gl-year').value='';glRender();});
- $('gl-add-event').addEventListener('click',function(){
-  var name=$('gl-event').value.trim();if(!name)return;
-  glItems.push({kind:'event',name:name,year:parseInt($('gl-event-year').value,10)||null});
-  $('gl-event').value='';$('gl-event-year').value='';glRender();});
- $('gl-reset').addEventListener('click',function(){if(glItems.length&&!window.confirm('Reset goals and life events for the next client?'))return;glItems=[];glRender();});
-}
-window.__goals={items:function(){return glItems;},add:function(x){glItems.push(x);glRender();}};
-glRender();
 
 /* ---------- 7. Next Steps ---------- */
 var nsItems=[];
@@ -4952,7 +4833,7 @@ init();
   function show(view){
     btns.forEach(function(b){b.classList.toggle('on',b.dataset.view===view||(view==='watchlist'||view==='news')&&b.dataset.view===view);});
     var leg=view==='legislation';var mac=view==='macro';var fin=view==='financial-markets';var modv=view==='modelling';var facv=view==='factors';var agv=view==='agenda';
-    var ntViews=['cash-flow','centrelink','super-tax','goals','next-steps','strategy-paper'];
+    var ntViews=['centrelink','super-tax','next-steps','strategy-paper'];
     var ntv=ntViews.indexOf(view)>=0;
     document.body.classList.toggle('legview',leg);document.body.classList.toggle('macroview',mac);document.body.classList.toggle('finview',fin);document.body.classList.toggle('modview',modv);document.body.classList.toggle('facview',facv);document.body.classList.toggle('agview',agv);document.body.classList.toggle('ntview',ntv);document.getElementById('factors').classList.toggle('open',facv);document.getElementById('agenda').classList.toggle('open',agv);
     ntViews.forEach(function(v){var el=document.getElementById(v);if(el)el.classList.toggle('open',v===view);});document.getElementById('modelling').classList.toggle('open',modv);if(modv&&window.loadModelling)window.loadModelling();document.getElementById('macro').classList.toggle('open',mac);document.getElementById('finmarkets').classList.toggle('open',fin);if(fin&&window.loadFin)window.loadFin();if(fin&&window.loadReturnTables)window.loadReturnTables('fin');
@@ -4964,7 +4845,7 @@ init();
     try{history.replaceState(null,'','#'+view);}catch(e){}
   }
   btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.view);});});
-  if(location.hash==='#legislation')show('legislation');if(location.hash==='#macro')show('macro');if(location.hash==='#financial-markets')show('financial-markets');if(location.hash==='#modelling')show('modelling');if(location.hash==='#factors')show('factors');if(location.hash==='#agenda')show('agenda');['#cash-flow','#centrelink','#super-tax','#goals','#next-steps','#strategy-paper'].forEach(function(h){if(location.hash===h)show(h.slice(1));});
+  if(location.hash==='#legislation')show('legislation');if(location.hash==='#macro')show('macro');if(location.hash==='#financial-markets')show('financial-markets');if(location.hash==='#modelling')show('modelling');if(location.hash==='#factors')show('factors');if(location.hash==='#agenda')show('agenda');['#centrelink','#super-tax','#next-steps','#strategy-paper'].forEach(function(h){if(location.hash===h)show(h.slice(1));});
   var fbtns=document.querySelectorAll('#legfilters .fbtn');
   fbtns.forEach(function(b){b.addEventListener('click',function(){
     fbtns.forEach(function(x){x.classList.toggle('on',x===b);});
@@ -5367,7 +5248,7 @@ window.__returns={computeReturns:computeReturns,PERIODS:PERIODS};
 (function(){
 "use strict";
 var wrap=document.createElement('span'); wrap.id='pdfwrap';
-var PDF_SECTIONS=[['agenda','Agenda'],['goals','Goals & Life Events'],['cashflow','Cash Flow & Position'],['modelling','Modelling'],['strategypaper','Strategy Paper'],['nextsteps','Next Steps'],['centrelink','Centrelink Estimator'],['supertax','Super & Tax'],['markets','Markets'],['legislation','Legislation'],['macro','Macro'],['financial','Financial Markets'],['factors','Dimensional & Factors'],['news','News']];
+var PDF_SECTIONS=[['agenda','Agenda'],['modelling','Modelling'],['strategypaper','Strategy Paper'],['nextsteps','Next Steps'],['centrelink','Centrelink Estimator'],['supertax','Super & Tax'],['markets','Markets'],['legislation','Legislation'],['macro','Macro'],['financial','Financial Markets'],['factors','Dimensional & Factors'],['news','News']];
 wrap.innerHTML='<button class="hbtn" id="pdfbtn" type="button" aria-haspopup="true" aria-expanded="false">⬇ PDF REPORT</button>'
  +'<span id="pdfmenu" role="menu"><span class="pdf-note">Download a PDF of terminal data as currently loaded, with sources &amp; dates.</span>'
  +'<div class="pdf-h">Version</div><div class="pdf-seg">'
@@ -5391,7 +5272,7 @@ function curSection(){
   var v=on?on.dataset.view:'markets';
   return {markets:'markets',watchlist:'markets',legislation:'legislation',macro:'macro',
     'financial-markets':'financial',modelling:'modelling',factors:'factors',agenda:'agenda',news:'news',
-    'cash-flow':'cashflow',centrelink:'centrelink','super-tax':'supertax',goals:'goals','next-steps':'nextsteps','strategy-paper':'strategypaper'}[v]||'markets';
+    centrelink:'centrelink','super-tax':'supertax','next-steps':'nextsteps','strategy-paper':'strategypaper'}[v]||'markets';
 }
 function paintMenu(){
   menu.querySelectorAll('[data-rpt]').forEach(function(b){b.classList.toggle('sel',b.dataset.rpt===pdfVersion);});
@@ -5402,7 +5283,7 @@ btn.addEventListener('click',function(e){
   e.stopPropagation();
   if(!menu.classList.contains('open')){
     pdfVersion=curMode();
-    pdfScope=(['modelling','agenda','goals','cashflow','strategypaper','nextsteps','centrelink','supertax'].indexOf(curSection())>=0)?'page':'all';
+    pdfScope=(['modelling','agenda','strategypaper','nextsteps','centrelink','supertax'].indexOf(curSection())>=0)?'page':'all';
     paintMenu();
   }
   menu.classList.toggle('open');
@@ -5585,12 +5466,12 @@ function buildReportEl(version,scope){
   var typeLabel=version==='client'?'Client Report':'Adviser Report';
   var r=document.createElement('div');
   r.id='print-report'; r.className='rpt-'+version;
-  var ALL=['agenda','goals','cashflow','modelling','strategypaper','nextsteps','centrelink','supertax','markets','legislation','macro','financial','factors','news'];
-  var TITLES={agenda:'Meeting agenda',goals:'Goals & life events',cashflow:'Cash flow & position',modelling:'Modelling — will the money last?',strategypaper:'Strategy paper — strategies proposed',nextsteps:'Next steps — agreed actions',centrelink:'Centrelink — Age Pension estimate',supertax:'Super & tax FY2026–27',markets:'Markets snapshot',legislation:'Legislation',macro:'Macroeconomics',financial:'Financial markets — last 12 months',factors:'Dimensional & Factors — have the tilts added value?',news:'News headlines'};
+  var ALL=['agenda','modelling','strategypaper','nextsteps','centrelink','supertax','markets','legislation','macro','financial','factors','news'];
+  var TITLES={agenda:'Meeting agenda',modelling:'Modelling — will the money last?',strategypaper:'Strategy paper — strategies proposed',nextsteps:'Next steps — agreed actions',centrelink:'Centrelink — Age Pension estimate',supertax:'Super & tax FY2026–27',markets:'Markets snapshot',legislation:'Legislation',macro:'Macroeconomics',financial:'Financial markets — last 12 months',factors:'Dimensional & Factors — have the tilts added value?',news:'News headlines'};
   var explicit=Array.isArray(scope);
   var include=(explicit?scope:ALL).filter(function(k){return ALL.indexOf(k)>=0;});
   if(!explicit&&!window.__modellingRun)include=include.filter(function(k){return k!=='modelling';});
-  if(!explicit)include=include.filter(function(k){return ['agenda','goals','cashflow','strategypaper','nextsteps','centrelink'].indexOf(k)<0;});
+  if(!explicit)include=include.filter(function(k){return ['agenda','strategypaper','nextsteps','centrelink'].indexOf(k)<0;});
   var whenShort=now.toLocaleString('en-AU',{timeZone:'Australia/Sydney',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true});
   var contents=include.map(function(k){return TITLES[k];}).concat(['Important information &amp; disclaimers']);
   r.innerHTML='<div class="rpt-running">Generated as at '+whenShort+' (Australia/Sydney)</div><div class="rpt-cover"><div class="rpt-brand">Parrott Market &amp; Policy Terminal</div>'
@@ -5625,8 +5506,6 @@ function buildReportEl(version,scope){
     },
     factors:function(){return [cleanClone(sectionEl('factors'),version)];},
     agenda:function(){return [cleanClone(document.getElementById('agenda-summary'),version)];},
-    goals:function(){return [cleanClone(document.getElementById('gl-summary'),version)];},
-    cashflow:function(){return [cleanClone(document.getElementById('cf-summary'),version)];},
     strategypaper:function(){return [cleanClone(document.getElementById('sp-summary'),version)];},
     nextsteps:function(){return [cleanClone(document.getElementById('ns-summary'),version)];},
     centrelink:function(){return [cleanClone(sectionEl('centrelink'),version)];},
