@@ -490,14 +490,25 @@ body.client #pdfmenu .pdf-note{color:#5b6b7a}
 <body>
 <nav id="sidebar" aria-label="Main menu">
   <div class="side-logo">PARROTT<small>MARKET &amp; POLICY TERMINAL</small></div>
+  <div class="side-group">Meeting</div>
+  <button class="sidebtn" data-view="agenda" title="Agenda">☑<span> Agenda</span></button>
+  <button class="sidebtn" data-view="goals" title="Goals &amp; Life Events">⚑<span> Goals &amp; Life Events</span></button>
+  <button class="sidebtn" data-view="cash-flow" title="Cash Flow &amp; Position">⇄<span> Cash Flow</span></button>
+  <button class="sidebtn" data-view="risk-profile" title="Risk Profile">◎<span> Risk Profile</span></button>
+  <button class="sidebtn" data-view="modelling" title="Modelling">ƒ<span> Modelling</span></button>
+  <button class="sidebtn" data-view="strategy-paper" title="Strategy Paper">✎<span> Strategy Paper</span></button>
+  <button class="sidebtn" data-view="next-steps" title="Next Steps">➤<span> Next Steps</span></button>
+  <div class="side-group">Advice areas</div>
+  <button class="sidebtn" data-view="centrelink" title="Centrelink Estimator">⌂<span> Centrelink</span></button>
+  <button class="sidebtn" data-view="super-tax" title="Super &amp; Tax">⬢<span> Super &amp; Tax</span></button>
+  <button class="sidebtn" data-view="insurance" title="Insurance Needs">⛨<span> Insurance</span></button>
+  <div class="side-group">Markets &amp; policy</div>
   <button class="sidebtn on" data-view="markets" title="Markets">▦<span> Markets</span></button>
   <button class="sidebtn" data-view="legislation" title="Legislation">§<span> Legislation</span></button>
   <button class="sidebtn" data-view="macro" title="Macroeconomics">◈<span> Macro</span></button>
   <button class="sidebtn" data-view="financial-markets" title="Financial Markets">▲<span> Financial Markets</span></button>
   <button class="sidebtn" data-view="12-month-review" title="12 Month Review">↺<span> 12 Month Review</span></button>
-  <button class="sidebtn" data-view="modelling" title="Modelling">ƒ<span> Modelling</span></button>
-  <button class="sidebtn" data-view="factors" title="Dimensional & Factors">◍<span> Dimensional &amp; Factors</span></button>
-  <button class="sidebtn" data-view="agenda" title="Agenda">☑<span> Agenda</span></button>
+  <button class="sidebtn" data-view="factors" title="Dimensional &amp; Factors">◍<span> Dimensional &amp; Factors</span></button>
   <button class="sidebtn" data-view="watchlist" title="Watchlist">★<span> Watchlist</span></button>
   <button class="sidebtn" data-view="news" title="News">☰<span> News</span></button>
   <div class="side-foot">Delayed data.<br>Not financial advice.<br>Legislation stages &amp; key rates auto-update via API; summaries checked 1 Jan 2027.<br>Adviser/Client switch: top right of each tab (or add ?client=1)</div>
@@ -1530,6 +1541,757 @@ $('mod-life').innerHTML=lifeHtml();
 })();
 </script>
 <!--/MODELLING-->
+<!--NEW-TABS-->
+<style>
+#sidebar{overflow-y:auto;scrollbar-width:thin}
+.side-group{color:#8a7434;font-size:9px;letter-spacing:2px;padding:10px 12px 2px;text-transform:uppercase}
+body.client .side-group{color:#8fa8bc;text-transform:none;letter-spacing:.5px;font-size:12px}
+@media(max-width:760px){.side-group{display:none}}
+.nt-view{display:none;max-width:1900px;margin:0 auto;padding:6px}
+.nt-view.open{display:block}
+body.ntview main{display:none}
+body.ntview header .mode-switch{display:none}
+.nt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:6px;align-items:start}
+@media(max-width:480px){.nt-grid{grid-template-columns:1fr}}
+.nt-card{background:var(--panel);border:1px solid var(--line);padding:12px 14px;margin:6px 0}
+body.client .nt-card{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(16,42,67,.07);padding:18px 20px}
+.nt-card h2{color:var(--amber);letter-spacing:1px;font-size:13px;margin-bottom:8px}
+body.client .nt-card h2{color:#102a43;letter-spacing:0;font-size:19px}
+.nt-field{margin:8px 0}.nt-field label{display:block;color:var(--dim);font-size:11px;margin-bottom:3px}
+body.client .nt-field label{font-size:14px}
+.nt-field input,.nt-field select,.nt-row input,.nt-row select{width:100%;background:#000;border:1px solid var(--line2);color:var(--text);padding:9px;font:inherit;box-sizing:border-box}
+body.client .nt-field input,body.client .nt-field select,body.client .nt-row input,body.client .nt-row select{background:#fff;border-color:#b9c6d4;border-radius:8px;color:#102a43}
+.nt-row{display:flex;gap:6px;align-items:center;margin:5px 0}.nt-row .nt-name{flex:2}.nt-row .nt-amt{flex:1;min-width:90px}
+.nt-row button,.nt-mini{background:none;border:1px solid var(--line2);color:var(--dim);cursor:pointer;padding:7px 10px;font:inherit}
+body.client .nt-row button,body.client .nt-mini{border-color:#b9c6d4;color:#14508c;border-radius:6px}
+.nt-btn{background:var(--amber);color:#000;border:0;padding:11px 18px;font-weight:700;cursor:pointer;font:inherit;margin:4px 4px 4px 0}
+.nt-btn.ghost{background:none;border:1px solid var(--line2);color:var(--amber)}
+body.client .nt-btn{background:#14508c;color:#fff;border-radius:999px}
+body.client .nt-btn.ghost{background:#fff;color:#14508c;border-color:#14508c}
+.nt-toggle{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.nt-toggle button{background:#000;color:var(--dim);border:1px solid var(--line2);padding:9px 14px;cursor:pointer;font:inherit}
+.nt-toggle button.on{background:var(--amber);color:#000;font-weight:700}
+body.client .nt-toggle button{background:#fff;color:#5b6b7a;border-color:#b9c6d4;border-radius:999px}
+body.client .nt-toggle button.on{background:#14508c;color:#fff}
+.nt-big{font-size:30px;font-weight:700;color:var(--white);line-height:1.15;margin:6px 0}
+body.client .nt-big{color:#102a43}
+.nt-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:8px 0}
+.nt-kpi{border:1px solid var(--line);padding:10px;text-align:center;background:var(--panel2,#0d0a02)}
+body.client .nt-kpi{background:#eef2f6;border-radius:10px}
+.nt-kpi b{font-size:21px;display:block;color:var(--white)}body.client .nt-kpi b{color:#102a43}
+.nt-kpi span{color:var(--dim);font-size:11px}body.client .nt-kpi span{font-size:13px}
+.nt-table{width:100%;border-collapse:collapse;font-size:12px}
+.nt-table td,.nt-table th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;color:var(--text);vertical-align:top}
+.nt-table th{color:var(--amber);letter-spacing:1px;text-transform:uppercase;font-size:10px}
+body.client .nt-table{font-size:15px}body.client .nt-table th{color:#102a43;letter-spacing:0;text-transform:none;font-size:14px}
+.nt-wrap{overflow-x:auto}
+.nt-bar{height:14px;background:var(--line);position:relative;margin:4px 0 10px}
+.nt-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--amber)}
+.nt-q{border-bottom:1px solid var(--line);padding:10px 0}
+.nt-q p{margin-bottom:6px;color:var(--text)}
+.nt-opts{display:flex;flex-wrap:wrap;gap:4px}
+.nt-opts button{background:#000;color:var(--dim);border:1px solid var(--line2);padding:8px 12px;cursor:pointer;font:inherit;text-align:left}
+.nt-opts button.on{background:var(--amber);color:#000;font-weight:700}
+body.client .nt-opts button{background:#fff;color:#44586c;border-color:#b9c6d4;border-radius:999px}
+body.client .nt-opts button.on{background:#14508c;color:#fff}
+.nt-verdict{border:2px solid var(--amber);padding:14px;margin:8px 0;background:var(--panel)}
+body.client .nt-verdict{background:#eef4fa;border-color:#14508c;border-radius:14px}
+.nt-warn{border:1.5px solid var(--orange);padding:12px 14px;margin:6px 0;color:var(--text);background:var(--panel)}
+body.client .nt-warn{background:#fdf3e0;border-color:#e3b959;border-radius:14px;color:#22303d}
+.nt-help{color:var(--dim);font-size:11.5px;line-height:1.55;margin:6px 0}
+body.client .nt-help{font-size:14px}
+.nt-item{display:flex;gap:8px;align-items:flex-start;border-bottom:1px solid var(--line);padding:9px 2px}
+.nt-item .nt-body{flex:1;min-width:0}
+.nt-item button{background:none;border:1px solid var(--line2);color:var(--dim);cursor:pointer;padding:4px 9px;font:inherit}
+body.client .nt-item button{border-color:#b9c6d4;color:#14508c;border-radius:6px}
+.nt-done{text-decoration:line-through;color:var(--dim)}
+.nt-tag{font-size:9px;letter-spacing:1px;padding:1px 6px;border:1px solid var(--line2);color:var(--amber2);text-transform:uppercase;white-space:nowrap}
+body.client .nt-tag{font-size:12px;letter-spacing:0;text-transform:none;border-radius:10px;background:#eef4fa}
+#print-report .nt-card,#print-report .nt-verdict,#print-report .nt-warn{border:1px solid #cfdce8;border-radius:6pt;background:#fff!important;padding:10pt;margin:8pt 0}
+#print-report .nt-table{width:100%;border-collapse:collapse}
+#print-report .nt-big{color:#102a43}
+#print-report .nt-kpi{border:1px solid #cfdce8;border-radius:6pt;background:#f4f7fa!important}
+</style>
+<section id="risk-profile" class="nt-view" aria-label="Risk Profile">
+<div class="leg-head"><div class="mode-switch" role="group" aria-label="View mode: Adviser or Client"><button type="button" data-mode="adviser" class="on" aria-pressed="true">Adviser</button><button type="button" data-mode="client" aria-pressed="false">Client</button></div><h1>◎ RISK PROFILE</h1>
+<p><span class="lbl-adv">Questionnaire covering risk tolerance, risk capacity, financial knowledge and investment preferences. Scored to a profile band with indicative allocation ranges. Tool only — adviser judgement prevails; not a substitute for a licensee-mandated risk profiler. Answers are not saved.</span><span class="lbl-cli">A few questions about how you feel about investment ups and downs, your situation, and what matters to you. There are no right or wrong answers, and nothing is saved.</span></p>
+<p class="src-label"><span class="lbl-adv"><span class="kind illus">◆ ILLUSTRATIVE</span> Scoring bands and allocation ranges are indicative examples designed for discussion, checked 1 Jan 2027 — align to licensee model portfolios before recommending.</span><span class="lbl-cli"><span class="kind illus">Illustrative</span> · The result is a starting point for our conversation, not a label set in stone.</span></p></div>
+<div class="nt-grid"><div class="nt-card"><h2>QUESTIONS</h2><div id="rp-questions"></div>
+<button type="button" class="nt-btn ghost" id="rp-reset">↺ Clear answers</button></div>
+<div><div class="nt-card" id="rp-summary"><h2>RESULT</h2><div id="rp-result"><p class="nt-help">Answer the questions and the profile will appear here.</p></div>
+<div class="src-label"><span class="lbl-adv">General information only, not personal advice. Record the agreed profile, capacity/tolerance discussion and any overrides in the file note / SOA.</span><span class="lbl-cli">General information only, not personal advice. We'll agree your profile together before any recommendation.</span></div></div>
+<div class="nt-card adviser-only"><h2>ADVISER NOTES — SCORING</h2><p class="nt-help">Tolerance questions score 1–5; capacity questions (horizon, income stability, dependants/debt, emergency buffer) score 1–5 separately. Headline band = tolerance band, capped by capacity where capacity is materially lower (mismatch flagged). Knowledge and preferences are recorded, not scored into the band. Bands: Defensive &lt;1.8, Conservative 1.8–2.5, Moderate 2.6–3.3, Balanced 3.4–4.0, Growth 4.1–4.6, High Growth &gt;4.6 (average score). Indicative growth-asset ranges: Defensive 0–20%, Conservative 20–40%, Moderate 40–60%, Balanced 60–75%, Growth 75–90%, High Growth 90–100%.</p></div></div></div>
+</section>
+
+<section id="cash-flow" class="nt-view" aria-label="Cash Flow and Position">
+<div class="leg-head"><div class="mode-switch" role="group" aria-label="View mode: Adviser or Client"><button type="button" data-mode="adviser" class="on" aria-pressed="true">Adviser</button><button type="button" data-mode="client" aria-pressed="false">Client</button></div><h1>⇄ CASH FLOW &amp; POSITION</h1>
+<p><span class="lbl-adv">Annual income, expenses, surplus, assets, liabilities, net worth and key ratios. Edit any row, add your own. Figures are not saved.</span><span class="lbl-cli">A snapshot of money in, money out, what you own and what you owe. Nothing typed here is saved.</span></p>
+<p class="src-label"><span class="lbl-adv"><span class="kind illus">◆ ILLUSTRATIVE</span> Calculator only — totals from figures entered in the meeting. Blank rows are placeholders, not client data.</span><span class="lbl-cli"><span class="kind illus">Illustrative</span> · Worked out from the figures we enter together.</span></p></div>
+<div class="nt-grid">
+<div class="nt-card"><h2>INCOME ($ PER YEAR)</h2><div id="cf-income"></div><button type="button" class="nt-mini" data-cf-add="income">+ Add income</button>
+<h2 style="margin-top:16px">EXPENSES ($ PER YEAR)</h2><div id="cf-expenses"></div><button type="button" class="nt-mini" data-cf-add="expenses">+ Add expense</button></div>
+<div class="nt-card"><h2>ASSETS ($)</h2><div id="cf-assets"></div><button type="button" class="nt-mini" data-cf-add="assets">+ Add asset</button>
+<h2 style="margin-top:16px">LIABILITIES ($)</h2><div id="cf-liabilities"></div><button type="button" class="nt-mini" data-cf-add="liabilities">+ Add liability</button></div>
+</div>
+<div class="nt-card" id="cf-summary"><h2>SUMMARY</h2><div id="cf-out"></div>
+<div class="src-label">General information only, not personal advice. Ratios are rules of thumb for discussion (e.g. emergency fund 3–6 months of expenses), not benchmarks that suit everyone.</div></div>
+<button type="button" class="nt-btn ghost" id="cf-reset">↺ Clear all figures</button>
+</section>
+
+<section id="centrelink" class="nt-view" aria-label="Centrelink Age Pension estimator">
+<div class="leg-head"><div class="mode-switch" role="group" aria-label="View mode: Adviser or Client"><button type="button" data-mode="adviser" class="on" aria-pressed="true">Adviser</button><button type="button" data-mode="client" aria-pressed="false">Client</button></div><h1>⌂ CENTRELINK — AGE PENSION ESTIMATOR</h1>
+<p><span class="lbl-adv">Estimate of Age Pension under the assets and income tests (lower of the two), including deeming on financial assets and optional Rent Assistance. Inputs are not saved.</span><span class="lbl-cli">An estimate of the Age Pension based on what you own and earn. Centrelink makes the final decision — this is a guide only. Nothing typed here is saved.</span></p>
+<p class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> Services Australia rates 20 Sep 2026–19 Mar 2027; assets/income free areas and deeming thresholds from 1 Jul 2026; checked 1 Jan 2027. Pension rates index 20 Mar &amp; 20 Sep; free areas/deeming thresholds 1 Jul. Weekly refresh checks for indexation.</span><span class="lbl-cli"><span class="kind snap">Checked 1 Jan 2027</span> · Rates from Services Australia (20 Sep 2026). Rates change each March and September.</span></p></div>
+<div class="nt-warn"><b>Estimate only — Services Australia decides.</b> <span class="lbl-adv">Excludes/simplifies: account-based pension and defined-benefit income stream assessment rules, compensation preclusion, gifting/deprivation (enter deprived assets in assessable assets if applicable), overseas pensions/portability, Work Bonus, tax, and supplements beyond those in the maximum rate. Home generally exempt; enter assessable assets excluding the principal home. Verify at servicesaustralia.gov.au before advising.</span><span class="lbl-cli">Your home generally doesn't count. Some income streams and gifts have special rules we haven't included, so treat this as a ballpark.</span></div>
+<div class="nt-grid"><div class="nt-card"><h2>YOUR SITUATION</h2>
+<div class="nt-toggle" role="group" aria-label="Single or couple"><button type="button" id="cl-single" class="on">Single</button><button type="button" id="cl-couple">Couple (combined)</button></div>
+<div class="nt-toggle" role="group" aria-label="Homeowner"><button type="button" id="cl-home" class="on">Homeowner</button><button type="button" id="cl-nonhome">Non-homeowner</button></div>
+<div class="nt-field"><label for="cl-assets">Assessable assets, excluding principal home ($) — incl. super in pension phase, investments, bank, vehicles, contents estimate</label><input id="cl-assets" type="number" inputmode="decimal" min="0" step="1000" placeholder="e.g. 450000"></div>
+<div class="nt-field"><label for="cl-financial">Of which financial assets subject to deeming ($) — bank, shares, managed funds, super pension accounts</label><input id="cl-financial" type="number" inputmode="decimal" min="0" step="1000" placeholder="e.g. 400000"></div>
+<div class="nt-field"><label for="cl-income">Other assessable income ($ per fortnight) — wages, rent, overseas pension, income stream assessable amount (excl. deemed income, added automatically)</label><input id="cl-income" type="number" inputmode="decimal" min="0" step="10" placeholder="e.g. 0"></div>
+<div class="nt-field"><label for="cl-rent">Rent paid ($ per fortnight, private renters only — 0 if none)</label><input id="cl-rent" type="number" inputmode="decimal" min="0" step="10" placeholder="e.g. 0"></div>
+<button type="button" class="nt-btn ghost" id="cl-reset">↺ Clear</button></div>
+<div class="nt-card" id="cl-summary"><h2>ESTIMATE</h2><div id="cl-out"></div>
+<div class="src-label"><span class="lbl-adv">Maximum rate incl. Pension Supplement &amp; Energy Supplement: single $1,237.70/fn, couple $933.00 each ($1,866.00 combined). Assets taper $3.00/fn per $1,000 over the free area; income taper 50c per $1 over $226 single / $396 couple combined. Deeming 1.75% to $66,800 single / $110,600 couple, then 3.75%. Source: servicesaustralia.gov.au (Age Pension, deeming), checked 1 Jan 2027. General information only, not personal advice.</span><span class="lbl-cli">The full pension is $1,237.70 a fortnight for a single person, or $933.00 each for a couple, before the assets and income tests reduce it. General information only, not personal advice.</span></div></div></div>
+</section>
+
+<section id="super-tax" class="nt-view" aria-label="Super and Tax">
+<div class="leg-head"><div class="mode-switch" role="group" aria-label="View mode: Adviser or Client"><button type="button" data-mode="adviser" class="on" aria-pressed="true">Adviser</button><button type="button" data-mode="client" aria-pressed="false">Client</button></div><h1>⬢ SUPER &amp; TAX — FY2026–27</h1>
+<p><span class="lbl-adv">Quick reference and calculators: caps, carry-forward, bring-forward, Division 293/296, transfer balance cap, preservation age, SG, tax rates. Inputs are not saved.</span><span class="lbl-cli">The key super and tax numbers for this financial year, in one place. Nothing typed here is saved.</span></p>
+<p class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> ATO figures for FY2026–27, checked 1 Jan 2027; weekly refresh checks thresholds. Verify at ato.gov.au before advising.</span><span class="lbl-cli"><span class="kind snap">Checked 1 Jan 2027</span> · Figures from the Australian Taxation Office for 2026–27.</span></p></div>
+<div id="st-content"></div>
+<div class="nt-grid">
+<div class="nt-card"><h2>CALCULATOR — CONCESSIONAL HEADROOM</h2>
+<div class="nt-field"><label for="st-sg">Employer SG + salary sacrifice + personal deductible already contributed this FY ($)</label><input id="st-sg" type="number" inputmode="decimal" min="0" step="100" placeholder="e.g. 15000"></div>
+<div class="nt-field"><label for="st-carry">Unused carry-forward cap available ($, from myGov — only if TSB under $500,000 at last 30 June)</label><input id="st-carry" type="number" inputmode="decimal" min="0" step="100" placeholder="e.g. 0"></div>
+<div id="st-headroom"></div></div>
+<div class="nt-card"><h2>CALCULATOR — BRING-FORWARD (NON-CONCESSIONAL)</h2>
+<div class="nt-field"><label for="st-tsb">Total super balance at last 30 June ($)</label><input id="st-tsb" type="number" inputmode="decimal" min="0" step="1000" placeholder="e.g. 1500000"></div>
+<div id="st-bring"></div>
+<button type="button" class="nt-btn ghost" id="st-reset">↺ Clear calculators</button></div>
+</div>
+<div class="nt-card"><div class="src-label">General information only, not personal advice. Contribution eligibility also depends on age, work test (deductions 67–75), fund acceptance rules, and notices of intent. Division 296 detail: see Legislation tab.</div></div>
+</section>
+
+<section id="insurance" class="nt-view" aria-label="Insurance needs">
+<div class="leg-head"><div class="mode-switch" role="group" aria-label="View mode: Adviser or Client"><button type="button" data-mode="adviser" class="on" aria-pressed="true">Adviser</button><button type="button" data-mode="client" aria-pressed="false">Client</button></div><h1>⛨ INSURANCE NEEDS</h1>
+<p><span class="lbl-adv">Indicative needs analysis: debts, income replacement, child/education costs and final expenses, less existing cover and earmarked assets. Inputs are not saved.</span><span class="lbl-cli">A rough guide to how much cover might be needed so your family is looked after if something happens. Nothing typed here is saved.</span></p>
+<p class="src-label"><span class="lbl-adv"><span class="kind illus">◆ ILLUSTRATIVE</span> Simple needs model for discussion; assumptions shown. Final recommendation requires full needs analysis, health/underwriting and affordability assessment.</span><span class="lbl-cli"><span class="kind illus">Illustrative</span> · A starting point — your adviser will work through the detail and cost with you.</span></p></div>
+<div class="nt-grid"><div class="nt-card"><h2>WHAT WOULD NEED TO BE COVERED?</h2>
+<div class="nt-field"><label for="ins-debts">Debts to clear — mortgage and other loans ($)</label><input id="ins-debts" type="number" inputmode="decimal" min="0" step="1000" placeholder="e.g. 500000"></div>
+<div class="nt-field"><label for="ins-income">Annual income to replace ($ per year)</label><input id="ins-income" type="number" inputmode="decimal" min="0" step="1000" placeholder="e.g. 80000"></div>
+<div class="nt-field"><label for="ins-years">Years of income replacement</label><input id="ins-years" type="number" inputmode="numeric" min="0" max="50" step="1" value="10"></div>
+<div class="nt-field"><label for="ins-discount">Discount rate for income replacement (% p.a., 0 = simple multiple)</label><input id="ins-discount" type="number" inputmode="decimal" min="0" step="0.5" value="0"></div>
+<div class="nt-field"><label for="ins-education">Childcare / education / future child costs ($)</label><input id="ins-education" type="number" inputmode="decimal" min="0" step="1000" placeholder="e.g. 100000"></div>
+<div class="nt-field"><label for="ins-final">Final expenses, medical and buffer ($)</label><input id="ins-final" type="number" inputmode="decimal" min="0" step="1000" placeholder="e.g. 25000"></div>
+<div class="nt-field"><label for="ins-existing">Existing Life/TPD cover ($)</label><input id="ins-existing" type="number" inputmode="decimal" min="0" step="1000" placeholder="e.g. 300000"></div>
+<div class="nt-field"><label for="ins-assets">Assets earmarked / available to offset ($)</label><input id="ins-assets" type="number" inputmode="decimal" min="0" step="1000" placeholder="e.g. 50000"></div>
+<div class="nt-field"><label for="ins-trauma">Trauma cover to consider ($, lump sum input)</label><input id="ins-trauma" type="number" inputmode="decimal" min="0" step="1000" placeholder="e.g. 150000"></div>
+<button type="button" class="nt-btn ghost" id="ins-reset">↺ Clear</button></div>
+<div class="nt-card" id="ins-summary"><h2>INDICATIVE NEED</h2><div id="ins-out"></div>
+<div class="src-label"><span class="lbl-adv">Estimate only. Income protection typically replaces up to ~70% of income (plus super contributions cover in some policies); waiting period = how long before benefits start (longer = cheaper), benefit period = how long they pay (e.g. 2 years, 5 years, to age 65/70). Ownership (super vs retail), stepped vs level premiums, tax and Centrelink interactions to be advised separately. General information only, not personal advice.</span><span class="lbl-cli">Income protection usually pays about 70% of your income while you can't work. The waiting period is how long until payments start; the benefit period is how long they last. General information only, not personal advice.</span></div></div></div>
+</section>
+
+<section id="goals" class="nt-view" aria-label="Goals and Life Events">
+<div class="leg-head"><div class="mode-switch" role="group" aria-label="View mode: Adviser or Client"><button type="button" data-mode="adviser" class="on" aria-pressed="true">Adviser</button><button type="button" data-mode="client" aria-pressed="false">Client</button></div><h1>⚑ GOALS &amp; LIFE EVENTS</h1>
+<p><span class="lbl-adv">Capture goals (amount, year, priority) and life events on one timeline. Total funding need feeds the Modelling conversation. Entries are not saved.</span><span class="lbl-cli">What are we aiming for, and when? Add your goals and big life events — nothing is saved.</span></p>
+<p class="src-label"><span class="lbl-adv"><span class="kind illus">◆ ILLUSTRATIVE</span> Planning capture tool; amounts in today's dollars unless noted. General information only.</span><span class="lbl-cli"><span class="kind illus">Illustrative</span> · A planning list to talk through together.</span></p></div>
+<div class="nt-grid"><div class="nt-card"><h2>ADD A GOAL</h2>
+<div class="nt-field"><label for="gl-name">Goal</label><input id="gl-name" type="text" placeholder="e.g. Retire at 65, help kids with house deposit"></div>
+<div class="nt-field"><label for="gl-amount">Target amount ($, optional)</label><input id="gl-amount" type="number" inputmode="decimal" min="0" step="1000" placeholder="e.g. 100000"></div>
+<div class="nt-field"><label for="gl-year">Target year</label><input id="gl-year" type="number" inputmode="numeric" min="2027" max="2080" step="1" placeholder="e.g. 2035"></div>
+<div class="nt-field"><label for="gl-priority">Priority</label><select id="gl-priority"><option>Must have</option><option selected>Important</option><option>Nice to have</option></select></div>
+<button type="button" class="nt-btn" id="gl-add">+ Add goal</button>
+<h2 style="margin-top:16px">ADD A LIFE EVENT</h2>
+<div class="nt-field"><label for="gl-event">Event</label><input id="gl-event" type="text" placeholder="e.g. Youngest finishes school, downsize home"></div>
+<div class="nt-field"><label for="gl-event-year">Year</label><input id="gl-event-year" type="number" inputmode="numeric" min="2027" max="2080" step="1" placeholder="e.g. 2032"></div>
+<button type="button" class="nt-btn" id="gl-add-event">+ Add event</button>
+<button type="button" class="nt-btn ghost" id="gl-reset">↺ Reset</button></div>
+<div class="nt-card" id="gl-summary"><h2>TIMELINE</h2><div id="gl-out"><p class="nt-help">No goals or events yet — add the first one.</p></div>
+<p class="nt-help">Next: test whether the money lasts in the <a href="#modelling">Modelling tab</a>, and capture agreed actions in <a href="#next-steps">Next Steps</a>.</p>
+<div class="src-label">General information only, not personal advice.</div></div></div>
+</section>
+
+<section id="next-steps" class="nt-view" aria-label="Next Steps">
+<div class="leg-head"><div class="mode-switch" role="group" aria-label="View mode: Adviser or Client"><button type="button" data-mode="adviser" class="on" aria-pressed="true">Adviser</button><button type="button" data-mode="client" aria-pressed="false">Client</button></div><h1>➤ NEXT STEPS</h1>
+<p><span class="lbl-adv">Agreed actions with owner and timeframe. PDFs with the Agenda; share/email the list. Entries are not saved.</span><span class="lbl-cli">Who is doing what, and by when — so nothing falls through the cracks. Nothing is saved.</span></p>
+<p class="src-label"><span class="lbl-adv"><span class="kind illus">◆ ILLUSTRATIVE</span> Meeting action capture; transfer agreed items to Xplan/tasks after the meeting.</span><span class="lbl-cli"><span class="kind illus">Illustrative</span> · Our shared to-do list from today's meeting.</span></p></div>
+<div class="nt-grid"><div class="nt-card"><h2>ADD AN ACTION</h2>
+<div class="nt-field"><label for="ns-action">Action</label><input id="ns-action" type="text" placeholder="e.g. Send insurance quotes, provide last tax return"></div>
+<div class="nt-field"><label for="ns-owner">Owner</label><select id="ns-owner"><option>Adviser</option><option>Client</option><option>Other</option></select></div>
+<div class="nt-field"><label for="ns-due">Due timeframe / date</label><input id="ns-due" type="text" placeholder="e.g. Within 2 weeks, 15 Feb 2027"></div>
+<button type="button" class="nt-btn" id="ns-add">+ Add action</button>
+<button type="button" class="nt-btn ghost" id="ns-reset">↺ Reset for next meeting</button></div>
+<div class="nt-card" id="ns-summary"><h2>ACTION LIST</h2><div id="ns-out"><p class="nt-help">No actions yet.</p></div>
+<div class="src-label">General information only — actions do not constitute personal advice; final recommendations are in the Statement of Advice.</div></div></div>
+<div class="ag-controls">
+<button type="button" class="nt-btn" id="ns-pdf">⬇ PDF agenda + next steps</button>
+<button type="button" class="nt-btn ghost" id="ns-share">Share / email next steps</button>
+</div>
+</section>
+
+<section id="strategy-paper" class="nt-view" aria-label="Strategy Paper">
+<div class="leg-head"><div class="mode-switch" role="group" aria-label="View mode: Adviser or Client"><button type="button" data-mode="adviser" class="on" aria-pressed="true">Adviser</button><button type="button" data-mode="client" aria-pressed="false">Client</button></div><h1>✎ STRATEGY PAPER</h1>
+<p><span class="lbl-adv">Select strategies by scope-of-advice area, add client-specific notes, then generate the strategy paper. Strategy titles and original generic descriptions only — no licensee library text is stored in this public terminal; paste final wording from your library into Xplan. Notes are not saved.</span><span class="lbl-cli">The strategies we're proposing for you, grouped by area. Your adviser will explain each one and how it fits your situation. Nothing typed here is saved.</span></p>
+<p class="src-label"><span class="lbl-adv"><span class="kind illus">◆ ILLUSTRATIVE</span> Strategy selection and drafting tool. Final advice is in the Statement of Advice, subject to licensee approval/compliance. IWF strategy text library not located in connected Drive/Gmail/Outlook (searched 1 Jan 2027; closest match is a small “Advice Text Library” Google Doc stub, Sep 2024) — tiles use standard scope areas until Josh supplies the library titles.</span><span class="lbl-cli"><span class="kind illus">Illustrative</span> · Proposed strategies only — final advice will be in your Statement of Advice.</span></p></div>
+<div class="ag-controls">
+<div><label for="sp-name">Client name (optional, not saved)</label><input id="sp-name" type="text" autocomplete="off" placeholder="e.g. John &amp; Mary Smith"></div>
+<div><label for="sp-date">Date</label><input id="sp-date" type="date"></div>
+<button type="button" class="nt-btn ghost" id="sp-reset">↺ Reset for next client</button>
+</div>
+<p class="nt-help" id="sp-count"></p>
+<div id="sp-areas"></div>
+<div class="nt-card" id="sp-summary"><h2>STRATEGY PAPER — STRATEGIES PROPOSED</h2><div id="sp-out"><p class="nt-help">No strategies selected yet — tap tiles above.</p></div>
+<div class="src-label">Proposed strategies for discussion. Final advice is in the Statement of Advice, subject to licensee approval and compliance review. General information only until personal circumstances are considered.</div></div>
+<div class="ag-controls">
+<button type="button" class="nt-btn" id="sp-pdf">⬇ PDF strategy paper</button>
+<button type="button" class="nt-btn ghost" id="sp-copy">Copy plain text (for Xplan / file notes)</button>
+<button type="button" class="nt-btn ghost" id="sp-share">Share / email</button>
+</div>
+<p class="nt-help" id="sp-copy-msg"></p>
+</section>
+<script>
+/* ===== New tabs: Risk Profile, Cash Flow, Centrelink, Super & Tax, Insurance, Goals, Next Steps, Strategy Paper ===== */
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+function num(id){var e=$(id);if(!e)return 0;var v=parseFloat(String(e.value).replace(/[^0-9.\-]/g,''));return isFinite(v)?v:0;}
+function money(v){if(v==null||!isFinite(v))return '—';var s=v<0?'-$':'$';return s+Math.abs(Math.round(v)).toLocaleString('en-AU');}
+function money2(v){return '$'+Number(v||0).toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function advCli(a,c){return '<span class="lbl-adv">'+a+'</span><span class="lbl-cli">'+c+'</span>';}
+
+/* ---------- 1. Risk Profile ---------- */
+var RP_Q=[
+ {g:'tol',q:'If your investment fell 20% in a year, what would you most likely do?',o:[['Sell everything to stop further losses',1],['Sell some to reduce risk',2],['Hold and wait for recovery',3],['Hold, and consider adding',4],['Add more — it is on sale',5]]},
+ {g:'tol',q:'Which return pattern feels most comfortable over 10 years?',o:[['Steady 3% with almost no falls',1],['About 4–5% with small falls',2],['About 6% with occasional 10% falls',3],['About 7–8% with occasional 20% falls',4],['Highest growth, accepting 30%+ falls',5]]},
+ {g:'tol',q:'How do you feel about short-term ups and downs?',o:[['Very uncomfortable — I check constantly',1],['Uncomfortable',2],['Acceptable if long-term goals are on track',3],['Comfortable',4],['I barely notice them',5]]},
+ {g:'tol',q:'What matters most to you?',o:[['Protecting what I have',1],['Keeping up with inflation safely',2],['Balancing growth and stability',3],['Growing wealth over time',4],['Maximising long-term growth',5]]},
+ {g:'cap',q:'When will you need most of this money?',o:[['Within 2 years',1],['2–5 years',2],['5–10 years',3],['10–20 years',4],['More than 20 years',5]]},
+ {g:'cap',q:'How stable is your income?',o:[['Uncertain / about to stop',1],['Variable',2],['Mostly stable',3],['Stable and secure',4],['Very secure, with surplus to invest',5]]},
+ {g:'cap',q:'Dependants and debt commitments?',o:[['High debt, others rely on my income',1],['Significant commitments',2],['Manageable commitments',3],['Low debt',4],['Debt-free, no dependants relying on me',5]]},
+ {g:'cap',q:'Emergency buffer outside investments?',o:[['None',1],['Under 1 month of expenses',2],['1–3 months',3],['3–6 months',4],['More than 6 months',5]]},
+ {g:'know',q:'How would you rate your investment knowledge?',o:[['Beginner',1],['Some basics',2],['Comfortable with common investments',3],['Experienced',4],['Advanced',5]]},
+ {g:'know',q:'Experience with shares / managed funds?',o:[['None',1],['A little, through super only',2],['Held investments through a downturn',3],['Regular investor',4],['Extensive experience',5]]}
+];
+var RP_PREF=[
+ ['pref-ethical','Ethical / ESG exclusions matter to me (e.g. tobacco, gambling, fossil fuels)'],
+ ['pref-income','Regular income is more important than growth'],
+ ['pref-simple','Keep it simple — fewer, easy-to-understand investments'],
+ ['pref-tax','Tax effectiveness is a priority'],
+ ['pref-access','I may need access to this money at short notice']
+];
+var rpAns={},rpPref={};
+var RP_BANDS=[
+ ['Defensive',0,1.79,'0–20%','Cash and fixed interest focus; capital stability first, low long-term growth.'],
+ ['Conservative',1.8,2.59,'20–40%','Mostly defensive with some growth assets; modest returns, smaller falls.'],
+ ['Moderate',2.6,3.39,'40–60%','Balanced mix; growth with meaningful cushioning.'],
+ ['Balanced',3.4,4.09,'60–75%','Growth-leaning; expect noticeable falls in bad years.'],
+ ['Growth',4.1,4.69,'75–90%','Mostly growth assets; strong long-term potential, large falls possible.'],
+ ['High Growth',4.7,5.01,'90–100%','Almost all growth assets; maximum long-term growth, severe falls possible.']
+];
+function rpBand(score){for(var i=0;i<RP_BANDS.length;i++){if(score>=RP_BANDS[i][1]&&score<RP_BANDS[i][2])return RP_BANDS[i];}return RP_BANDS[RP_BANDS.length-1];}
+function rpRender(){
+ var host=$('rp-questions');if(!host)return;
+ host.innerHTML=RP_Q.map(function(item,qi){
+  return '<div class="nt-q"><p><b>'+(qi+1)+'.</b> '+esc(item.q)+'</p><div class="nt-opts">'
+   +item.o.map(function(o,oi){return '<button type="button" data-rp-q="'+qi+'" data-rp-v="'+o[1]+'" class="'+(rpAns[qi]===o[1]?'on':'')+'" aria-pressed="'+(rpAns[qi]===o[1])+'">'+esc(o[0])+'</button>';}).join('')
+   +'</div></div>';
+ }).join('')
+ +'<div class="nt-q"><p><b>Preferences</b> — tap any that apply:</p><div class="nt-opts">'
+ +RP_PREF.map(function(p){return '<button type="button" data-rp-pref="'+p[0]+'" class="'+(rpPref[p[0]]?'on':'')+'" aria-pressed="'+!!rpPref[p[0]]+'">'+esc(p[1])+'</button>';}).join('')
+ +'</div></div>';
+ host.querySelectorAll('[data-rp-q]').forEach(function(b){b.addEventListener('click',function(){rpAns[+b.dataset.rpQ]=+b.dataset.rpV;rpRender();});});
+ host.querySelectorAll('[data-rp-pref]').forEach(function(b){b.addEventListener('click',function(){rpPref[b.dataset.rpPref]=!rpPref[b.dataset.rpPref];rpRender();});});
+ rpResult();
+}
+function rpScore(){
+ function avg(g){var vals=RP_Q.map(function(item,i){return item.g===g?rpAns[i]:null;}).filter(function(v){return v!=null;});
+  if(!vals.length)return null;return vals.reduce(function(a,b){return a+b;},0)/vals.length;}
+ var answered=Object.keys(rpAns).length;
+ return {tol:avg('tol'),cap:avg('cap'),know:avg('know'),answered:answered,total:RP_Q.length};
+}
+function rpResult(){
+ var out=$('rp-result');if(!out)return;
+ var s=rpScore();
+ if(s.answered<s.total){out.innerHTML='<p class="nt-help">Answered '+s.answered+' of '+s.total+' questions — the profile appears once all are answered.</p>';return;}
+ var tolBand=rpBand(s.tol),capBand=rpBand(s.cap);
+ var capped=RP_BANDS.indexOf(capBand)<RP_BANDS.indexOf(tolBand);
+ var finalBand=capped?capBand:tolBand;
+ var mismatch=Math.abs(s.tol-s.cap)>=1.2;
+ var prefs=RP_PREF.filter(function(p){return rpPref[p[0]];}).map(function(p){return p[1];});
+ out.innerHTML='<div class="nt-verdict"><div class="nt-big">'+finalBand[0]+'</div>'
+  +'<p>'+advCli('Indicative growth-asset range <b>'+finalBand[3]+'</b>. '+finalBand[4],
+                 'A mix with about <b>'+finalBand[3]+'</b> in growth investments (like shares and property) and the rest in steadier investments. '+finalBand[4])+'</p></div>'
+  +'<div class="nt-kpis">'
+  +'<div class="nt-kpi"><b>'+s.tol.toFixed(1)+' / 5</b><span>Risk tolerance — '+tolBand[0]+'</span></div>'
+  +'<div class="nt-kpi"><b>'+s.cap.toFixed(1)+' / 5</b><span>Risk capacity — '+capBand[0]+'</span></div>'
+  +'<div class="nt-kpi"><b>'+s.know.toFixed(1)+' / 5</b><span>Financial knowledge</span></div></div>'
+  +(mismatch?'<div class="nt-warn"><b>Capacity vs tolerance mismatch:</b> '+advCli(
+      (s.tol>s.cap?'Tolerance ('+tolBand[0]+') exceeds capacity ('+capBand[0]+') — headline capped at capacity. Discuss horizon, buffer and commitments before any growth-heavy recommendation; document the discussion and agreed profile.'
+                  :'Capacity ('+capBand[0]+') exceeds tolerance ('+tolBand[0]+') — client could afford more risk than they are comfortable with. Do not push beyond tolerance; document the agreed profile.'),
+      (s.tol>s.cap?'You are comfortable with more ups and downs than your situation may safely allow right now, so we have used the more cautious result. We will talk this through.'
+                  :'Your situation could handle more ups and downs than you are comfortable with, so we have used your comfort level.'))+'</div>':'')
+  +(prefs.length?'<p><b>Preferences noted:</b></p><ul>'+prefs.map(function(p){return '<li>'+esc(p)+'</li>';}).join('')+'</ul>':'<p class="nt-help">No specific preferences selected.</p>')
+  +'<p class="nt-help">'+advCli('Tool only — adviser judgement prevails and this does not replace a licensee-mandated risk profiler. Agree and record the final profile with the client.',
+                                 'This is a starting point for our conversation. We will agree your final profile together.')+'</p>';
+}
+if($('rp-reset'))$('rp-reset').addEventListener('click',function(){rpAns={};rpPref={};rpRender();});
+window.__riskProfile={score:rpScore,band:rpBand,setAnswer:function(i,v){rpAns[i]=v;rpRender();},reset:function(){rpAns={};rpPref={};rpRender();}};
+rpRender();
+
+/* ---------- 2. Cash Flow & Position ---------- */
+var CF={
+ income:[['Salary / wages',''],['Business / self-employment',''],['Investment income (rent, dividends, interest)',''],['Super pension / annuity',''],['Centrelink / government payments',''],['Other income','']],
+ expenses:[['Housing (rent/mortgage, rates, insurance)',''],['Groceries & household',''],['Utilities & communications',''],['Transport (fuel, rego, insurance, servicing)',''],['Health & medical',''],['Children & education',''],['Entertainment, dining & holidays',''],['Insurance premiums (personal)',''],['Loan repayments (other debt)',''],['Other expenses','']],
+ assets:[['Home (market value)',''],['Superannuation',''],['Investments (shares, managed funds)',''],['Bank / cash / offset',''],['Investment property',''],['Vehicles & personal assets',''],['Other assets','']],
+ liabilities:[['Home loan',''],['Investment loans',''],['Car / personal loans',''],['Credit cards',''],['Other liabilities','']]
+};
+function cfRender(){
+ Object.keys(CF).forEach(function(key){
+  var host=$('cf-'+key);if(!host)return;
+  host.innerHTML=CF[key].map(function(row,i){
+   return '<div class="nt-row"><input class="nt-name" data-cf-name="'+key+':'+i+'" type="text" value="'+esc(row[0])+'" aria-label="Item name">'
+    +'<input class="nt-amt" data-cf-amt="'+key+':'+i+'" type="number" inputmode="decimal" min="0" step="100" value="'+esc(row[1])+'" placeholder="$" aria-label="Amount">'
+    +'<button type="button" data-cf-del="'+key+':'+i+'" aria-label="Remove row">✕</button></div>';
+  }).join('');
+ });
+ document.querySelectorAll('[data-cf-name]').forEach(function(inp){inp.addEventListener('input',function(){var p=inp.dataset.cfName.split(':');CF[p[0]][+p[1]][0]=inp.value;cfOut();});});
+ document.querySelectorAll('[data-cf-amt]').forEach(function(inp){inp.addEventListener('input',function(){var p=inp.dataset.cfAmt.split(':');CF[p[0]][+p[1]][1]=inp.value;cfOut();});});
+ document.querySelectorAll('[data-cf-del]').forEach(function(b){b.addEventListener('click',function(){var p=b.dataset.cfDel.split(':');CF[p[0]].splice(+p[1],1);cfRender();});});
+ cfOut();
+}
+function cfSum(key){return CF[key].reduce(function(a,r){var v=parseFloat(r[1]);return a+(isFinite(v)?v:0);},0);}
+function cfOut(){
+ var out=$('cf-out');if(!out)return;
+ var inc=cfSum('income'),exp=cfSum('expenses'),sur=inc-exp,ass=cfSum('assets'),lia=cfSum('liabilities'),nw=ass-lia;
+ var cashRow=CF.assets.filter(function(r){return /bank|cash|offset/i.test(r[0]);}).reduce(function(a,r){var v=parseFloat(r[1]);return a+(isFinite(v)?v:0);},0);
+ var saveRate=inc>0?(sur/inc*100):null;
+ var dta=ass>0?(lia/ass*100):null;
+ var emerg=exp>0?(cashRow/(exp/12)):null;
+ function bar(label,val,max,color){var w=max>0?Math.min(100,Math.abs(val)/max*100):0;
+  return '<div>'+label+' — <b>'+money(val)+'</b></div><div class="nt-bar"><i style="width:'+w+'%;background:'+color+'"></i></div>';}
+ var maxCF=Math.max(inc,exp,1),maxBS=Math.max(ass,lia,1);
+ out.innerHTML='<div class="nt-kpis">'
+  +'<div class="nt-kpi"><b style="color:'+(sur>=0?'var(--green)':'var(--red)')+'">'+money(sur)+'</b><span>Annual surplus / (deficit)</span></div>'
+  +'<div class="nt-kpi"><b>'+money(nw)+'</b><span>Net worth (assets − liabilities)</span></div>'
+  +'<div class="nt-kpi"><b>'+(saveRate==null?'—':saveRate.toFixed(1)+'%')+'</b><span>Savings rate (surplus ÷ income)</span></div>'
+  +'<div class="nt-kpi"><b>'+(dta==null?'—':dta.toFixed(1)+'%')+'</b><span>Debt-to-assets</span></div>'
+  +'<div class="nt-kpi"><b>'+(emerg==null?'—':emerg.toFixed(1)+' months')+'</b><span>Emergency fund (cash ÷ monthly expenses)</span></div></div>'
+  +bar('Income',inc,maxCF,'var(--green)')+bar('Expenses',exp,maxCF,'var(--red)')
+  +bar('Assets',ass,maxBS,'var(--amber)')+bar('Liabilities',lia,maxBS,'var(--orange)')
+  +'<div class="nt-wrap"><table class="nt-table"><tbody>'
+  +[['Total income',inc],['Total expenses',exp],['Surplus / (deficit)',sur],['Total assets',ass],['Total liabilities',lia],['Net worth',nw]]
+   .map(function(r){return '<tr><td>'+r[0]+'</td><td><b>'+money(r[1])+'</b></td></tr>';}).join('')
+  +'</tbody></table></div>'
+  +'<p class="nt-help">'+advCli('Rules of thumb for discussion: emergency fund 3–6 months of expenses; savings rate and debt-to-assets trended over time matter more than any single benchmark. Home included in net worth — also note net worth excluding home and super where relevant.',
+                                 'A common guide is keeping 3–6 months of expenses in cash for emergencies. We will talk about what suits your situation.')+'</p>';
+}
+document.querySelectorAll('[data-cf-add]').forEach(function(b){b.addEventListener('click',function(){CF[b.dataset.cfAdd].push(['','']);cfRender();});});
+if($('cf-reset'))$('cf-reset').addEventListener('click',function(){Object.keys(CF).forEach(function(k){CF[k]=CF[k].map(function(r){return [r[0],''];});});cfRender();});
+window.__cashFlow={sum:cfSum,set:function(k,i,v){CF[k][i][1]=String(v);cfRender();}};
+cfRender();
+
+/* ---------- 3. Centrelink Age Pension estimator ---------- */
+/* Services Australia rates 20 Sep 2026–19 Mar 2027; free areas/deeming thresholds from 1 Jul 2026; checked 1 Jan 2027 */
+var CL={
+ maxRate:{single:1237.70,couple:1866.00},
+ assetsFree:{singleHome:333000,singleNon:600000,coupleHome:499000,coupleNon:766000},
+ incomeFree:{single:226,couple:396},
+ deemThreshold:{single:66800,couple:110600},
+ deemLow:0.0175,deemHigh:0.0375,
+ rent:{single:{threshold:157.80,max:223.80},couple:{threshold:255.80,max:211.00}}
+};
+var clCouple=false,clHome=true;
+function clDeemed(financial,couple){
+ var th=couple?CL.deemThreshold.couple:CL.deemThreshold.single;
+ var annual=Math.min(financial,th)*CL.deemLow+Math.max(0,financial-th)*CL.deemHigh;
+ return annual/26;
+}
+function clCalc(o){
+ var maxRate=o.couple?CL.maxRate.couple:CL.maxRate.single;
+ var rentAssist=0;
+ if(o.rent>0){var rr=o.couple?CL.rent.couple:CL.rent.single;rentAssist=Math.min(rr.max,Math.max(0,(o.rent-rr.threshold)*0.75));}
+ var maxWithRent=maxRate+rentAssist;
+ var free=o.couple?(o.home?CL.assetsFree.coupleHome:CL.assetsFree.coupleNon):(o.home?CL.assetsFree.singleHome:CL.assetsFree.singleNon);
+ var assetsPension=Math.max(0,maxWithRent-Math.max(0,o.assets-free)*0.003);
+ var deemed=clDeemed(o.financial,o.couple);
+ var assessableIncome=o.income+deemed;
+ var incFree=o.couple?CL.incomeFree.couple:CL.incomeFree.single;
+ var incomePension=Math.max(0,maxWithRent-Math.max(0,assessableIncome-incFree)*0.5);
+ var pension=Math.min(assetsPension,incomePension);
+ var assetsCutoff=free+maxWithRent/0.003;
+ var incomeCutoff=incFree+maxWithRent*2;
+ return {maxRate:maxRate,rentAssist:rentAssist,maxWithRent:maxWithRent,free:free,assetsPension:assetsPension,
+  deemed:deemed,assessableIncome:assessableIncome,incFree:incFree,incomePension:incomePension,pension:pension,
+  binding:assetsPension<incomePension?'assets test':(incomePension<assetsPension?'income test':'both tests equally'),
+  assetsCutoff:assetsCutoff,incomeCutoff:incomeCutoff};
+}
+function clOut(){
+ var out=$('cl-out');if(!out)return;
+ var r=clCalc({couple:clCouple,home:clHome,assets:num('cl-assets'),financial:num('cl-financial'),income:num('cl-income'),rent:num('cl-rent')});
+ var perEach=clCouple?' ('+money2(r.pension/2)+' each)':'';
+ out.innerHTML='<div class="nt-verdict"><div class="nt-big">'+money2(r.pension)+' <span style="font-size:15px">per fortnight'+perEach+'</span></div>'
+  +'<p>'+advCli('Estimated Age Pension — '+money(r.pension*26)+' per year. Binding constraint: <b>'+r.binding+'</b>.',
+                 'That is about <b>'+money(r.pension*26)+' a year</b>. The '+(r.binding==='assets test'?'assets test':r.binding==='income test'?'income test':'assets and income tests')+' is what limits it.')+'</p></div>'
+  +'<div class="nt-wrap"><table class="nt-table"><tbody>'
+  +'<tr><td>Maximum rate (incl. Pension &amp; Energy Supplements)</td><td><b>'+money2(r.maxRate)+'/fn</b></td></tr>'
+  +(r.rentAssist>0?'<tr><td>Rent Assistance estimate</td><td><b>'+money2(r.rentAssist)+'/fn</b></td></tr>':'')
+  +'<tr><td>Assets test result (free area '+money(r.free)+', taper $3/fn per $1,000)</td><td><b>'+money2(r.assetsPension)+'/fn</b></td></tr>'
+  +'<tr><td>Deemed income on financial assets</td><td><b>'+money2(r.deemed)+'/fn</b></td></tr>'
+  +'<tr><td>Assessable income (other + deemed)</td><td><b>'+money2(r.assessableIncome)+'/fn</b></td></tr>'
+  +'<tr><td>Income test result (free area '+money2(r.incFree)+'/fn, taper 50c per $1)</td><td><b>'+money2(r.incomePension)+'/fn</b></td></tr>'
+  +'<tr><td>Assets cut-off at this rent level</td><td>'+money(r.assetsCutoff)+'</td></tr>'
+  +'<tr><td>Income cut-off at this rent level</td><td>'+money2(r.incomeCutoff)+'/fn</td></tr>'
+  +'</tbody></table></div>'
+  +'<p class="nt-help">'+advCli('Payable pension is the lower of the assets and income test results. Deeming: 1.75% to '+(clCouple?'$110,600 combined':'$66,800')+', 3.75% above. Estimate only — Services Australia decides; see exclusions above.',
+                                 'Centrelink works out both tests and pays the lower amount. This estimate uses the current rates, but Centrelink makes the final decision.')+'</p>';
+}
+function clToggle(){
+ if($('cl-single')){$('cl-single').classList.toggle('on',!clCouple);$('cl-couple').classList.toggle('on',clCouple);
+  $('cl-home').classList.toggle('on',clHome);$('cl-nonhome').classList.toggle('on',!clHome);}
+ clOut();
+}
+if($('cl-single')){
+ $('cl-single').addEventListener('click',function(){clCouple=false;clToggle();});
+ $('cl-couple').addEventListener('click',function(){clCouple=true;clToggle();});
+ $('cl-home').addEventListener('click',function(){clHome=true;clToggle();});
+ $('cl-nonhome').addEventListener('click',function(){clHome=false;clToggle();});
+ ['cl-assets','cl-financial','cl-income','cl-rent'].forEach(function(id){$(id).addEventListener('input',clOut);});
+ $('cl-reset').addEventListener('click',function(){['cl-assets','cl-financial','cl-income','cl-rent'].forEach(function(id){$(id).value='';});clCouple=false;clHome=true;clToggle();});
+}
+window.__centrelink={calc:clCalc,deemed:clDeemed,rates:CL};
+clToggle();
+
+/* ---------- 5. Insurance needs ---------- */
+function insCalc(o){
+ var incomeNeed=o.discount>0?o.income*(1-Math.pow(1+o.discount/100,-o.years))/(o.discount/100):o.income*o.years;
+ var gross=o.debts+incomeNeed+o.education+o.final;
+ var net=Math.max(0,gross-o.existing-o.assets);
+ return {incomeNeed:incomeNeed,gross:gross,net:net,ipMonthly:o.income*0.70/12,ipAnnual:o.income*0.70};
+}
+function insOut(){
+ var out=$('ins-out');if(!out)return;
+ var r=insCalc({debts:num('ins-debts'),income:num('ins-income'),years:num('ins-years'),discount:num('ins-discount'),
+  education:num('ins-education'),final:num('ins-final'),existing:num('ins-existing'),assets:num('ins-assets')});
+ out.innerHTML='<div class="nt-verdict"><div class="nt-big">'+money(r.net)+'</div>'
+  +'<p>'+advCli('Indicative additional Life/TPD cover need (gross need '+money(r.gross)+' less existing cover and earmarked assets).',
+                 'That is the rough extra cover that would clear debts, replace income and cover costs, after counting cover and assets you already have.')+'</p></div>'
+  +'<div class="nt-wrap"><table class="nt-table"><tbody>'
+  +'<tr><td>Debts to clear</td><td>'+money(num('ins-debts'))+'</td></tr>'
+  +'<tr><td>Income replacement ('+num('ins-years')+' years'+(num('ins-discount')>0?', discounted at '+num('ins-discount')+'% p.a.':'')+')</td><td>'+money(r.incomeNeed)+'</td></tr>'
+  +'<tr><td>Child / education costs</td><td>'+money(num('ins-education'))+'</td></tr>'
+  +'<tr><td>Final expenses &amp; buffer</td><td>'+money(num('ins-final'))+'</td></tr>'
+  +'<tr><td><b>Gross need</b></td><td><b>'+money(r.gross)+'</b></td></tr>'
+  +'<tr><td>Less existing cover &amp; earmarked assets</td><td>−'+money(num('ins-existing')+num('ins-assets'))+'</td></tr>'
+  +'<tr><td><b>Indicative additional need</b></td><td><b>'+money(r.net)+'</b></td></tr>'
+  +'<tr><td>Income protection at 70% of income</td><td><b>'+money(r.ipMonthly)+'/month</b> ('+money(r.ipAnnual)+'/yr)</td></tr>'
+  +'<tr><td>Trauma cover to consider (input)</td><td>'+money(num('ins-trauma'))+'</td></tr>'
+  +'</tbody></table></div>'
+  +'<p class="nt-help">'+advCli('Assumptions: lump-sum need as above; no allowance for tax on benefits, superannuation death benefit tax to non-dependants, Centrelink, or investment earnings beyond the discount rate chosen. Affordability, stepped vs level, ownership and underwriting to be advised. Estimate only.',
+                                 'This is a guide only. Cost, health questions and the right type of cover all need a proper discussion.')+'</p>';
+}
+if($('ins-debts')){
+ ['ins-debts','ins-income','ins-years','ins-discount','ins-education','ins-final','ins-existing','ins-assets','ins-trauma']
+  .forEach(function(id){$(id).addEventListener('input',insOut);});
+ $('ins-reset').addEventListener('click',function(){
+  ['ins-debts','ins-income','ins-education','ins-final','ins-existing','ins-assets','ins-trauma'].forEach(function(id){$(id).value='';});
+  $('ins-years').value='10';$('ins-discount').value='0';insOut();});
+}
+window.__insurance={calc:insCalc};
+insOut();
+
+/* ---------- 6. Goals & Life Events ---------- */
+var glItems=[];
+function glRender(){
+ var out=$('gl-out');if(!out)return;
+ if(!glItems.length){out.innerHTML='<p class="nt-help">No goals or events yet — add the first one.</p>';return;}
+ var sorted=glItems.slice().sort(function(a,b){return (a.year||9999)-(b.year||9999);});
+ var total=glItems.filter(function(x){return x.kind==='goal';}).reduce(function(a,x){return a+(x.amount||0);},0);
+ var nowY=2027;
+ out.innerHTML=sorted.map(function(x){
+  var idx=glItems.indexOf(x);
+  return '<div class="nt-item"><div class="nt-body"><span class="nt-tag">'+(x.kind==='goal'?'Goal':'Life event')+'</span> '
+   +'<b>'+esc(x.name)+'</b> — '+(x.year?x.year+(x.year>=nowY?' (in '+(x.year-nowY)+' yrs)':''):'year TBC')
+   +(x.kind==='goal'?(x.amount?' · '+money(x.amount):'')+' · '+esc(x.priority):'')
+   +'</div><button type="button" data-gl-del="'+idx+'" aria-label="Remove">✕</button></div>';
+ }).join('')
+ +'<p style="margin-top:10px"><b>Total goal funding need: '+money(total)+'</b> <span class="nt-help">(today\'s dollars, before investment earnings/inflation)</span></p>';
+ out.querySelectorAll('[data-gl-del]').forEach(function(b){b.addEventListener('click',function(){glItems.splice(+b.dataset.glDel,1);glRender();});});
+}
+if($('gl-add')){
+ $('gl-add').addEventListener('click',function(){
+  var name=$('gl-name').value.trim();if(!name)return;
+  glItems.push({kind:'goal',name:name,amount:num('gl-amount'),year:parseInt($('gl-year').value,10)||null,priority:$('gl-priority').value});
+  $('gl-name').value='';$('gl-amount').value='';$('gl-year').value='';glRender();});
+ $('gl-add-event').addEventListener('click',function(){
+  var name=$('gl-event').value.trim();if(!name)return;
+  glItems.push({kind:'event',name:name,year:parseInt($('gl-event-year').value,10)||null});
+  $('gl-event').value='';$('gl-event-year').value='';glRender();});
+ $('gl-reset').addEventListener('click',function(){if(glItems.length&&!window.confirm('Reset goals and life events for the next client?'))return;glItems=[];glRender();});
+}
+window.__goals={items:function(){return glItems;},add:function(x){glItems.push(x);glRender();}};
+glRender();
+
+/* ---------- 7. Next Steps ---------- */
+var nsItems=[];
+function nsRender(){
+ var out=$('ns-out');if(!out)return;
+ if(!nsItems.length){out.innerHTML='<p class="nt-help">No actions yet.</p>';return;}
+ out.innerHTML=nsItems.map(function(x,i){
+  return '<div class="nt-item"><input type="checkbox" data-ns-done="'+i+'" '+(x.done?'checked':'')+' aria-label="Mark done" style="width:20px;height:20px;margin-top:2px">'
+   +'<div class="nt-body"><span class="'+(x.done?'nt-done':'')+'"><b>'+(i+1)+'.</b> '+esc(x.action)+'</span><br>'
+   +'<span class="nt-tag">'+esc(x.owner)+'</span> '+(x.due?'<span class="nt-help">Due: '+esc(x.due)+'</span>':'')+'</div>'
+   +'<button type="button" data-ns-up="'+i+'" aria-label="Move up">↑</button>'
+   +'<button type="button" data-ns-down="'+i+'" aria-label="Move down">↓</button>'
+   +'<button type="button" data-ns-del="'+i+'" aria-label="Remove">✕</button></div>';
+ }).join('');
+ out.querySelectorAll('[data-ns-done]').forEach(function(c){c.addEventListener('change',function(){nsItems[+c.dataset.nsDone].done=c.checked;nsRender();});});
+ out.querySelectorAll('[data-ns-del]').forEach(function(b){b.addEventListener('click',function(){nsItems.splice(+b.dataset.nsDel,1);nsRender();});});
+ out.querySelectorAll('[data-ns-up]').forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.nsUp;if(i>0){var t=nsItems[i-1];nsItems[i-1]=nsItems[i];nsItems[i]=t;nsRender();}});});
+ out.querySelectorAll('[data-ns-down]').forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.nsDown;if(i<nsItems.length-1){var t=nsItems[i+1];nsItems[i+1]=nsItems[i];nsItems[i]=t;nsRender();}});});
+}
+function nsText(){
+ var lines=['Next steps — agreed actions',''];
+ if(!nsItems.length)lines.push('No actions recorded.');
+ nsItems.forEach(function(x,i){lines.push((i+1)+'. ['+(x.done?'x':' ')+'] '+x.action+' — Owner: '+x.owner+(x.due?' — Due: '+x.due:''));});
+ lines.push('','General information only — final recommendations are in the Statement of Advice.');
+ return lines.join('\n');
+}
+if($('ns-add')){
+ $('ns-add').addEventListener('click',function(){
+  var a=$('ns-action').value.trim();if(!a)return;
+  nsItems.push({action:a,owner:$('ns-owner').value,due:$('ns-due').value.trim(),done:false});
+  $('ns-action').value='';$('ns-due').value='';nsRender();});
+ $('ns-reset').addEventListener('click',function(){if(nsItems.length&&!window.confirm('Reset next steps for the next meeting?'))return;nsItems=[];nsRender();});
+ $('ns-pdf').addEventListener('click',function(){if(window.__pdfGenerate)window.__pdfGenerate(['agenda','nextsteps']);});
+ $('ns-share').addEventListener('click',function(){
+  var text=nsText();
+  if(navigator.share){navigator.share({title:'Next steps',text:text}).catch(function(){});}
+  else{window.location.href='mailto:?subject='+encodeURIComponent('Next steps')+'&body='+encodeURIComponent(text);}});
+}
+window.__nextSteps={items:function(){return nsItems;},add:function(x){nsItems.push(x);nsRender();},text:nsText};
+nsRender();
+
+/* ---------- 8. Strategy Paper ---------- */
+/* Strategy TITLES + original generic descriptions only. No licensee/IWF library text is stored in this public terminal. */
+var SP_AREAS=[
+ ['Superannuation',[
+  ['Concessional contributions (salary sacrifice / personal deductible)','Contribute to super and claim a tax deduction within caps.'],
+  ['Carry-forward concessional contributions','Use unused concessional cap from prior years if eligible.'],
+  ['Non-concessional contributions','After-tax contributions within caps / bring-forward.'],
+  ['Spouse contribution & contribution splitting','Contribute for a spouse and/or split concessional contributions.'],
+  ['Government co-contribution','Low-income co-contribution eligibility.'],
+  ['Consolidate super accounts','Combine accounts to reduce fees and duplication.'],
+  ['Change investment option / asset allocation in super','Align super investments to agreed risk profile.'],
+  ['Transition to retirement strategy','Access super via TTR pension while still working, where suitable.'],
+  ['Recontribution strategy','Withdraw and recontribute to improve tax components.'],
+  ['Downsizer contribution','Contribute home sale proceeds under downsizer rules.'],
+  ['Superannuation binding death benefit nomination','Review/update binding nomination and beneficiaries.']]],
+ ['Retirement income',[
+  ['Commence account-based pension','Start a retirement-phase pension, tax-free earnings.'],
+  ['Pension drawdown strategy','Set drawdown amount/frequency above minimums as needed.'],
+  ['Centrelink optimisation — asset/income test positioning','Structure assets/income to support Age Pension entitlement.'],
+  ['Age Pension application timing','Apply at the right time and keep Centrelink updated.'],
+  ['Annuity / lifetime income stream','Consider guaranteed income for part of retirement spending.'],
+  ['Home equity / downsizing in retirement','Use home equity or downsizing proceeds as part of the plan.']]],
+ ['Investments',[
+  ['Invest surplus cash / lump sum','Put idle cash to work per risk profile and timeframe.'],
+  ['Portfolio restructure to model allocation','Realign holdings to agreed asset allocation.'],
+  ['Regular investment plan','Automate ongoing contributions to investments.'],
+  ['Debt recycling / investment borrowing review','Review gearing suitability, risks and tax deductibility.'],
+  ['Investment property — hold / sell review','Assess property against goals, costs and concentration.']]],
+ ['Tax',[
+  ['Tax-effective contribution timing','Time deductible contributions across financial years.'],
+  ['Capital gains management','Manage CGT events, discounts and loss harvesting.'],
+  ['Income splitting / ownership structure review','Review ownership of investments for tax efficiency.'],
+  ['Division 293 / Division 296 planning','Manage additional super taxes for high income/balances.']]],
+ ['Centrelink & social security',[
+  ['Age Pension entitlement review','Check eligibility and maximise lawful entitlement.'],
+  ['Gifting within allowable limits','Gift within deprivation-free limits where appropriate.'],
+  ['Funeral bond / prepaid funeral','Exempt asset strategy within limits.'],
+  ['Home renovation / exempt asset planning','Spend on the exempt principal home where suitable.']]],
+ ['Insurance',[
+  ['Life insurance needs & cover','Set life cover to assessed need and affordability.'],
+  ['TPD insurance','Total and permanent disability cover structure.'],
+  ['Income protection','Waiting/benefit period and insured amount.'],
+  ['Trauma insurance','Lump sum for specified medical events.'],
+  ['Insurance ownership (super vs retail)','Hold cover in the most suitable structure.'],
+  ['Review / replace existing cover','Assess current policies before any replacement.']]],
+ ['Estate planning',[
+  ['Will review','Ensure will is current and reflects wishes.'],
+  ['Enduring power of attorney','Appoint attorney for financial/legal decisions.'],
+  ['Advance care directive / medical decision maker','Document health care wishes and decision maker.'],
+  ['Super death benefit nominations','Binding/non-binding nominations and reversionary pensions.'],
+  ['Testamentary trust consideration','Consider trusts in the will for beneficiaries.']]],
+ ['Debt & cash flow',[
+  ['Debt reduction plan','Prioritise and accelerate repayment of debts.'],
+  ['Offset / redraw strategy','Use offset accounts to reduce interest.'],
+  ['Cash flow / budget restructure','Align spending and saving with goals.'],
+  ['Emergency fund establishment','Build a cash buffer of 3–6 months expenses.']]],
+ ['SMSF',[
+  ['Establish / wind up SMSF','Assess suitability, costs and obligations.'],
+  ['SMSF investment strategy update','Document strategy incl. diversification and liquidity.'],
+  ['SMSF pension / LRBA review','Pension payments and borrowing arrangements.']]],
+ ['Aged care',[
+  ['Aged care funding options','RAD/DAP, means-tested fees and home retention.'],
+  ['Home care / Commonwealth Home Support','Access support to stay at home longer.'],
+  ['Aged care timing & Centrelink interaction','Coordinate entry timing with pension and tax.']]]
+];
+var spSel={}; /* key areaIdx:stratIdx -> note */
+function spKey(a,s){return a+':'+s;}
+function spSelected(){
+ var out=[];
+ SP_AREAS.forEach(function(area,a){area[1].forEach(function(st,s){var k=spKey(a,s);if(k in spSel)out.push({area:area[0],title:st[0],desc:st[1],note:spSel[k]});});});
+ return out;
+}
+function spRender(){
+ var host=$('sp-areas');if(!host)return;
+ host.innerHTML=SP_AREAS.map(function(area,a){
+  return '<h2 class="leg-sec">'+esc(area[0])+'</h2><div class="ag-tiles">'
+   +area[1].map(function(st,s){var k=spKey(a,s),sel=k in spSel;
+     return '<button type="button" class="ag-tile'+(sel?' sel':'')+'" data-sp="'+k+'" aria-pressed="'+sel+'"><h3>'+esc(st[0])+'</h3><p>'+esc(st[1])+'</p></button>';}).join('')
+   +'</div>';
+ }).join('');
+ host.querySelectorAll('[data-sp]').forEach(function(b){b.addEventListener('click',function(){
+  var k=b.dataset.sp;if(k in spSel)delete spSel[k];else spSel[k]='';spRender();});});
+ var sel=spSelected();
+ $('sp-count').textContent=sel.length+' strateg'+(sel.length===1?'y':'ies')+' selected across '+SP_AREAS.length+' scope areas.';
+ spOut(sel);
+}
+function spOut(sel){
+ var out=$('sp-out');if(!out)return;
+ sel=sel||spSelected();
+ var name=$('sp-name')?$('sp-name').value.trim():'';
+ var date=$('sp-date')&&$('sp-date').value?new Date($('sp-date').value+'T12:00:00').toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
+ if(!sel.length){out.innerHTML='<p class="nt-help">No strategies selected yet — tap tiles above.</p>';return;}
+ var byArea={};sel.forEach(function(x){(byArea[x.area]=byArea[x.area]||[]).push(x);});
+ out.innerHTML='<p><b>Strategies proposed</b>'+(name?' for <b>'+esc(name)+'</b>':'')+(date?' · '+esc(date):'')+'</p>'
+  +Object.keys(byArea).map(function(area){
+    return '<h3 style="margin:12px 0 4px;color:var(--amber)">'+esc(area)+'</h3>'
+     +byArea[area].map(function(x){
+       var a=SP_AREAS.findIndex(function(ar){return ar[0]===area;});
+       var s=SP_AREAS[a][1].findIndex(function(st){return st[0]===x.title;});
+       var k=spKey(a,s);
+       return '<div class="nt-item"><div class="nt-body"><b>'+esc(x.title)+'</b><br><span class="nt-help">'+esc(x.desc)+'</span>'
+        +'<div class="nt-field"><label>Client-specific note (amounts, timing, rationale — not saved)</label>'
+        +'<input type="text" data-sp-note="'+k+'" value="'+esc(x.note)+'" placeholder="e.g. $30,000 deductible contribution before 30 June"></div></div></div>';
+     }).join('');
+  }).join('');
+ out.querySelectorAll('[data-sp-note]').forEach(function(inp){inp.addEventListener('input',function(){spSel[inp.dataset.spNote]=inp.value;});});
+}
+function spText(){
+ var sel=spSelected();
+ var name=$('sp-name')?$('sp-name').value.trim():'';
+ var date=$('sp-date')&&$('sp-date').value?new Date($('sp-date').value+'T12:00:00').toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'}):'';
+ var lines=['STRATEGY PAPER — STRATEGIES PROPOSED'+(name?' — '+name:'')+(date?' — '+date:''),''];
+ if(!sel.length)lines.push('No strategies selected.');
+ var byArea={};sel.forEach(function(x){(byArea[x.area]=byArea[x.area]||[]).push(x);});
+ Object.keys(byArea).forEach(function(area){
+  lines.push(area.toUpperCase());
+  byArea[area].forEach(function(x){lines.push('- '+x.title+(x.note?' — '+x.note:''));});
+  lines.push('');
+ });
+ lines.push('Proposed strategies for discussion. Final advice is in the Statement of Advice, subject to licensee approval and compliance review.');
+ return lines.join('\n');
+}
+if($('sp-areas')){
+ var today=new Date();$('sp-date').value=today.toLocaleDateString('en-CA',{timeZone:'Australia/Sydney'});
+ $('sp-name').addEventListener('input',function(){spOut();});
+ $('sp-date').addEventListener('input',function(){spOut();});
+ $('sp-reset').addEventListener('click',function(){
+  if(Object.keys(spSel).length&&!window.confirm('Reset the strategy paper for the next client?'))return;
+  spSel={};$('sp-name').value='';$('sp-copy-msg').textContent='';spRender();});
+ $('sp-pdf').addEventListener('click',function(){if(window.__pdfGenerate)window.__pdfGenerate(['strategypaper']);});
+ $('sp-copy').addEventListener('click',function(){
+  var text=spText();
+  function done(){$('sp-copy-msg').textContent='Copied — paste into Xplan / file notes and insert final library wording there.';}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(function(){$('sp-copy-msg').textContent=text;});}
+  else{$('sp-copy-msg').textContent=text;}});
+ $('sp-share').addEventListener('click',function(){
+  var text=spText();
+  if(navigator.share){navigator.share({title:'Strategy paper — strategies proposed',text:text}).catch(function(){});}
+  else{window.location.href='mailto:?subject='+encodeURIComponent('Strategy paper — strategies proposed')+'&body='+encodeURIComponent(text);}});
+}
+window.__strategyPaper={selected:spSelected,text:spText,areas:SP_AREAS,
+ toggle:function(a,s){var k=spKey(a,s);if(k in spSel)delete spSel[k];else spSel[k]='';spRender();}};
+spRender();
+
+/* ---------- 4. Super & Tax FY2026–27 (ATO, checked 1 Jan 2027) ---------- */
+var ST={concessional:32500,nonConcessional:130000,carryForwardTSB:500000,transferCap:2100000,sg:12,div293:250000};
+function stTable(rows){
+ return '<div class="nt-wrap"><table class="nt-table"><tbody>'
+  +rows.map(function(r){return '<tr><td>'+r[0]+'</td><td><b>'+r[1]+'</b></td></tr>';}).join('')+'</tbody></table></div>';
+}
+function stRender(){
+ var host=$('st-content');if(!host)return;
+ host.innerHTML='<div class="nt-grid">'
+ +'<div class="nt-card"><h2>CONTRIBUTION CAPS FY2026–27</h2>'+stTable([
+   ['Concessional cap (SG, salary sacrifice, personal deductible)','$32,500'],
+   ['Carry-forward concessional','Unused cap from up to 5 prior years, if TSB &lt; $500,000 at previous 30 June'],
+   ['Non-concessional cap','$130,000'],
+   ['Bring-forward (under 75 in first year)','TSB &lt; $1.84m: $390,000 / 3 yrs · $1.84m–&lt;$1.97m: $260,000 / 2 yrs · $1.97m–&lt;$2.1m: $130,000 · ≥ $2.1m: nil'],
+   ['Super guarantee','12% of qualifying earnings (Payday Super from 1 Jul 2026)'],
+   ['Maximum super contribution base','$270,830 p.a.']])
+  +'<p class="nt-help">'+advCli('Payday Super transition: certain Apr–Jun 2026 quarter employer contributions received 1–28 Jul 2026 are not counted against the 2026–27 concessional cap (ATO).',
+   'Your employer must pay 12% super, now on payday.')+'</p></div>'
+ +'<div class="nt-card"><h2>BALANCE CAPS &amp; EXTRA TAXES</h2>'+stTable([
+   ['General transfer balance cap','$2,100,000 (personal cap may be lower — check myGov)'],
+   ['Division 293','Extra 15% tax on concessional contributions where income + contributions &gt; $250,000'],
+   ['Division 296 (law, from 1 Jul 2026)','Extra 15% on earnings attributable to TSB above $3m; further 10% above $10m; thresholds CPI-indexed ($150k / $500k steps); first assessments late 2027–28 — see Legislation tab'],
+   ['Contributions tax in fund','15%'],
+   ['Earnings tax — accumulation','15%'],
+   ['Earnings tax — retirement phase','0% (within transfer balance cap)']])+'</div>'
+ +'<div class="nt-card"><h2>PRESERVATION AGE (BY DATE OF BIRTH)</h2>'+stTable([
+   ['Before 1 Jul 1960','55'],['1 Jul 1960 – 30 Jun 1961','56'],['1 Jul 1961 – 30 Jun 1962','57'],
+   ['1 Jul 1962 – 30 Jun 1963','58'],['1 Jul 1963 – 30 Jun 1964','59'],['From 1 Jul 1964','60']])
+  +'<p class="nt-help">'+advCli('Access also requires a condition of release (e.g. retirement after preservation age, or age 65).',
+   'You generally cannot access super until preservation age and retirement, or age 65.')+'</p></div>'
+ +'<div class="nt-card"><h2>PERSONAL TAX RATES FY2026–27 (RESIDENT)</h2>'+stTable([
+   ['$0 – $18,200','Nil'],
+   ['$18,201 – $45,000','15c per $1 over $18,200'],
+   ['$45,001 – $135,000','$4,020 + 30c per $1 over $45,000'],
+   ['$135,001 – $190,000','$31,020 + 37c per $1 over $135,000'],
+   ['$190,001+','$51,370 + 45c per $1 over $190,000'],
+   ['Medicare levy','2% (reductions/exemptions may apply; MLS extra without hospital cover)'],
+   ['Low income tax offset','Up to $700 (≤ $37,500), phasing out to $66,667']])+'</div>'
+ +'</div>'
+ +'<div class="nt-card"><div class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> ATO: concessional/non-concessional caps, transfer balance cap, super guarantee, Division 293/296, preservation age, resident tax rates — checked 1 Jan 2027. Sources: ato.gov.au (caps, key super rates &amp; thresholds, tax rates). General information only, not personal advice.</span><span class="lbl-cli"><span class="kind snap">Checked 1 Jan 2027</span> · Source: Australian Taxation Office. General information only, not personal advice.</span></div></div>';
+ stCalc();
+}
+function stCalc(){
+ var h=$('st-headroom'),b=$('st-bring');
+ if(h){
+  var used=num('st-sg'),carry=num('st-carry');
+  var headroom=Math.max(0,ST.concessional+carry-used);
+  h.innerHTML='<div class="nt-verdict"><div class="nt-big">'+money(headroom)+'</div><p>'
+   +advCli('Concessional headroom remaining this FY (cap $32,500 + carry-forward '+money(carry)+' − already contributed '+money(used)+'). Confirm carry-forward and TSB eligibility in myGov; excess concessional contributions are taxed at marginal rates with offsets.',
+           'That is roughly how much more could go into super this year as concessional contributions, based on the figures entered.')+'</p></div>';
+ }
+ if(b){
+  var tsb=num('st-tsb'),res;
+  if(tsb<=0)res='Enter total super balance at last 30 June.';
+  else if(tsb<1840000)res='<b>$390,000 over 3 years</b> bring-forward available (subject to age under 75 in first year and no existing bring-forward period).';
+  else if(tsb<1970000)res='<b>$260,000 over 2 years</b> bring-forward available (subject to age and existing periods).';
+  else if(tsb<2100000)res='<b>$130,000</b> — standard cap only, no bring-forward.';
+  else res='<b>Nil</b> — non-concessional cap is zero at TSB ≥ $2.1m.';
+  b.innerHTML='<div class="nt-verdict"><p>'+res+'</p><p class="nt-help">'
+   +advCli('Based on TSB at previous 30 June vs general transfer balance cap $2.1m. Existing bring-forward periods and contributions already made reduce available cap — verify in myGov.',
+           'Based on your super balance at last 30 June. Your adviser will confirm the exact amount available.')+'</p></div>';
+ }
+}
+if($('st-sg')){
+ ['st-sg','st-carry','st-tsb'].forEach(function(id){$(id).addEventListener('input',stCalc);});
+ $('st-reset').addEventListener('click',function(){['st-sg','st-carry','st-tsb'].forEach(function(id){$(id).value='';});stCalc();});
+}
+window.__superTax={figures:ST,
+ headroom:function(used,carry){return Math.max(0,ST.concessional+carry-used);},
+ bringForward:function(tsb){return tsb<1840000?390000:tsb<1970000?260000:tsb<2100000?130000:0;}};
+stRender();
+})();
+</script>
+<!--/NEW-TABS-->
+
 <footer>
   <b>DATA &amp; LIMITS:</b> Quotes and charts from <b>CNBC</b> (delayed — ASX quotes are not real-time, and outside ASX hours the last close is shown with day change sometimes unavailable), with <b>Yahoo Finance</b> as chart fallback.
   Crypto from <b>CoinGecko</b>. News headlines from <b>ABC / BBC</b> RSS via rss2json. Iron ore is the 62% Fe CFR China futures reference and updates only on trading days.
@@ -2207,7 +2969,10 @@ init();
   function show(view){
     btns.forEach(function(b){b.classList.toggle('on',b.dataset.view===view||(view==='watchlist'||view==='news')&&b.dataset.view===view);});
     var leg=view==='legislation';var mac=view==='macro';var fin=view==='financial-markets';var rev=view==='12-month-review';var modv=view==='modelling';var facv=view==='factors';var agv=view==='agenda';
-    document.body.classList.toggle('legview',leg);document.body.classList.toggle('macroview',mac);document.body.classList.toggle('finview',fin);document.body.classList.toggle('reviewview',rev);document.body.classList.toggle('modview',modv);document.body.classList.toggle('facview',facv);document.body.classList.toggle('agview',agv);document.getElementById('factors').classList.toggle('open',facv);document.getElementById('agenda').classList.toggle('open',agv);document.getElementById('modelling').classList.toggle('open',modv);if(modv&&window.loadModelling)window.loadModelling();document.getElementById('review').classList.toggle('open',rev);if(rev&&window.loadReview)window.loadReview();if(rev&&window.loadReturnTables)window.loadReturnTables('review');document.getElementById('macro').classList.toggle('open',mac);document.getElementById('finmarkets').classList.toggle('open',fin);if(fin&&window.loadFin)window.loadFin();if(fin&&window.loadReturnTables)window.loadReturnTables('fin');
+    var ntViews=['risk-profile','cash-flow','centrelink','super-tax','insurance','goals','next-steps','strategy-paper'];
+    var ntv=ntViews.indexOf(view)>=0;
+    document.body.classList.toggle('legview',leg);document.body.classList.toggle('macroview',mac);document.body.classList.toggle('finview',fin);document.body.classList.toggle('reviewview',rev);document.body.classList.toggle('modview',modv);document.body.classList.toggle('facview',facv);document.body.classList.toggle('agview',agv);document.body.classList.toggle('ntview',ntv);document.getElementById('factors').classList.toggle('open',facv);document.getElementById('agenda').classList.toggle('open',agv);
+    ntViews.forEach(function(v){var el=document.getElementById(v);if(el)el.classList.toggle('open',v===view);});document.getElementById('modelling').classList.toggle('open',modv);if(modv&&window.loadModelling)window.loadModelling();document.getElementById('review').classList.toggle('open',rev);if(rev&&window.loadReview)window.loadReview();if(rev&&window.loadReturnTables)window.loadReturnTables('review');document.getElementById('macro').classList.toggle('open',mac);document.getElementById('finmarkets').classList.toggle('open',fin);if(fin&&window.loadFin)window.loadFin();if(fin&&window.loadReturnTables)window.loadReturnTables('fin');
     document.getElementById('legislation').classList.toggle('open',leg);
     if(view==='watchlist'||view==='news'){
       var el=document.getElementById(view+'-panel');
@@ -2216,7 +2981,7 @@ init();
     try{history.replaceState(null,'','#'+view);}catch(e){}
   }
   btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.view);});});
-  if(location.hash==='#legislation')show('legislation');if(location.hash==='#macro')show('macro');if(location.hash==='#financial-markets')show('financial-markets');if(location.hash==='#12-month-review')show('12-month-review');if(location.hash==='#modelling')show('modelling');if(location.hash==='#factors')show('factors');if(location.hash==='#agenda')show('agenda');
+  if(location.hash==='#legislation')show('legislation');if(location.hash==='#macro')show('macro');if(location.hash==='#financial-markets')show('financial-markets');if(location.hash==='#12-month-review')show('12-month-review');if(location.hash==='#modelling')show('modelling');if(location.hash==='#factors')show('factors');if(location.hash==='#agenda')show('agenda');['#risk-profile','#cash-flow','#centrelink','#super-tax','#insurance','#goals','#next-steps','#strategy-paper'].forEach(function(h){if(location.hash===h)show(h.slice(1));});
   var fbtns=document.querySelectorAll('#legfilters .fbtn');
   fbtns.forEach(function(b){b.addEventListener('click',function(){
     fbtns.forEach(function(x){x.classList.toggle('on',x===b);});
@@ -2687,7 +3452,7 @@ window.__returns={computeReturns:computeReturns,PERIODS:PERIODS};
 (function(){
 "use strict";
 var wrap=document.createElement('span'); wrap.id='pdfwrap';
-var PDF_SECTIONS=[['markets','Markets'],['legislation','Legislation'],['macro','Macro'],['financial','Financial Markets'],['review','12 Month Review'],['modelling','Modelling'],['factors','Dimensional & Factors'],['agenda','Agenda'],['news','News']];
+var PDF_SECTIONS=[['agenda','Agenda'],['goals','Goals & Life Events'],['cashflow','Cash Flow & Position'],['riskprofile','Risk Profile'],['modelling','Modelling'],['strategypaper','Strategy Paper'],['nextsteps','Next Steps'],['centrelink','Centrelink Estimator'],['supertax','Super & Tax'],['insurance','Insurance Needs'],['markets','Markets'],['legislation','Legislation'],['macro','Macro'],['financial','Financial Markets'],['review','12 Month Review'],['factors','Dimensional & Factors'],['news','News']];
 wrap.innerHTML='<button class="hbtn" id="pdfbtn" type="button" aria-haspopup="true" aria-expanded="false">⬇ PDF REPORT</button>'
  +'<span id="pdfmenu" role="menu"><span class="pdf-note">Download a PDF of terminal data as currently loaded, with sources &amp; dates.</span>'
  +'<div class="pdf-h">Version</div><div class="pdf-seg">'
@@ -2710,7 +3475,8 @@ function curSection(){
   var on=document.querySelector('.sidebtn.on');
   var v=on?on.dataset.view:'markets';
   return {markets:'markets',watchlist:'markets',legislation:'legislation',macro:'macro',
-    'financial-markets':'financial','12-month-review':'review',modelling:'modelling',factors:'factors',agenda:'agenda',news:'news'}[v]||'markets';
+    'financial-markets':'financial','12-month-review':'review',modelling:'modelling',factors:'factors',agenda:'agenda',news:'news',
+    'risk-profile':'riskprofile','cash-flow':'cashflow',centrelink:'centrelink','super-tax':'supertax',insurance:'insurance',goals:'goals','next-steps':'nextsteps','strategy-paper':'strategypaper'}[v]||'markets';
 }
 function paintMenu(){
   menu.querySelectorAll('[data-rpt]').forEach(function(b){b.classList.toggle('sel',b.dataset.rpt===pdfVersion);});
@@ -2721,7 +3487,7 @@ btn.addEventListener('click',function(e){
   e.stopPropagation();
   if(!menu.classList.contains('open')){
     pdfVersion=curMode();
-    pdfScope=(curSection()==='modelling'||curSection()==='agenda')?'page':'all';
+    pdfScope=(['modelling','agenda','goals','cashflow','riskprofile','strategypaper','nextsteps','centrelink','supertax','insurance'].indexOf(curSection())>=0)?'page':'all';
     paintMenu();
   }
   menu.classList.toggle('open');
@@ -2904,12 +3670,12 @@ function buildReportEl(version,scope){
   var typeLabel=version==='client'?'Client Report':'Adviser Report';
   var r=document.createElement('div');
   r.id='print-report'; r.className='rpt-'+version;
-  var ALL=['markets','legislation','macro','financial','review','modelling','factors','agenda','news'];
-  var TITLES={markets:'Markets snapshot',legislation:'Legislation',macro:'Macroeconomics',financial:'Financial markets — last 12 months',review:'12 Month Review — balanced portfolio',modelling:'Modelling — Monte Carlo longevity',factors:'Dimensional & Factors — have the tilts added value?',agenda:'Meeting agenda',news:'News headlines'};
+  var ALL=['agenda','goals','cashflow','riskprofile','modelling','strategypaper','nextsteps','centrelink','supertax','insurance','markets','legislation','macro','financial','review','factors','news'];
+  var TITLES={agenda:'Meeting agenda',goals:'Goals & life events',cashflow:'Cash flow & position',riskprofile:'Risk profile',modelling:'Modelling — will the money last?',strategypaper:'Strategy paper — strategies proposed',nextsteps:'Next steps — agreed actions',centrelink:'Centrelink — Age Pension estimate',supertax:'Super & tax FY2026–27',insurance:'Insurance needs',markets:'Markets snapshot',legislation:'Legislation',macro:'Macroeconomics',financial:'Financial markets — last 12 months',review:'12 Month Review — balanced portfolio',factors:'Dimensional & Factors — have the tilts added value?',news:'News headlines'};
   var explicit=Array.isArray(scope);
   var include=(explicit?scope:ALL).filter(function(k){return ALL.indexOf(k)>=0;});
   if(!explicit&&!window.__modellingRun)include=include.filter(function(k){return k!=='modelling';});
-  if(!explicit)include=include.filter(function(k){return k!=='agenda';});
+  if(!explicit)include=include.filter(function(k){return ['agenda','goals','cashflow','riskprofile','strategypaper','nextsteps','centrelink','insurance'].indexOf(k)<0;});
   var whenShort=now.toLocaleString('en-AU',{timeZone:'Australia/Sydney',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true});
   var contents=include.map(function(k){return TITLES[k];}).concat(['Important information &amp; disclaimers']);
   r.innerHTML='<div class="rpt-running">Generated as at '+whenShort+' (Australia/Sydney)</div><div class="rpt-cover"><div class="rpt-brand">Parrott Market &amp; Policy Terminal</div>'
@@ -2945,6 +3711,14 @@ function buildReportEl(version,scope){
     },
     factors:function(){return [cleanClone(sectionEl('factors'),version)];},
     agenda:function(){return [cleanClone(document.getElementById('agenda-summary'),version)];},
+    goals:function(){return [cleanClone(document.getElementById('gl-summary'),version)];},
+    cashflow:function(){return [cleanClone(document.getElementById('cf-summary'),version)];},
+    riskprofile:function(){return [cleanClone(document.getElementById('rp-summary'),version)];},
+    strategypaper:function(){return [cleanClone(document.getElementById('sp-summary'),version)];},
+    nextsteps:function(){return [cleanClone(document.getElementById('ns-summary'),version)];},
+    centrelink:function(){return [cleanClone(sectionEl('centrelink'),version)];},
+    supertax:function(){return [cleanClone(sectionEl('super-tax'),version)];},
+    insurance:function(){return [cleanClone(document.getElementById('ins-summary'),version)];},
     news:function(){return [cleanClone(panelByTable('news'),version)];}
   };
   include.forEach(function(k,i){ addSection((i+1)+' · '+TITLES[k],builders[k](),i===0); });
