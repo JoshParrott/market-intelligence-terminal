@@ -2,7 +2,7 @@
 
 A Bloomberg-style market terminal for the browser — black, amber, monospace, dense panels, ticker tape and a command line. Built as a single static `index.html` (no build step), published with GitHub Pages.
 
-**Live:** https://quietwombat.github.io/market-intelligence-terminal/
+**Live:** https://joshparrott.github.io/market-intelligence-terminal/
 
 ## Features
 
