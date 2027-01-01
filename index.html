@@ -377,83 +377,91 @@ body.client td.rate .snap-tag{color:#8a5a00;font-size:11px;letter-spacing:0}
 body.client td.rate .live-tag{font-size:11px;letter-spacing:0}
 .leg-live .lbl-cli, .live-line .lbl-cli{color:inherit}
 .panel .src-label{padding:2px}
-<!--PDFCSS-->
-<style>
-#pdfwrap{position:relative}
-#pdfmenu{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:200;background:#111;border:1px solid var(--amber);padding:8px;min-width:240px;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+/* ---------- PDF report menu / status / print view ---------- */
+#pdfwrap{position:relative;display:inline-block}
+#pdfmenu{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:9999;background:#111;border:1px solid var(--amber);padding:10px;width:min(300px,calc(100vw - 24px));box-shadow:0 8px 24px rgba(0,0,0,.6)}
 #pdfmenu.open{display:block}
 #pdfmenu .pdf-note{font-size:11px;color:var(--dim);padding:2px 4px 8px;line-height:1.5}
-#pdfmenu button{display:block;width:100%;text-align:left;background:#000;color:var(--amber2);border:1px solid var(--line2);padding:9px 10px;margin:4px 0;cursor:pointer;font-size:13px}
+#pdfmenu button{display:block;width:100%;min-height:52px;text-align:left;background:#000;color:var(--amber2);border:1px solid var(--line2);padding:12px;margin:6px 0;cursor:pointer;font-size:15px}
+#pdfstatus{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:10000;background:#111;color:var(--amber2);border:1px solid var(--amber);padding:14px;font-size:14px;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+#pdfstatus.open{display:block}
+#pdfstatus .pdf-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#pdfstatus a,#pdfstatus button{display:inline-block;min-height:48px;padding:12px 16px;background:#000;color:var(--amber2);border:1px solid var(--amber);font-size:14px;text-decoration:none;cursor:pointer}
+body.client #pdfstatus{background:#fff;color:#102a43;border-color:#b9c6d4;border-radius:12px}
+body.client #pdfstatus a,body.client #pdfstatus button{background:#eef2f6;color:#102a43;border-color:#14508c;border-radius:8px;font-family:inherit}
+@media(max-width:760px){#pdfmenu{position:fixed;left:12px;right:12px;top:auto;bottom:12px;width:auto}}
+#pdfbtn:active{outline:2px solid var(--amber)}
 #pdfmenu button:hover{border-color:var(--amber);color:#fff}
 #pdfmenu button .pdf-def{float:right;font-size:10px;color:var(--dim)}
 body.client #pdfmenu{background:#fff;border-color:#b9c6d4;border-radius:10px;box-shadow:0 8px 24px rgba(16,42,67,.25)}
 body.client #pdfmenu button{background:#eef2f6;color:#102a43;border-color:#b9c6d4;border-radius:8px;font-family:inherit}
 body.client #pdfmenu .pdf-note{color:#5b6b7a}
-#print-report{display:none}
+#print-report{display:none;color:#102a43;background:#fff;font-family:Georgia,'Times New Roman',serif;font-size:14px;line-height:1.45}
+#print-report.pdf-live{display:block;position:fixed;left:-10000px;top:0;width:760px;padding:0;z-index:-1}
 @media print{
   @page{size:A4;margin:16mm 14mm 18mm;
     @bottom-left{content:"Parrott Market & Policy Terminal — general information only, not personal advice";font-size:8pt;color:#5b6b7a}
     @bottom-right{content:"Page " counter(page) " of " counter(pages);font-size:8pt;color:#5b6b7a}}
   html,body{background:#fff!important;padding:0!important;margin:0!important}
   body>*{display:none!important}
-  #print-report{display:block!important;color:#102a43;background:#fff;font-family:Georgia,'Times New Roman',serif;font-size:10.5pt;line-height:1.45}
-  #print-report *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none!important;text-shadow:none!important}
-  #print-report.rpt-adviser{font-family:Arial,Helvetica,sans-serif;font-size:9pt;line-height:1.35}
-  .rpt-cover{border-bottom:4px solid #14508c;padding-bottom:14pt;margin-bottom:16pt}
-  .rpt-cover .rpt-brand{font-size:11pt;letter-spacing:3px;color:#14508c;text-transform:uppercase}
-  .rpt-cover h1{font-size:26pt;margin:6pt 0 2pt;color:#102a43;line-height:1.15}
-  .rpt-cover .rpt-sub{font-size:13pt;color:#33536e;margin:0 0 12pt}
-  .rpt-cover .rpt-meta{font-size:10.5pt;color:#33536e;line-height:1.7}
-  .rpt-prepared{margin-top:14pt;font-size:11pt}
-  .rpt-prepared .rpt-line{display:inline-block;border-bottom:1px solid #8aa0b4;width:260pt;height:14pt;vertical-align:bottom}
-  .rpt-contents{background:#eef2f6;border:1px solid #cfdce8;border-radius:6pt;padding:10pt 14pt;margin-bottom:8pt}
-  .rpt-contents b{color:#14508c}
-  .rpt-contents ol{margin:6pt 0 2pt 16pt;padding:0}
-  .rpt-sec{page-break-before:always}
-  .rpt-sec.first{page-break-before:auto}
-  #print-report h1.rpt-h1{font-size:18pt;color:#102a43;border-bottom:2.5px solid #14508c;padding-bottom:5pt;margin:0 0 10pt;break-after:avoid}
-  #print-report h1{font-size:15pt;color:#102a43;break-after:avoid}
-  #print-report h2{break-after:avoid}
-  #print-report h2.leg-sec{font-size:12.5pt;color:#14508c;border-bottom:1px solid #cfdce8;padding-bottom:3pt;margin:14pt 0 8pt}
-  #print-report h3{color:#102a43;break-after:avoid}
-  #print-report section{display:block!important;max-width:none!important;margin:0!important;padding:0!important}
-  #print-report .panel{border:1px solid #cfdce8;border-radius:6pt;margin:0 0 10pt;padding:0;break-inside:avoid;background:#fff!important;width:auto!important}
-  #print-report .panel>h2{background:#14508c!important;color:#fff!important;font-size:11pt;letter-spacing:1px;padding:6pt 9pt;margin:0;border-radius:5pt 5pt 0 0}
-  #print-report .panel>h2 .sub{color:#cfdce8!important;font-weight:400;font-size:8.5pt}
-  #print-report .panel .body{padding:7pt 9pt}
-  #print-report .leg-head{background:#f4f7fa!important;border:1px solid #cfdce8;border-radius:6pt;padding:10pt 12pt;margin:0 0 10pt;color:#102a43!important}
-  #print-report .leg-grid,#print-report .ind-grid{grid-template-columns:1fr 1fr!important;gap:8pt}
-  #print-report .fin-grid{grid-template-columns:1fr 1fr 1fr!important;gap:8pt}
-  #print-report.rpt-client .fin-grid{grid-template-columns:1fr 1fr!important}
-  #print-report .rev-grid{grid-template-columns:1fr 1fr 1fr!important;gap:8pt}
-  #print-report .leg-card,#print-report .ind-card,#print-report .fin-card,#print-report .rev-card,#print-report .fin-sum div{background:#fff!important;border:1px solid #cfdce8;border-radius:6pt;padding:8pt 10pt;break-inside:avoid;color:#102a43!important}
-  #print-report .leg-card.featured{border:2px solid #14508c;background:#f4f7fa!important}
-  #print-report table{width:100%;border-collapse:collapse;font-size:9pt}
-  #print-report.rpt-adviser table{font-size:8.5pt}
-  #print-report th,#print-report td{border-bottom:1px solid #e1e9f0;padding:3.5pt 5pt;text-align:left;vertical-align:top;color:#102a43!important;background:transparent!important;white-space:normal!important}
-  #print-report thead{display:table-header-group}
-  #print-report tr{break-inside:avoid}
-  #print-report .up{color:#137333!important}#print-report .dn{color:#b3261e!important}#print-report .flat{color:#5b6b7a!important}
-  #print-report .src-label{font-size:7.8pt;color:#5b6b7a!important;margin-top:5pt;line-height:1.45}
-  #print-report .kind{font-weight:700}
-  #print-report .kind.live{color:#137333!important}#print-report .kind.snap{color:#8a5a00!important}
-  #print-report .kind.illus{color:#b35c00!important}#print-report .kind.cache{color:#8a5a00!important}
-  #print-report .snap-tag,#print-report .live-tag{display:block;font-size:7.5pt;color:#8a5a00!important}
-  #print-report .live-tag{color:#137333!important}
-  #print-report a{color:#14508c!important;text-decoration:none;word-break:break-all}
-  #print-report .src a::after,#print-report td a::after{content:" (" attr(href) ")";font-size:7.5pt;color:#5b6b7a}
-  #print-report .tag,#print-report .stage,#print-report .fin-badge{border:1px solid #b9c6d4;border-radius:99pt;padding:1pt 7pt;font-size:8pt;display:inline-block}
-  #print-report img.rpt-chart{width:100%;border:1px solid #cfdce8;border-radius:6pt}
-  #print-report img.rpt-spark{width:100%;height:42pt}
-  #print-report #heat{display:grid;grid-template-columns:repeat(6,1fr);gap:3pt}
-  #print-report .client-note{background:#eef2f6!important;border-left:4px solid #14508c;padding:8pt 11pt;border-radius:0 6pt 6pt 0;color:#102a43!important}
-  #print-report .rpt-disclaimer{page-break-before:always;border:1.5px solid #14508c;border-radius:6pt;padding:14pt 16pt;background:#f4f7fa!important}
-  #print-report .rpt-disclaimer h1{margin-top:0}
-  #print-report footer{display:block!important;color:#33536e!important;font-size:8.5pt;border:0;padding:0}
-  #print-report .dim,#print-report [style*="var(--dim)"]{color:#5b6b7a!important}
+#print-report{display:block!important;font-size:10.5pt}
 }
-</style>
-<!--/PDFCSS-->
+#print-report *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none!important;text-shadow:none!important;color:inherit;background-color:transparent}
+#print-report .panel .body{overflow:visible!important}
+#print-report.rpt-adviser{font-family:Arial,Helvetica,sans-serif;font-size:9pt;line-height:1.35}
+#print-report .rpt-cover{border-bottom:4px solid #14508c;padding-bottom:14pt;margin-bottom:16pt}
+#print-report .rpt-cover .rpt-brand{font-size:11pt;letter-spacing:3px;color:#14508c;text-transform:uppercase}
+#print-report .rpt-cover h1{font-size:26pt;margin:6pt 0 2pt;color:#102a43;line-height:1.15}
+#print-report .rpt-cover .rpt-sub{font-size:13pt;color:#33536e;margin:0 0 12pt}
+#print-report .rpt-cover .rpt-meta{font-size:10.5pt;color:#33536e;line-height:1.7}
+#print-report .rpt-prepared{margin-top:14pt;font-size:11pt}
+#print-report .rpt-prepared .rpt-line{display:inline-block;border-bottom:1px solid #8aa0b4;width:260pt;height:14pt;vertical-align:bottom}
+#print-report .rpt-contents{background:#eef2f6;border:1px solid #cfdce8;border-radius:6pt;padding:10pt 14pt;margin-bottom:8pt}
+#print-report .rpt-contents b{color:#14508c}
+#print-report .rpt-contents ol{margin:6pt 0 2pt 16pt;padding:0}
+#print-report .rpt-sec{page-break-before:always}
+#print-report .rpt-sec.first{page-break-before:auto}
+#print-report h1.rpt-h1{font-size:18pt;color:#102a43;border-bottom:2.5px solid #14508c;padding-bottom:5pt;margin:0 0 10pt;break-after:avoid}
+#print-report h1{font-size:15pt;color:#102a43;break-after:avoid}
+#print-report h2{break-after:avoid}
+#print-report h2.leg-sec{font-size:12.5pt;color:#14508c;border-bottom:1px solid #cfdce8;padding-bottom:3pt;margin:14pt 0 8pt}
+#print-report h3{color:#102a43;break-after:avoid}
+#print-report section{display:block!important;max-width:none!important;margin:0!important;padding:0!important}
+#print-report .panel{border:1px solid #cfdce8;border-radius:6pt;margin:0 0 10pt;padding:0;break-inside:avoid;background:#fff!important;width:auto!important}
+#print-report .panel>h2{background:#14508c!important;color:#fff!important;font-size:11pt;letter-spacing:1px;padding:6pt 9pt;margin:0;border-radius:5pt 5pt 0 0}
+#print-report .panel>h2 .sub{color:#cfdce8!important;font-weight:400;font-size:8.5pt}
+#print-report .panel .body{padding:7pt 9pt}
+#print-report .leg-head{background:#f4f7fa!important;border:1px solid #cfdce8;border-radius:6pt;padding:10pt 12pt;margin:0 0 10pt;color:#102a43!important}
+#print-report .leg-grid,#print-report .ind-grid{grid-template-columns:1fr 1fr!important;gap:8pt}
+#print-report .fin-grid{grid-template-columns:1fr 1fr 1fr!important;gap:8pt}
+#print-report.rpt-client .fin-grid{grid-template-columns:1fr 1fr!important}
+#print-report .rev-grid{grid-template-columns:1fr 1fr 1fr!important;gap:8pt}
+#print-report .leg-card,#print-report .ind-card,#print-report .fin-card,#print-report .rev-card,#print-report .fin-sum div{background:#fff!important;border:1px solid #cfdce8;border-radius:6pt;padding:8pt 10pt;break-inside:avoid;color:#102a43!important}
+#print-report .leg-card.featured{border:2px solid #14508c;background:#f4f7fa!important}
+#print-report table{width:100%;border-collapse:collapse;font-size:9pt}
+#print-report.rpt-adviser table{font-size:8.5pt}
+#print-report th,#print-report td{border-bottom:1px solid #e1e9f0;padding:3.5pt 5pt;text-align:left;vertical-align:top;color:#102a43!important;background:transparent!important;white-space:normal!important}
+#print-report thead{display:table-header-group}
+#print-report tr{break-inside:avoid}
+#print-report .up{color:#137333!important}#print-report .dn{color:#b3261e!important}#print-report .flat{color:#5b6b7a!important}
+#print-report .src-label{font-size:7.8pt;color:#5b6b7a!important;margin-top:5pt;line-height:1.45}
+#print-report .kind{font-weight:700}
+#print-report .kind.live{color:#137333!important}#print-report .kind.snap{color:#8a5a00!important}
+#print-report .kind.illus{color:#b35c00!important}#print-report .kind.cache{color:#8a5a00!important}
+#print-report .snap-tag,#print-report .live-tag{display:block;font-size:7.5pt;color:#8a5a00!important}
+#print-report .live-tag{color:#137333!important}
+#print-report a{color:#14508c!important;text-decoration:none;word-break:break-all}
+#print-report .src a::after,#print-report td a::after{content:" (" attr(href) ")";font-size:7.5pt;color:#5b6b7a}
+#print-report .tag,#print-report .stage,#print-report .fin-badge{border:1px solid #b9c6d4;border-radius:99pt;padding:1pt 7pt;font-size:8pt;display:inline-block}
+#print-report img.rpt-chart{width:100%;border:1px solid #cfdce8;border-radius:6pt}
+#print-report img.rpt-spark{width:100%;height:42pt}
+#print-report #heat{display:grid;grid-template-columns:repeat(6,1fr);gap:3pt}
+#print-report .client-note{background:#eef2f6!important;border-left:4px solid #14508c;padding:8pt 11pt;border-radius:0 6pt 6pt 0;color:#102a43!important}
+#print-report .rpt-disclaimer{page-break-before:always;border:1.5px solid #14508c;border-radius:6pt;padding:14pt 16pt;background:#f4f7fa!important}
+#print-report .rpt-disclaimer h1{margin-top:0}
+#print-report footer{display:block!important;color:#33536e!important;font-size:8.5pt;border:0;padding:0}
+#print-report .dim,#print-report [style*="var(--dim)"]{color:#5b6b7a!important}
+#print-report .rpt-sec{margin-bottom:18px}
 </style>
 </head>
 <body>
@@ -1754,7 +1762,7 @@ init();
 "use strict";
 var wrap=document.createElement('span'); wrap.id='pdfwrap';
 wrap.innerHTML='<button class="hbtn" id="pdfbtn" type="button" aria-haspopup="true" aria-expanded="false">⬇ PDF REPORT</button>'
- +'<span id="pdfmenu" role="menu"><span class="pdf-note">Generate a PDF summary of all terminal data as currently loaded, with sources &amp; dates. In the print dialog choose “Save as PDF”.</span>'
+ +'<span id="pdfmenu" role="menu"><span class="pdf-note">Download a PDF summary of all terminal data as currently loaded, with sources &amp; dates.</span>'
  +'<button type="button" data-rpt="adviser">Adviser version <span class="pdf-def"></span></button>'
  +'<button type="button" data-rpt="client">Client version <span class="pdf-def"></span></button></span>';
 var refresh=document.getElementById('refreshbtn');
@@ -1771,8 +1779,119 @@ btn.addEventListener('click',function(e){
 });
 document.addEventListener('click',function(e){ if(!wrap.contains(e.target)){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');} });
 menu.querySelectorAll('button').forEach(function(b){
-  b.addEventListener('click',function(){ menu.classList.remove('open'); buildReport(b.dataset.rpt); });
+  b.addEventListener('click',function(){ menu.classList.remove('open'); btn.setAttribute('aria-expanded','false'); generatePdf(b.dataset.rpt); });
 });
+
+
+var statusEl=document.createElement('div'); statusEl.id='pdfstatus'; statusEl.setAttribute('role','status');
+document.body.appendChild(statusEl);
+function showStatus(html){ statusEl.innerHTML=html; statusEl.classList.add('open'); }
+function hideStatus(){ statusEl.classList.remove('open'); statusEl.innerHTML=''; }
+function statusActions(version,extra){
+  return '<div class="pdf-actions">'+(extra||'')
+    +'<button type="button" id="pdf-print-fallback">Print instead</button>'
+    +'<button type="button" id="pdf-status-close">Close</button></div>';
+}
+function wireStatus(version){
+  var c=document.getElementById('pdf-status-close'); if(c) c.addEventListener('click',hideStatus);
+  var f=document.getElementById('pdf-print-fallback'); if(f) f.addEventListener('click',function(){ hideStatus(); printReport(version); });
+}
+var libCache={};
+function loadScript(src){
+  if(libCache[src]) return libCache[src];
+  libCache[src]=new Promise(function(resolve,reject){
+    var sc=document.createElement('script'); sc.src=src;
+    sc.onload=function(){resolve();}; sc.onerror=function(){delete libCache[src];reject(new Error('Could not load '+src));};
+    document.head.appendChild(sc);
+  });
+  return libCache[src];
+}
+function tick(){ return new Promise(function(r){ setTimeout(r,40); }); }
+
+async function generatePdf(version){
+  var label=version==='client'?'Client':'Adviser';
+  showStatus('<b>Preparing '+label+' report…</b><br>Building the PDF from the data currently loaded. This can take a few seconds — please keep this tab open.');
+  await tick();
+  var report=null;
+  try{
+    if(!window.html2canvas) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+    if(!window.jspdf) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    if(!window.html2canvas || !window.jspdf) throw new Error('PDF libraries unavailable');
+    var built=buildReportEl(version); report=built.el;
+    report.classList.add('pdf-live');
+    document.body.appendChild(report);
+    await tick();
+    var chunks=Array.prototype.slice.call(report.children);
+    var pageW=182, pageH=263; /* A4 usable mm (14mm sides, 16/18mm top/bottom) */
+    var pages=[];
+    for(var i=0;i<chunks.length;i++){
+      showStatus('<b>Preparing '+label+' report…</b><br>Rendering section '+(i+1)+' of '+chunks.length+'. Please keep this tab open.');
+      await tick();
+      var chunk=chunks[i];
+      var chunkRect=chunk.getBoundingClientRect();
+      var breaks=[];
+      chunk.querySelectorAll('.panel,.leg-card,.ind-card,.fin-card,.rev-card,.leg-head,.rpt-contents,tr,h1,h2').forEach(function(n){
+        var b=n.getBoundingClientRect().bottom-chunkRect.top;
+        if(b>60) breaks.push(b);
+      });
+      breaks.sort(function(a,b){return a-b;});
+      var canvas=await window.html2canvas(chunk,{scale:1.8,backgroundColor:'#ffffff',useCORS:true,logging:false,windowWidth:760});
+      var cssH=chunkRect.height, cssW=chunkRect.width;
+      var pageCssH=cssW*pageH/pageW;
+      var y=0;
+      while(y<cssH-4){
+        var end=Math.min(y+pageCssH,cssH);
+        if(end<cssH){
+          var best=null;
+          for(var k=0;k<breaks.length;k++){ if(breaks[k]>y+pageCssH*0.7 && breaks[k]<=end) best=breaks[k]; }
+          if(best) end=best;
+        }
+        var sy=Math.round(y/cssH*canvas.height), sh=Math.max(1,Math.round((end-y)/cssH*canvas.height));
+        var slice=document.createElement('canvas'); slice.width=canvas.width; slice.height=sh;
+        var ctx=slice.getContext('2d'); ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,slice.width,sh);
+        ctx.drawImage(canvas,0,sy,canvas.width,sh,0,0,canvas.width,sh);
+        pages.push({img:slice.toDataURL('image/jpeg',0.92),hMm:pageW*(end-y)/cssW});
+        y=end;
+      }
+      canvas.width=canvas.height=0;
+    }
+    if(!pages.length) throw new Error('Report was empty');
+    var pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
+    pages.forEach(function(pg,idx){
+      if(idx>0) pdf.addPage();
+      var h=Math.min(pg.hMm,pageH);
+      pdf.addImage(pg.img,'JPEG',14,16,pageW,h);
+      pdf.setFontSize(8); pdf.setTextColor(91,107,122);
+      pdf.text('Parrott Market & Policy Terminal — general information only, not personal advice',14,291);
+      pdf.text('Page '+(idx+1)+' of '+pages.length,196,291,{align:'right'});
+    });
+    var blob=pdf.output('blob');
+    var url=URL.createObjectURL(blob);
+    var fname=built.filename;
+    showStatus('<b>'+label+' report ready</b> ('+pages.length+' pages). If the download does not start automatically, tap Open PDF.'
+      +statusActions(version,'<a id="pdf-open" href="'+url+'" target="_blank" rel="noopener">Open PDF</a>'
+      +'<a id="pdf-download" href="'+url+'" download="'+fname+'">Download PDF</a>'));
+    wireStatus(version);
+    var dl=document.getElementById('pdf-download'); if(dl) dl.click();
+  }catch(err){
+    showStatus('<b>Could not generate the PDF on this device.</b><br>'+String(err&&err.message||err)
+      +'<br>Try Print instead, then choose “Save as PDF” in the print dialog.'
+      +statusActions(version));
+    wireStatus(version);
+  }finally{
+    if(report) report.remove();
+  }
+}
+function printReport(version){
+  var built=buildReportEl(version), r=built.el;
+  var old=document.getElementById('print-report'); if(old) old.remove();
+  document.body.appendChild(r);
+  var oldTitle=document.title;
+  document.title=built.filename.replace(/\.pdf$/,'');
+  function restore(){ document.title=oldTitle; window.removeEventListener('afterprint',restore); }
+  window.addEventListener('afterprint',restore);
+  setTimeout(function(){ window.print(); },60);
+}
 
 function cleanClone(el,version){
   if(!el) return null;
@@ -1813,7 +1932,7 @@ function cleanClone(el,version){
 function panelByTable(id){ var t=document.getElementById(id); return t?t.closest('.panel'):null; }
 function sectionEl(id){ return document.getElementById(id); }
 
-function buildReport(version){
+function buildReportEl(version){
   var now=new Date();
   var when=now.toLocaleString('en-AU',{timeZone:'Australia/Sydney',weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true});
   var iso=now.toLocaleDateString('en-CA',{timeZone:'Australia/Sydney'});
@@ -1861,15 +1980,9 @@ function buildReport(version){
   if(foot){ var fc=cleanClone(foot,version); if(fc) d.appendChild(fc); }
   r.appendChild(d);
 
-  var old=document.getElementById('print-report'); if(old) old.remove();
-  document.body.appendChild(r);
-  var oldTitle=document.title;
-  document.title='Parrott-Market-Policy-Report-'+(version==='client'?'Client':'Adviser')+'-'+iso;
-  function restore(){ document.title=oldTitle; window.removeEventListener('afterprint',restore); }
-  window.addEventListener('afterprint',restore);
-  setTimeout(function(){ window.print(); },60);
+  return {el:r,filename:'Parrott-Market-Policy-Report-'+(version==='client'?'Client':'Adviser')+'-'+iso+'.pdf'};
 }
-window.buildTerminalReport=buildReport;
+window.buildTerminalReport=function(version){ generatePdf(version); };
 })();
 </script>
 </body>
