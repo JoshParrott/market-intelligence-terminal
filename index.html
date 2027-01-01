@@ -187,12 +187,23 @@ body.legview main{display:none}
 .parl-big{font-size:26px;font-weight:700;color:var(--amber2);margin:2px 0}
 .parl-card p{color:var(--text);margin:4px 0}
 .parl-card .why{color:var(--dim)}
-.seatbar{display:flex;height:26px;border:1px solid var(--line2);margin:8px 0 2px;overflow:hidden;position:relative}
-.seatbar i{display:block;height:100%;min-width:0}
-.seatbar .majline{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--white);box-shadow:0 0 0 1px #000}
+.parl-chart{display:block;width:100%;height:auto;margin:2px auto 0;color:var(--white)}
+.parl-chart .seat{cursor:pointer;transition:opacity .15s}
+.parl-chart.dim .seat{opacity:.15}
+.parl-chart.dim .seat.hl{opacity:1}
+.parl-chart .maj-under{stroke:var(--panel);stroke-width:7;stroke-linecap:round}
+.parl-chart .maj-line{stroke:currentColor;stroke-width:3;stroke-dasharray:7 5;stroke-linecap:round}
+.parl-chart .maj-label{fill:currentColor;font-size:21px;font-weight:700;paint-order:stroke;stroke:var(--panel);stroke-width:5px}
+.parl-chart .centre-big{fill:currentColor;font-size:46px;font-weight:700}
+.parl-chart .centre-sub{fill:#8a8a8a;font-size:22px}
+.parl-tip{text-align:center;color:var(--amber2);font-size:12px;min-height:17px;margin:2px 0 0}
+body.client .parl-tip{font-size:15px}
 .parl-legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--dim);margin:6px 0}
 .parl-legend b{color:var(--text)}
-.parl-legend .sw{display:inline-block;width:10px;height:10px;margin-right:4px;vertical-align:-1px}
+.parl-legend .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.parl-leg{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:3px 2px;text-align:left}
+.parl-leg.on{background:var(--panel2);outline:1px solid var(--line2)}
+body.client .parl-legend{font-size:14px}
 .parl-paths{margin:6px 0 6px 16px;color:var(--dim)}
 .parl-paths li{margin:3px 0}
 .parl-paths b{color:var(--amber2)}
@@ -5701,38 +5712,116 @@ window.__pdfGenerate=function(scope){ generatePdf(curMode(),scope); };
 (function(){
 "use strict";
 var HOUSE={total:150,majority:76,parties:[
- ["Labor (government)",94,"#e03131"],["Liberal",27,"#1c4f9c"],["Nationals",14,"#1a7a4a"],
- ["Independent",8,"#9aa5b1"],["One Nation",2,"#f08c00"],["Community Strong",2,"#2b8a8f"],
- ["Greens",1,"#3d9970"],["Katter's Australian",1,"#8a5a2b"],["Centre Alliance",1,"#7a4fd0"]]};
+ ["Labor (government)",94,"#e03131","gov"],["Liberal",27,"#1c4f9c","opp"],["Nationals",14,"#1a7a4a","opp"],
+ ["Independent",8,"#9aa5b1","cross"],["One Nation",2,"#f08c00","cross"],["Community Strong",2,"#2b8a8f","cross"],
+ ["Greens",1,"#3d9970","cross"],["Katter's Australian",1,"#8a5a2b","cross"],["Centre Alliance",1,"#7a4fd0","cross"]]};
 var SENATE={total:76,majority:39,parties:[
- ["Labor (government)",30,"#e03131"],["Liberal",22,"#1c4f9c"],["Greens",10,"#3d9970"],
- ["One Nation",5,"#f08c00"],["Nationals",4,"#1a7a4a"],["Lambie Network",1,"#d6336c"],
- ["United Australia",1,"#c9a227"],["Australia's Voice",1,"#5b3ea8"],["Independent",2,"#9aa5b1"]]};
+ ["Labor (government)",30,"#e03131","gov"],["Liberal",22,"#1c4f9c","opp"],["Greens",10,"#3d9970","cross"],
+ ["One Nation",5,"#f08c00","cross"],["Nationals",4,"#1a7a4a","opp"],["Lambie Network",1,"#d6336c","cross"],
+ ["United Australia",1,"#c9a227","cross"],["Australia's Voice",1,"#5b3ea8","cross"],["Independent",2,"#9aa5b1","cross"]]};
 function sum(a){return a.reduce(function(t,p){return t+p[1];},0);}
-function bar(h){
-  var seg=h.parties.map(function(p){
-    return '<i style="width:'+(p[1]/h.total*100)+'%;background:'+p[2]+'" title="'+p[0]+' '+p[1]+'"></i>';
-  }).join("");
-  var maj=(h.majority-0.5)/h.total*100;
-  return '<div class="seatbar" role="img" aria-label="Seat share by party">'+seg+
-    '<span class="majline" style="left:'+maj+'%" title="Majority: '+h.majority+'"></span></div>'+
-    '<div class="parl-legend">'+h.parties.map(function(p){
-      return '<span><span class="sw" style="background:'+p[2]+'"></span>'+p[0]+' <b>'+p[1]+'</b></span>';
+function escA(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
+/* Display order: government left, crossbench centre (largest first), opposition right. */
+function orderedParties(h){
+  var gov=h.parties.filter(function(p){return p[3]==="gov";});
+  var cross=h.parties.filter(function(p){return p[3]==="cross";})
+    .sort(function(a,b){return b[1]-a[1];});
+  var opp=h.parties.filter(function(p){return p[3]==="opp";});
+  return gov.concat(cross,opp);
+}
+/* Semicircular parliament chart: one dot per real seat, rendered from h.parties. */
+function chartBlock(h,key,label){
+  var rows=h.total>100?7:5, dr=34, dotR=13;
+  var avgR=h.total*dr/(Math.PI*rows), inner=avgR-(rows-1)/2*dr, outer=avgR+(rows-1)/2*dr;
+  var cx=350, cy=outer+46, height=Math.round(cy+12);
+  var radii=[],i;
+  for(i=0;i<rows;i++)radii.push(inner+i*dr);
+  var sumR=radii.reduce(function(t,r){return t+r;},0);
+  /* seats per row proportional to arc length, largest-remainder rounding */
+  var raw=radii.map(function(r){return h.total*r/sumR;});
+  var counts=raw.map(function(v){return Math.floor(v);});
+  var left=h.total-counts.reduce(function(t,v){return t+v;},0);
+  raw.map(function(v,idx){return [v-Math.floor(v),idx];})
+     .sort(function(a,b){return b[0]-a[0];})
+     .slice(0,left).forEach(function(x){counts[x[1]]++;});
+  var pos=[];
+  radii.forEach(function(r,row){
+    var n=counts[row];
+    for(var j=0;j<n;j++){
+      var ang=Math.PI-(j+0.5)*Math.PI/n;
+      pos.push({ang:ang,x:cx+r*Math.cos(ang),y:cy-r*Math.sin(ang)});
+    }
+  });
+  pos.sort(function(a,b){return b.ang-a.ang;});
+  var parties=orderedParties(h), dots="", idx=0;
+  parties.forEach(function(p){
+    for(var k=0;k<p[1];k++){
+      var q=pos[idx++];
+      dots+='<circle class="seat" data-party="'+escA(p[0])+'" cx="'+q.x.toFixed(1)+'" cy="'+q.y.toFixed(1)+
+        '" r="'+dotR+'" fill="'+p[2]+'" stroke="rgba(0,0,0,0.35)" stroke-width="1.5"><title>'+
+        escA(p[0])+" — "+p[1]+" seats</title></circle>";
+    }
+  });
+  var majAng=Math.PI*(1-(h.majority-0.5)/h.total);
+  var mx1=cx+(inner-24)*Math.cos(majAng), my1=cy-(inner-24)*Math.sin(majAng);
+  var mx2=cx+(outer+18)*Math.cos(majAng), my2=cy-(outer+18)*Math.sin(majAng);
+  var lx=cx+(outer+34)*Math.cos(majAng), ly=cy-(outer+34)*Math.sin(majAng);
+  var svg='<svg class="parl-chart" viewBox="0 0 700 '+height+'" role="img" aria-label="'+
+    escA(label)+': '+h.total+' seats, majority '+h.majority+'. '+
+    escA(parties.map(function(p){return p[0]+" "+p[1];}).join(", "))+'">'+
+    '<line class="maj-under" x1="'+mx1.toFixed(1)+'" y1="'+my1.toFixed(1)+'" x2="'+mx2.toFixed(1)+'" y2="'+my2.toFixed(1)+'"/>'+
+    dots+
+    '<line class="maj-line" x1="'+mx1.toFixed(1)+'" y1="'+my1.toFixed(1)+'" x2="'+mx2.toFixed(1)+'" y2="'+my2.toFixed(1)+'"><title>Majority: '+h.majority+' seats</title></line>'+
+    '<text class="maj-label" x="'+lx.toFixed(1)+'" y="'+(ly+7).toFixed(1)+'" text-anchor="middle">majority '+h.majority+'</text>'+
+    '<text class="centre-big" x="'+cx+'" y="'+(cy-34)+'" text-anchor="middle">'+h.total+' seats</text>'+
+    '<text class="centre-sub" x="'+cx+'" y="'+(cy-6)+'" text-anchor="middle">every dot is one seat</text>'+
+    '</svg>';
+  var legend='<div class="parl-legend">'+parties.map(function(p){
+      return '<button type="button" class="parl-leg" data-party="'+escA(p[0])+'"><span class="sw" style="background:'+p[2]+'"></span>'+escA(p[0])+' <b>'+p[1]+'</b></button>';
     }).join("")+'</div>';
+  return svg+'<div class="parl-tip" id="parl-tip-'+key+'">Tap a seat or party to highlight it</div>'+legend;
+}
+function wireChart(card,h,key){
+  if(!card)return;
+  var tip=card.querySelector("#parl-tip-"+key), pinned=null;
+  var byName={}; h.parties.forEach(function(p){byName[p[0]]=p;});
+  function setHl(name){
+    var svg=card.querySelector(".parl-chart");
+    if(svg)svg.classList.toggle("dim",!!name);
+    card.querySelectorAll(".seat").forEach(function(d){
+      d.classList.toggle("hl",!!name&&d.getAttribute("data-party")===name);});
+    card.querySelectorAll(".parl-leg").forEach(function(b){
+      b.classList.toggle("on",!!name&&b.getAttribute("data-party")===name);});
+    if(tip)tip.textContent=name&&byName[name]
+      ? name+" — "+byName[name][1]+" seats ("+(byName[name][1]/h.total*100).toFixed(1)+"%)"
+      : "Tap a seat or party to highlight it";
+  }
+  function partyOf(e){var t=e.target.closest?e.target.closest("[data-party]"):null;
+    return t?t.getAttribute("data-party"):null;}
+  card.addEventListener("mouseover",function(e){var n=partyOf(e); if(n&&!pinned)setHl(n);});
+  card.addEventListener("click",function(e){
+    var n=partyOf(e);
+    pinned=(n&&n!==pinned)?n:null;
+    setHl(pinned);
+  });
+  card.addEventListener("mouseleave",function(){if(!pinned)setHl(null);});
+  document.addEventListener("click",function(e){
+    if(pinned&&!card.contains(e.target)){pinned=null;setHl(null);}
+  });
 }
 var houseEl=document.getElementById("parl-house"), senEl=document.getElementById("parl-senate");
 if(houseEl){
   houseEl.innerHTML="<h3>House of Representatives — lower house (150 seats)</h3>"+
-   '<div class="parl-big">Labor 94 · majority needs 76</div>'+bar(HOUSE)+
+   '<div class="parl-big">Labor 94 · majority needs 76</div>'+chartBlock(HOUSE,"house","House of Representatives")+
    "<p><b>Government (Labor): 94</b> · Opposition (Coalition — Liberal 27 + Nationals 14): 41 · Crossbench: 15.</p>"+
-   "<p class=\"why\"><b>What it takes to pass a bill here:</b> 76 votes (half of 150, plus one; the white line). Labor holds 94 — <b>18 seats above</b> the majority line — so the government can pass bills through the House on its own numbers, even with absences. The contest that matters is the Senate.</p>"+
+   "<p class=\"why\"><b>What it takes to pass a bill here:</b> 76 votes (half of 150, plus one; the dashed line on the chart). Labor holds 94 — <b>18 seats above</b> the majority line — so the government can pass bills through the House on its own numbers, even with absences. The contest that matters is the Senate.</p>"+
    "<p class=\"why\">Changes since the 3 May 2025 election (Labor 94, Coalition 43, crossbench 13): Barnaby Joyce left the Nationals for One Nation (Dec 2025); One Nation won the Farrer by-election (9 May 2026); Allegra Spender and Zali Steggall formed Community Strong (2). No vacancies at 1 Jan 2027.</p>";
 }
 if(senEl){
   senEl.innerHTML="<h3>Senate — upper house (76 seats)</h3>"+
-   '<div class="parl-big">Labor 30 · majority needs 39</div>'+bar(SENATE)+
+   '<div class="parl-big">Labor 30 · majority needs 39</div>'+chartBlock(SENATE,"senate","Senate")+
    "<p><b>Government (Labor): 30</b> · Opposition (Coalition — Liberal 22 + Nationals 4): 26 · Crossbench: 20 (Greens 10, One Nation 5, Lambie Network 1, United Australia 1, Australia's Voice 1, Independents 2).</p>"+
-   "<p class=\"why\"><b>What it takes to pass a bill here:</b> 39 votes (half of 76, plus one; the white line). Labor has 30, so it needs <b>9 extra votes</b> from outside its own ranks. No party has held a Senate majority since 2007. The realistic paths:</p>"+
+   "<p class=\"why\"><b>What it takes to pass a bill here:</b> 39 votes (half of 76, plus one; the dashed line on the chart). Labor has 30, so it needs <b>9 extra votes</b> from outside its own ranks. No party has held a Senate majority since 2007. The realistic paths:</p>"+
    '<ul class="parl-paths">'+
    "<li><b>Labor + Greens:</b> 30 + 10 = <b>40</b> ✓ (the usual path for progressive bills)</li>"+
    "<li><b>Labor + Coalition:</b> 30 + 26 = <b>56</b> ✓ (bipartisan bills)</li>"+
@@ -5740,6 +5829,8 @@ if(senEl){
    "</ul>"+
    "<p class=\"why\">Changes since the election: Dorinda Cox moved Greens → Labor (Jun 2025), Tammy Tyrrell joined Labor (14 May 2026), Leah Blyth moved Liberal → One Nation (26 Nov 2026). No vacancies at 1 Jan 2027.</p>";
 }
+wireChart(houseEl,HOUSE,"house");
+wireChart(senEl,SENATE,"senate");
 /* Election calendar: [sortDate, displayDate, jurisdiction/election, basis, sourceURL] */
 var ELECTIONS=[
  ["2027-03-13","Sat 13 Mar 2027","New South Wales — state election","Fixed 4-year term (usually 4th Saturday in March; brought forward 2 weeks to avoid Easter)","https://elections.nsw.gov.au/elections/state-elections/2027-nsw-state-election"],
