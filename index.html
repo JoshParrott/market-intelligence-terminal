@@ -462,6 +462,14 @@ body.client #pdfmenu .pdf-note{color:#5b6b7a}
 #print-report footer{display:block!important;color:#33536e!important;font-size:8.5pt;border:0;padding:0}
 #print-report .dim,#print-report [style*="var(--dim)"]{color:#5b6b7a!important}
 #print-report .rpt-sec{margin-bottom:18px}
+#print-report .mod-headline{font-size:34pt;color:#14508c!important}
+#print-report .mod-bar{border:1px solid #b9c6d4;height:12pt;position:relative;margin:6pt 0}
+#print-report .mod-bar i{position:absolute;left:0;top:0;bottom:0;background:#177245!important}
+#print-report .mod-probs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8pt;margin:8pt 0}
+#print-report .mod-prob{border:1px solid #cfdce8;border-radius:6pt;padding:8pt;text-align:center}
+#print-report .mod-prob b{font-size:18pt;display:block}
+#print-report .mod-table{width:100%;border-collapse:collapse}
+#print-report img.rpt-chart{height:auto}
 </style>
 </head>
 <body>
@@ -472,6 +480,7 @@ body.client #pdfmenu .pdf-note{color:#5b6b7a}
   <button class="sidebtn" data-view="macro" title="Macroeconomics">◈<span> Macro</span></button>
   <button class="sidebtn" data-view="financial-markets" title="Financial Markets">▲<span> Financial Markets</span></button>
   <button class="sidebtn" data-view="12-month-review" title="12 Month Review">↺<span> 12 Month Review</span></button>
+  <button class="sidebtn" data-view="modelling" title="Modelling">ƒ<span> Modelling</span></button>
   <button class="sidebtn" data-view="watchlist" title="Watchlist">★<span> Watchlist</span></button>
   <button class="sidebtn" data-view="news" title="News">☰<span> News</span></button>
   <div class="side-foot">Delayed data.<br>Not financial advice.<br>Legislation stages &amp; key rates auto-update via API; summaries checked 1 Jan 2027.<br>Adviser/Client switch: top right of each tab (or add ?client=1)</div>
@@ -781,6 +790,281 @@ body.client #pdfmenu .pdf-note{color:#5b6b7a}
 </div>
 <p class="src-label">Sources: ABS CPI/Labour Force/National Accounts/WPI, RBA, APH Bills, Federal Register of Legislation, central bank decisions — as linked on the Macro and Legislation tabs. Timeline and commentary refresh with the weekly Monday job; portfolio returns refresh live from Yahoo Finance where the feed loads.</p></div>
 </section>
+<!--MODELLING-->
+<style>
+#modelling{display:none;max-width:1900px;margin:0 auto;padding:6px}
+#modelling.open{display:block}
+body.modview main{display:none}
+body.modview header .mode-switch{display:none}
+.mod-grid{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:6px;align-items:start}
+@media(max-width:900px){.mod-grid{grid-template-columns:1fr}}
+.mod-card{background:var(--panel);border:1px solid var(--line);padding:12px 14px;margin-bottom:6px}
+.mod-card h2{color:var(--amber);letter-spacing:2px;font-size:13px;margin-bottom:8px}
+body.client .mod-card{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(16,42,67,.07);padding:18px 20px}
+body.client .mod-card h2{color:#102a43;letter-spacing:0;font-size:20px;text-transform:none}
+.mod-field{margin:10px 0}
+.mod-field label{display:block;color:var(--dim);font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px}
+body.client .mod-field label{font-size:14px;letter-spacing:0;text-transform:none;color:#33536e}
+.mod-field input,.mod-field select{width:100%;box-sizing:border-box;background:#000;color:var(--amber2);border:1px solid var(--line2);padding:10px;font-size:16px;font-family:inherit}
+body.client .mod-field input,body.client .mod-field select{background:#fff;color:#102a43;border-color:#b9c6d4;border-radius:8px}
+.mod-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mod-help{color:var(--dim);font-size:11px;margin-top:3px;line-height:1.5}
+body.client .mod-help{font-size:13px}
+#mod-run{width:100%;min-height:52px;background:var(--amber);color:#000;border:0;font-weight:700;font-size:15px;letter-spacing:1px;cursor:pointer;margin-top:12px;font-family:inherit}
+body.client #mod-run{background:#14508c;color:#fff;border-radius:10px;letter-spacing:0}
+.mod-headline{font-size:44px;font-weight:700;line-height:1.1;color:var(--amber2)}
+body.client .mod-headline{color:#14508c;font-size:52px}
+.mod-bar{height:14px;background:#1a1405;position:relative;margin:8px 0 4px;border:1px solid var(--line2)}
+body.client .mod-bar{background:#e8eef4;border-color:#cfdce8;border-radius:7px;overflow:hidden}
+.mod-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--green)}
+body.client .mod-bar i{background:#177245}
+.mod-probs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:10px 0}
+.mod-prob{border:1px solid var(--line);padding:10px;text-align:center;background:var(--panel2,#0d0a02)}
+body.client .mod-prob{background:#eef2f6;border-radius:10px}
+.mod-prob b{font-size:26px;display:block;color:var(--white)}
+body.client .mod-prob b{color:#102a43}
+.mod-prob span{color:var(--dim);font-size:11px}
+body.client .mod-prob span{font-size:13px}
+#modelling-chart{width:100%;height:320px;display:block}
+.mod-table{width:100%;border-collapse:collapse;font-size:12px}
+.mod-table td,.mod-table th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;color:var(--text)}
+.mod-table th{color:var(--amber);letter-spacing:1px;text-transform:uppercase;font-size:10px}
+body.client .mod-table{font-size:15px}
+body.client .mod-table th{color:#102a43;letter-spacing:0;text-transform:none;font-size:14px}
+.mod-warn{border:1.5px solid var(--orange);padding:12px 14px;margin-bottom:6px;color:var(--text);background:var(--panel)}
+body.client .mod-warn{background:#fdf3e0;border-color:#e3b959;border-radius:14px;color:#22303d}
+</style>
+<section id="modelling" aria-label="Modelling">
+<div class="leg-head"><div class="mode-switch" role="group" aria-label="View mode: Adviser or Client"><button type="button" data-mode="adviser" class="on" aria-pressed="true">Adviser</button><button type="button" data-mode="client" aria-pressed="false">Client</button></div>
+<h1>ƒ MODELLING — WILL THE MONEY LAST?</h1>
+<p><span class="lbl-adv">Monte Carlo retirement longevity simulation for a couple: one joint pool of investment assets, both partners' ages, life expectancy averaged from ABS life tables. Inputs stay in this browser only — nothing is saved or sent anywhere.</span><span class="lbl-cli">A “what if” tool for couples: we run your savings through 1,000 possible futures — good markets and bad — and count how often the money lasts. Nothing you type here is saved or sent anywhere.</span></p>
+<p class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> Life expectancy: ABS Life tables 2022–2024 (released 11 Nov 2025), checked 1 Jan 2027 · <span class="kind illus">◆ ILLUSTRATIVE</span> simulation — results depend entirely on the assumptions entered.</span><span class="lbl-cli"><span class="kind snap">Checked 1 Jan 2027</span> · Life expectancy from the Australian Bureau of Statistics (2022–2024 tables) · <span class="kind illus">Illustrative</span> — a model, not a promise.</span></p>
+</div>
+<div class="mod-warn"><b>Important:</b> <span class="lbl-adv">Modelling tool only — general information, not personal advice and not a guarantee. Small changes to return, volatility or withdrawal assumptions can move the result a lot. Excludes tax, Centrelink Age Pension, aged-care costs, home equity, inheritances and changes in spending over time unless you allow for them in the inputs.</span><span class="lbl-cli">This is a guide, not a guarantee and not personal advice. It doesn't include tax, the Age Pension or aged-care costs. Your adviser can talk through what it means for you.</span></div>
+<div class="mod-grid">
+<div class="mod-card">
+<h2>INPUTS</h2>
+<div class="mod-field"><label for="mod-balance">Joint total investment assets ($)</label><input id="mod-balance" type="number" inputmode="decimal" min="0" step="1000" value="800000"></div>
+<div class="mod-row">
+<div class="mod-field"><label for="mod-withdrawal">Annual withdrawal ($/yr)</label><input id="mod-withdrawal" type="number" inputmode="decimal" min="0" step="500" value="40000"></div>
+<div class="mod-field"><label for="mod-rate">Withdrawal rate (% of balance)</label><input id="mod-rate" type="number" inputmode="decimal" min="0" step="0.1" value="5.0"></div>
+</div>
+<p class="mod-help">Withdrawal $ and % stay in sync — change either one.</p>
+<div class="mod-row">
+<div class="mod-field"><label for="mod-return">Expected return (% p.a.)</label><input id="mod-return" type="number" inputmode="decimal" step="0.1" value="6.0"></div>
+<div class="mod-field"><label for="mod-vol">Volatility (% p.a.)</label><input id="mod-vol" type="number" inputmode="decimal" min="0" step="0.5" value="10"></div>
+</div>
+<p class="mod-help"><span class="lbl-adv">Volatility = standard deviation of annual returns. ~10% is typical of a balanced portfolio; growth-heavy ~13–15%, conservative ~5–7%. Higher volatility lowers success odds at the same average return (sequence risk).</span><span class="lbl-cli">Volatility means how bumpy the ride is. About 10% suits a balanced portfolio; higher means bigger ups and downs.</span></p>
+<div class="mod-row">
+<div class="mod-field"><label for="mod-inflation">Withdrawal indexation (% p.a.)</label><input id="mod-inflation" type="number" inputmode="decimal" step="0.1" value="2.5"><p class="mod-help">Withdrawals rise by this each year (inflation).</p></div>
+<div class="mod-field"><label for="mod-fees">Fees (% p.a. of balance)</label><input id="mod-fees" type="number" inputmode="decimal" min="0" step="0.05" value="0"></div>
+</div>
+<div class="mod-row">
+<div class="mod-field"><label for="mod-age-m">Male current age</label><input id="mod-age-m" type="number" inputmode="numeric" min="18" max="105" step="1" value="67"></div>
+<div class="mod-field"><label for="mod-age-f">Female current age</label><input id="mod-age-f" type="number" inputmode="numeric" min="18" max="105" step="1" value="65"></div>
+</div>
+<p class="mod-help">Leave one age blank for a single person.</p>
+<div class="mod-field"><label for="mod-sims">Simulations</label>
+<select id="mod-sims"><option value="500">500</option><option value="1000" selected>1,000</option><option value="2000">2,000</option><option value="5000">5,000</option><option value="10000">10,000</option></select></div>
+<button id="mod-run" type="button">▶ RUN SIMULATION</button>
+<p class="mod-help">Results also update automatically when you change an input.</p>
+<div id="mod-life" style="margin-top:12px"></div>
+</div>
+<div>
+<div class="mod-card" id="modelling-results">
+<h2>RESULTS</h2>
+<div id="mod-output"><p class="mod-help">Press Run simulation.</p></div>
+<canvas id="modelling-chart" aria-label="Fan chart of simulated balance by age"></canvas>
+<p class="src-label"><span class="lbl-adv"><span class="kind illus">◆ ILLUSTRATIVE</span> Monte Carlo simulation run in your browser just now · assumptions as entered · life expectancy ABS 2022–2024 snapshot checked 1 Jan 2027.</span><span class="lbl-cli"><span class="kind illus">Illustrative</span> · Worked out just now from the figures entered · Life expectancy: ABS 2022–2024, checked 1 Jan 2027.</span></p>
+</div>
+<div class="mod-card adviser-only">
+<h2>METHODOLOGY &amp; ASSUMPTIONS</h2>
+<div id="mod-method"></div>
+<p class="mod-help">Annual steps. Each year: withdrawal taken at the start of the year (indexed annually), then a lognormal investment return is applied to the remainder — gross return exp(μ + σZ), μ = ln(1+r) − σ²/2, so the expected gross return equals the entered return assumption — then fees are deducted as a % of the balance. A simulation “runs out” in the first year the balance cannot meet the full withdrawal. Success to a given age = withdrawal still fully funded at that horizon. Percentiles are across simulations at each year-end (depleted simulations stay at $0).</p>
+<p class="mod-help">Life expectancy: ABS period life tables 2022–2024 (released 11 Nov 2025; checked 1 Jan 2027), remaining years at published anchor ages (30/40/50/60/65/70/80: males 51.9/42.4/33.1/24.2/20.1/16.2/9.2; females 55.7/45.9/36.4/27.2/22.7/18.4/10.6), linearly interpolated between anchors — so treat the second decimal as indicative only. Period tables assume today's death rates never improve; cohort life expectancy with future mortality improvements would be longer.</p>
+<p class="mod-help"><b>Averaging note:</b> the headline horizon averages the two life expectancies, as requested for a simple couple view. That understates last-survivor longevity — in reality one partner often lives well past the average, so also weigh the age 90/95/100 probabilities before recommending a withdrawal rate.</p>
+<p class="mod-help">Exclusions: tax, Centrelink/Age Pension and deeming, super drawdown minimums, aged care, home/downsize proceeds, inheritances, part-time work, spending changes with age, and return autocorrelation/regimes. Returns are independent year to year.</p>
+<p class="src">Source: <a href="https://www.abs.gov.au/statistics/people/population/life-expectancy/2022-2024/print" target="_blank" rel="noopener">ABS Life expectancy, 2022–2024</a></p>
+</div>
+</div>
+</div>
+</section>
+<script>
+/* ===== Modelling: Monte Carlo retirement longevity (couple, joint assets) ===== */
+(function(){
+"use strict";
+var LE={m:[[0,81.1],[30,51.9],[40,42.4],[50,33.1],[60,24.2],[65,20.1],[70,16.2],[80,9.2],[85,6.7],[90,4.4],[95,3.0],[100,2.1],[105,1.5]],
+        f:[[0,85.1],[30,55.7],[40,45.9],[50,36.4],[60,27.2],[65,22.7],[70,18.4],[80,10.6],[85,7.9],[90,5.3],[95,3.5],[100,2.4],[105,1.7]]};
+function remaining(sex,age){
+  var t=LE[sex]; if(age<=t[0][0])return t[0][1];
+  for(var i=1;i<t.length;i++){ if(age<=t[i][0]){ var a=t[i-1],b=t[i]; return a[1]+(b[1]-a[1])*(age-a[0])/(b[0]-a[0]); } }
+  return t[t.length-1][1];
+}
+function $(id){return document.getElementById(id);}
+function num(id){var v=parseFloat($(id).value);return isFinite(v)?v:NaN;}
+function money(x){return '$'+Math.round(x).toLocaleString('en-AU');}
+function pct(x){return Math.round(x*100)+'%';}
+var spare=null;
+function gauss(){ if(spare!==null){var v=spare;spare=null;return v;}
+  var u=0,v=0; while(u===0)u=Math.random(); v=Math.random();
+  var r=Math.sqrt(-2*Math.log(u)),t=2*Math.PI*v; spare=r*Math.sin(t); return r*Math.cos(t); }
+function ages(){
+  var m=num('mod-age-m'),f=num('mod-age-f'),out=[];
+  if(isFinite(m)&&m>=18&&m<=105)out.push({sex:'m',age:m,rem:remaining('m',m),le:m+remaining('m',m)});
+  if(isFinite(f)&&f>=18&&f<=105)out.push({sex:'f',age:f,rem:remaining('f',f),le:f+remaining('f',f)});
+  return out;
+}
+function lifeHtml(){
+  var a=ages(); if(!a.length)return '<p class="mod-help">Enter at least one age.</p>';
+  var avgAge=a.reduce(function(s,x){return s+x.age;},0)/a.length;
+  var avgLe=a.reduce(function(s,x){return s+x.le;},0)/a.length;
+  var rows=a.map(function(x){return '<tr><td>'+(x.sex==='m'?'Male':'Female')+', age '+x.age+'</td><td>+'+x.rem.toFixed(1)+' yrs → age '+x.le.toFixed(1)+'</td></tr>';}).join('');
+  return '<h2 style="color:var(--amber);letter-spacing:2px;font-size:13px">LIFE EXPECTANCY (ABS 2022–2024)</h2>'
+    +'<table class="mod-table">'+rows
+    +'<tr><th>'+(a.length>1?'Couple average':'Planning horizon')+'</th><th>age '+avgLe.toFixed(1)+' ('+(avgLe-avgAge).toFixed(1)+' years)</th></tr></table>'
+    +'<p class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> ABS Life tables 2022–2024 · checked 1 Jan 2027 · interpolated between published anchor ages.</span><span class="lbl-cli"><span class="kind snap">Checked 1 Jan 2027</span> · Source: ABS life tables 2022–2024. Half of people live longer than this average.</span></p>';
+}
+function simulate(inp){
+  var years=Math.max(1,Math.min(75,Math.ceil(105-inp.avgAge)));
+  var mu=Math.log(1+inp.ret)-0.5*inp.vol*inp.vol;
+  var balances=[]; for(var y=0;y<=years;y++)balances.push(new Float64Array(inp.sims));
+  var depleted=new Float64Array(inp.sims).fill(Infinity);
+  for(var s=0;s<inp.sims;s++){
+    var bal=inp.balance, wd=inp.withdrawal;
+    balances[0][s]=bal;
+    for(var t=1;t<=years;t++){
+      if(bal<wd){ depleted[s]=t; bal=0; }
+      else{
+        bal-=wd;
+        bal*=Math.exp(mu+inp.vol*gauss());
+        bal*= (1-inp.fees);
+        if(bal<0)bal=0;
+      }
+      balances[t][s]=bal;
+      wd*= (1+inp.inflation);
+      if(depleted[s]!==Infinity){ for(var u=t+1;u<=years;u++)balances[u][s]=0; break; }
+    }
+  }
+  function probLast(horizonYears){
+    var h=Math.round(horizonYears), ok=0;
+    for(var s=0;s<inp.sims;s++) if(depleted[s]>h)ok++;
+    return ok/inp.sims;
+  }
+  function percentile(t,q){
+    var arr=Array.prototype.slice.call(balances[t]).sort(function(a,b){return a-b;});
+    return arr[Math.min(arr.length-1,Math.floor(q*arr.length))];
+  }
+  var fan=[]; for(var t2=0;t2<=years;t2++)fan.push({age:inp.avgAge+t2,p10:percentile(t2,.10),p25:percentile(t2,.25),p50:percentile(t2,.50),p75:percentile(t2,.75),p90:percentile(t2,.90)});
+  var depAges=Array.prototype.slice.call(depleted).filter(function(x){return isFinite(x);}).map(function(x){return inp.avgAge+x;}).sort(function(a,b){return a-b;});
+  return {years:years,fan:fan,probLast:probLast,
+    medianDepletionAge:depAges.length>inp.sims/2?depAges[Math.floor(depAges.length/2)]:null,
+    neverDepleted:1-depAges.length/inp.sims};
+}
+function drawFan(fan,avgLe){
+  var cv=$('modelling-chart'); if(!cv)return;
+  var client=document.body.classList.contains('client');
+  var dpr=window.devicePixelRatio||1, W=cv.clientWidth||700, H=320;
+  cv.width=W*dpr; cv.height=H*dpr;
+  var ctx=cv.getContext('2d'); ctx.scale(dpr,dpr);
+  var padL=64,padR=10,padT=24,padB=44, iw=W-padL-padR, ih=H-padT-padB;
+  var maxBal=0; fan.forEach(function(f){maxBal=Math.max(maxBal,f.p90);});
+  maxBal=maxBal>0?maxBal*1.05:1;
+  var minAge=fan[0].age,maxAge=fan[fan.length-1].age;
+  function X(age){return padL+iw*(age-minAge)/(maxAge-minAge);}
+  function Y(v){return padT+ih*(1-v/maxBal);}
+  ctx.clearRect(0,0,W,H);
+  ctx.font='11px '+(client?'Helvetica,Arial,sans-serif':'monospace');
+  ctx.strokeStyle=client?'#d7dee6':'#3a2f14'; ctx.fillStyle=client?'#5b6b7a':'#a98f4e'; ctx.lineWidth=1;
+  for(var g=0;g<=4;g++){var val=maxBal*g/4,y=Y(val);ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(W-padR,y);ctx.stroke();
+    ctx.textAlign='right';ctx.fillText(val>=1e6?'$'+(val/1e6).toFixed(1)+'m':'$'+Math.round(val/1000)+'k',padL-6,y+4);}
+  ctx.textAlign='center';
+  for(var age=Math.ceil(minAge/5)*5;age<=maxAge;age+=5){ctx.fillText(''+age,X(age),H-26);}
+  ctx.fillText('Average age',padL+iw/2,H-8);
+  function band(lo,hi,fill){
+    ctx.beginPath();
+    fan.forEach(function(f,i){var x=X(f.age),y=Y(f[hi]); i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+    for(var i=fan.length-1;i>=0;i--)ctx.lineTo(X(fan[i].age),Y(fan[i][lo]));
+    ctx.closePath(); ctx.fillStyle=fill; ctx.fill();
+  }
+  band('p10','p90',client?'rgba(20,80,140,.16)':'rgba(255,176,0,.16)');
+  band('p25','p75',client?'rgba(20,80,140,.30)':'rgba(255,176,0,.32)');
+  ctx.beginPath(); fan.forEach(function(f,i){var x=X(f.age),y=Y(f.p50); i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+  ctx.strokeStyle=client?'#14508c':'#ffb000'; ctx.lineWidth=2.5; ctx.stroke();
+  if(avgLe>minAge&&avgLe<maxAge){
+    ctx.beginPath();ctx.moveTo(X(avgLe),padT);ctx.lineTo(X(avgLe),padT+ih);
+    ctx.strokeStyle=client?'#b42318':'#ff5a4e';ctx.lineWidth=1.5;ctx.setLineDash([5,4]);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=client?'#b42318':'#ff5a4e';ctx.textAlign='left';
+    ctx.fillText('Avg life exp. '+avgLe.toFixed(0),Math.min(X(avgLe)+4,W-110),padT+12);
+  }
+  ctx.fillStyle=client?'#5b6b7a':'#a98f4e';ctx.textAlign='left';
+  ctx.fillText('Balance percentiles: 10-90% (pale), 25-75% (darker), median (line)',padL,14);
+}
+var hasRun=false,lastResult=null;
+function run(){
+  var a=ages();
+  $('mod-life').innerHTML=lifeHtml();
+  if(!a.length){$('mod-output').innerHTML='<p class="mod-help">Enter at least one partner age to run.</p>';return;}
+  var avgAge=a.reduce(function(s,x){return s+x.age;},0)/a.length;
+  var avgLe=a.reduce(function(s,x){return s+x.le;},0)/a.length;
+  var inp={balance:Math.max(0,num('mod-balance')||0),withdrawal:Math.max(0,num('mod-withdrawal')||0),
+    ret:(num('mod-return')||0)/100,vol:Math.max(0,num('mod-vol')||0)/100,
+    inflation:(num('mod-inflation')||0)/100,fees:Math.max(0,num('mod-fees')||0)/100,
+    sims:parseInt($('mod-sims').value,10)||1000,avgAge:avgAge};
+  var res=simulate(inp); hasRun=true; lastResult={inp:inp,avgLe:avgLe,ages:a,res:res};
+  window.__modellingRun=true;
+  var pLe=res.probLast(avgLe-avgAge), p90=res.probLast(90-avgAge), p95=res.probLast(95-avgAge), p100=res.probLast(100-avgAge);
+  var out100=Math.round(pLe*100);
+  var depTxt=res.medianDepletionAge
+    ? 'Median depletion age '+res.medianDepletionAge.toFixed(0)+' · '+pct(res.neverDepleted)+' of simulations still had money at age 105.'
+    : 'More than half of simulations still had money at age 105 ('+pct(res.neverDepleted)+' never ran out in the model).';
+  $('mod-output').innerHTML=
+    '<div class="mod-headline">'+pct(pLe)+'</div>'
+    +'<p><span class="lbl-adv">Probability joint assets fund the full indexed withdrawal to the couple-average life expectancy (age '+avgLe.toFixed(1)+'), across '+inp.sims.toLocaleString('en-AU')+' simulations.</span>'
+    +'<span class="lbl-cli">In <b>'+out100+' out of 100</b> simulated futures, the money lasted to age '+Math.round(avgLe)+' — the couple-average life expectancy.</span></p>'
+    +'<div class="mod-bar"><i style="width:'+Math.round(pLe*100)+'%"></i></div>'
+    +'<div class="mod-probs">'
+    +'<div class="mod-prob"><b>'+pct(p90)+'</b><span>lasts to age 90</span></div>'
+    +'<div class="mod-prob"><b>'+pct(p95)+'</b><span>lasts to age 95</span></div>'
+    +'<div class="mod-prob"><b>'+pct(p100)+'</b><span>lasts to age 100</span></div>'
+    +'</div>'
+    +'<p><span class="lbl-adv">'+depTxt+'</span><span class="lbl-cli">'+(res.medianDepletionAge
+        ? 'In the middle outcome, the money ran out around age '+res.medianDepletionAge.toFixed(0)+'.'
+        : 'In most simulated futures the money was still going at age 105.')+'</span></p>'
+    +'<table class="mod-table"><tr><th>Assumption</th><th>Value</th></tr>'
+    +'<tr><td>Joint assets / withdrawal</td><td>'+money(inp.balance)+' · '+money(inp.withdrawal)+'/yr ('+(inp.balance?(inp.withdrawal/inp.balance*100).toFixed(1):'0')+'%), indexed '+(inp.inflation*100).toFixed(1)+'% p.a.</td></tr>'
+    +'<tr><td>Return / volatility / fees</td><td>'+(inp.ret*100).toFixed(1)+'% p.a. · '+(inp.vol*100).toFixed(0)+'% · '+(inp.fees*100).toFixed(2)+'% p.a.</td></tr>'
+    +'<tr><td>Ages / horizon</td><td>'+a.map(function(x){return (x.sex==='m'?'Male ':'Female ')+x.age;}).join(', ')+' · average life expectancy age '+avgLe.toFixed(1)+'</td></tr>'
+    +'<tr><td>Simulations</td><td>'+inp.sims.toLocaleString('en-AU')+' · run just now in-browser · inputs not saved</td></tr></table>';
+  $('mod-method').innerHTML='';
+  drawFan(res.fan,avgLe);
+}
+var syncing=false;
+function syncFromWithdrawal(){ if(syncing)return; syncing=true;
+  var b=num('mod-balance'),w=num('mod-withdrawal');
+  if(b>0&&isFinite(w))$('mod-rate').value=(w/b*100).toFixed(2); syncing=false; }
+function syncFromRate(){ if(syncing)return; syncing=true;
+  var b=num('mod-balance'),r=num('mod-rate');
+  if(b>0&&isFinite(r))$('mod-withdrawal').value=Math.round(b*r/100); syncing=false; }
+var debounce=null;
+function queueRun(){ clearTimeout(debounce); debounce=setTimeout(run,350); }
+['mod-balance','mod-return','mod-vol','mod-inflation','mod-fees','mod-age-m','mod-age-f','mod-sims'].forEach(function(id){
+  $(id).addEventListener('input',function(){ if(id==='mod-balance')syncFromWithdrawal(); queueRun(); });
+  $(id).addEventListener('change',queueRun);
+});
+$('mod-withdrawal').addEventListener('input',function(){syncFromWithdrawal();queueRun();});
+$('mod-rate').addEventListener('input',function(){syncFromRate();queueRun();});
+$('mod-run').addEventListener('click',run);
+window.addEventListener('resize',function(){ if(lastResult)drawFan(lastResult.res.fan,lastResult.avgLe); });
+document.addEventListener('click',function(e){
+  if(e.target.closest&&e.target.closest('.mode-switch')&&lastResult)
+    setTimeout(function(){drawFan(lastResult.res.fan,lastResult.avgLe);},60);
+});
+window.loadModelling=function(){ if(!hasRun)run(); else drawFan(lastResult.res.fan,lastResult.avgLe); };
+window.__modelling={simulate:simulate,remaining:remaining,run:run};
+$('mod-life').innerHTML=lifeHtml();
+})();
+</script>
+<!--/MODELLING-->
 <footer>
   <b>DATA &amp; LIMITS:</b> Quotes and charts from <b>CNBC</b> (delayed — ASX quotes are not real-time, and outside ASX hours the last close is shown with day change sometimes unavailable), with <b>Yahoo Finance</b> as chart fallback.
   Crypto from <b>CoinGecko</b>. News headlines from <b>ABC / BBC</b> RSS via rss2json. Iron ore is the 62% Fe CFR China futures reference and updates only on trading days.
@@ -1457,8 +1741,8 @@ init();
   var btns=document.querySelectorAll('.sidebtn');
   function show(view){
     btns.forEach(function(b){b.classList.toggle('on',b.dataset.view===view||(view==='watchlist'||view==='news')&&b.dataset.view===view);});
-    var leg=view==='legislation';var mac=view==='macro';var fin=view==='financial-markets';var rev=view==='12-month-review';
-    document.body.classList.toggle('legview',leg);document.body.classList.toggle('macroview',mac);document.body.classList.toggle('finview',fin);document.body.classList.toggle('reviewview',rev);document.getElementById('review').classList.toggle('open',rev);if(rev&&window.loadReview)window.loadReview();document.getElementById('macro').classList.toggle('open',mac);document.getElementById('finmarkets').classList.toggle('open',fin);if(fin&&window.loadFin)window.loadFin();
+    var leg=view==='legislation';var mac=view==='macro';var fin=view==='financial-markets';var rev=view==='12-month-review';var modv=view==='modelling';
+    document.body.classList.toggle('legview',leg);document.body.classList.toggle('macroview',mac);document.body.classList.toggle('finview',fin);document.body.classList.toggle('reviewview',rev);document.body.classList.toggle('modview',modv);document.getElementById('modelling').classList.toggle('open',modv);if(modv&&window.loadModelling)window.loadModelling();document.getElementById('review').classList.toggle('open',rev);if(rev&&window.loadReview)window.loadReview();document.getElementById('macro').classList.toggle('open',mac);document.getElementById('finmarkets').classList.toggle('open',fin);if(fin&&window.loadFin)window.loadFin();
     document.getElementById('legislation').classList.toggle('open',leg);
     if(view==='watchlist'||view==='news'){
       var el=document.getElementById(view+'-panel');
@@ -1467,7 +1751,7 @@ init();
     try{history.replaceState(null,'','#'+view);}catch(e){}
   }
   btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.view);});});
-  if(location.hash==='#legislation')show('legislation');if(location.hash==='#macro')show('macro');if(location.hash==='#financial-markets')show('financial-markets');if(location.hash==='#12-month-review')show('12-month-review');
+  if(location.hash==='#legislation')show('legislation');if(location.hash==='#macro')show('macro');if(location.hash==='#financial-markets')show('financial-markets');if(location.hash==='#12-month-review')show('12-month-review');if(location.hash==='#modelling')show('modelling');
   var fbtns=document.querySelectorAll('#legfilters .fbtn');
   fbtns.forEach(function(b){b.addEventListener('click',function(){
     fbtns.forEach(function(x){x.classList.toggle('on',x===b);});
@@ -1903,7 +2187,7 @@ function cleanClone(el,version){
     try{
       var img=document.createElement('img');
       img.src=oc.toDataURL('image/png');
-      img.className=(oc.id==='chart')?'rpt-chart':'rpt-spark';
+      img.className=(oc.id==='chart'||oc.id==='modelling-chart')?'rpt-chart':'rpt-spark';
       img.alt='Chart as shown on the terminal when this report was generated';
       cv.parentNode.replaceChild(img,cv);
     }catch(e){ cv.remove(); }
@@ -1939,7 +2223,7 @@ function buildReportEl(version){
   var typeLabel=version==='client'?'Client Report':'Adviser Report';
   var r=document.createElement('div');
   r.id='print-report'; r.className='rpt-'+version;
-  var contents=['Markets snapshot','Legislation','Macroeconomics','Financial markets — last 12 months','12 Month Review — balanced portfolio','News headlines','Important information &amp; disclaimers'];
+  var contents=['Markets snapshot','Legislation','Macroeconomics','Financial markets — last 12 months','12 Month Review — balanced portfolio'].concat(window.__modellingRun?['Modelling — Monte Carlo longevity']:[]).concat(['News headlines','Important information &amp; disclaimers']);
   r.innerHTML='<div class="rpt-cover"><div class="rpt-brand">Parrott Market &amp; Policy Terminal</div>'
     +'<h1>'+typeLabel+'</h1><p class="rpt-sub">Adviser &amp; Client Presentation Tool — markets, legislation, macroeconomics and the year in review</p>'
     +'<div class="rpt-meta">Generated: <b>'+when+' (Australia/Sydney)</b><br>'
@@ -1967,8 +2251,13 @@ function buildReportEl(version){
   addSection('3 · Macroeconomics',[cleanClone(sectionEl('macro'),version)]);
   addSection('4 · Financial markets — last 12 months',[cleanClone(sectionEl('finmarkets'),version)]);
   addSection('5 · 12 Month Review — balanced portfolio',[cleanClone(sectionEl('review'),version)]);
-  /* 6 News */
-  addSection('6 · News headlines',[cleanClone(panelByTable('news'),version)]);
+  var secNo=6;
+  if(window.__modellingRun){
+    addSection('6 · Modelling — Monte Carlo longevity',[cleanClone(document.getElementById('modelling-results'),version)]);
+    secNo=7;
+  }
+  /* News */
+  addSection(secNo+' · News headlines',[cleanClone(panelByTable('news'),version)]);
   /* Disclaimers */
   var d=document.createElement('div'); d.className='rpt-disclaimer';
   d.innerHTML='<h1>Important information</h1>'
