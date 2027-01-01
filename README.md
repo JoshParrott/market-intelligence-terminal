@@ -32,13 +32,15 @@ Persistent left sidebar (Watchlist tab and Markets watchlist panel removed 1 Jan
 
 Sidebar grouped Meeting / Advice areas / Markets & policy, plus a Client mode toggle. Non-Markets tabs show only their own content (no chart/indices/ticker/command line).
 
-- **Macro** (`#macro`) — Australia financial-health dial (illustrative composite, 48/100 Mixed at 1 Jan 2027, components and weights shown on the page), central bank cash rates, Australian economic indicators and upcoming data/meetings. Verified snapshot last checked 1 Jan 2027; refresh after ABS releases and central bank meetings.
+- **Macro** (`#macro`) — expandable submenu: Overview (Australia financial-health dial, illustrative 48/100 Mixed at 1 Jan 2027, cash rates, AU indicators, upcoming), World Economies (`#macro/world-economies`, like-for-like dashboard: IMF WEO Oct 2026 GDP/debt/current account/population in US$, OECD growth/CPI/jobless; Retail Sales dropped as not comparable), Currencies (live delayed CNBC), Global Yields (live delayed CNBC 2Y/10Y/30Y + AU vs US curve), Recession (`#macro/last-recession`, AU/US traffic-light dashboard + last-recession-by-country table). Snapshot checked 1 Jan 2027; refresh weekly.
+- **World Map** (Markets) — 40 countries coloured by main-index return, period toggle 1D/5D/1M/1Y/5Y/10Y (1D live delayed CNBC; longer from CNBC bars, 5Y/10Y annualised), day/night terminator shading computed in-browser. Flights layer removed 1 Jan 2027 at Josh's request — do not re-add.
+- **Financial Markets** — one card per country (S&P 500 for the US; Nasdaq-100/QQQ card removed 1 Jan 2027 at Josh's request — do not re-add).
 - **Financial Markets** (`#financial-markets`) — good/neutral/bad verdict for each major share market's last 12 months using **total return (dividends reinvested)** via index-ETF proxies (IOZ for the S&P/ASX 200, SPY, QQQ, EWU, EWJ, EWH, FEZ, INDA, MCHI, EWC, ENZL) from Yahoo Finance dividend-adjusted history, with a dated 1 Jan 2027 seed shown if the feed is unavailable. Thresholds: good > +10%, neutral −5% to +10%, bad < −5%. Overseas returns are in USD terms.
 - **Client mode** — tap "Client mode" in the sidebar or open `?client=1` (persists in localStorage). Clean light adviser-software styling with large plain-English type for screen-sharing; same data, general-information-only wording shown.
 
 ## PDF report
 
-Header **⬇ PDF REPORT** button generates a print-ready A4 report (choose “Save as PDF” in the print dialog) in an **Adviser** or **Client** version, defaulting to the current mode. It summarises all tabs — markets snapshot, legislation, macro, financial markets, 12 Month Review and news — from the data currently loaded, keeping every source/date LIVE/SNAPSHOT/ILLUSTRATIVE label, with cover, contents, page numbers and general-information disclaimers. Suggested filename: `Parrott-Market-Policy-Report-<Adviser|Client>-<date>.pdf`.
+Header **⬇ PDF REPORT** button generates a print-ready A4 report (choose “Save as PDF” in the print dialog) in an **Adviser** or **Client** version, defaulting to the current mode. It summarises all tabs — markets snapshot, legislation, macro (all sub-pages), financial markets and news — from the data currently loaded, keeping every source/date LIVE/SNAPSHOT/ILLUSTRATIVE label, with cover, contents, page numbers and general-information disclaimers. Suggested filename: `Parrott-Market-Policy-Report-<Adviser|Client>-<date>.pdf`.
 
 ## Meeting & advice tabs (added 1 Jan 2027)
 
