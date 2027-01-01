@@ -129,6 +129,18 @@ body.client .map-detail{color:#102a43;font-size:15px}
 body.client .map-detail button{background:#eef2f6;color:#14508c;border-color:#b9c6d4;border-radius:8px}
 body.client .map-movers{font-size:14px}
 @media print{#print-report #worldmap{border:1px solid #cfdce8}}
+
+/* ---------- why markets moved ---------- */
+.why-list{margin:2px 0 2px 18px;padding:0;line-height:1.65;font-size:13.5px}
+.why-list li{margin:5px 0}
+.why-cli{display:none} body.client .why-cli{display:block} body.client .why-adv{display:none}
+body.client .why-list{font-size:16.5px;line-height:1.7}
+.why-news{margin-top:8px;border-top:1px dotted var(--line);padding-top:7px;font-size:12.5px;color:var(--dim)}
+.why-news b{color:var(--amber2);letter-spacing:.5px}
+.why-news div{margin:3px 0}
+body.client .why-news{font-size:15px;color:#33536e;border-top-color:#dbe5ee}
+body.client .why-news b{color:#14508c}
+.why-sectors{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--dim);margin-top:6px}
 /* clocks */
 .clock{display:flex;justify-content:space-between;align-items:center;padding:3px 2px;border-bottom:1px dotted #241c0c}
 .clock .city{color:var(--amber2);font-weight:700;letter-spacing:1px}
@@ -707,6 +719,11 @@ body.client #pdfmenu .pdf-note{color:#5b6b7a}
   Click any row or tile to chart it. Press <kbd>/</kbd> anywhere to jump to the command line.
 </div>
 <main>
+  <section class="panel c12">
+    <h2>WHY MARKETS MOVED <span class="sub">plain-English summary from today's numbers · tap a name to chart it</span></h2>
+    <div class="body"><div id="why-moved"><span class="unavail">Loading market data…</span></div>
+    <div class="src-label" id="lbl-why"><span class="lbl-adv"><span class="kind live">● LIVE (delayed)</span> Generated in-browser from CNBC delayed quotes + ABC/BBC headlines · loading…</span><span class="lbl-cli"><span class="kind live">Updated today</span> · Written from delayed market prices and ABC/BBC headlines</span></div></div>
+  </section>
   <section class="panel c8">
     <h2>CHART <span class="sub" id="chartsub">delayed · indicative</span></h2>
     <div class="body">
@@ -2338,6 +2355,7 @@ async function fetchNews(){
       const d = await fetchJSON("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(feed), 20000);
       if(d && d.status==="ok" && d.items && d.items.length){
         $("newssrc").textContent = label + " via RSS";
+        window.__newsItems = d.items; window.__newsSrc = label;
         const fetchedAt=Date.now();
         setLabel("lbl-news",'<span class="kind live">● LIVE</span> Source: '+esc(label)+' RSS via rss2json · fetched '+fmtDT(fetchedAt)+' · headline times as published',
           '<span class="kind live">Updated today</span> · Source: '+esc(label)+' headlines · Fetched '+fmtDT(fetchedAt));
@@ -2346,6 +2364,7 @@ async function fetchNews(){
           const t = when && !isNaN(when) ? when.toLocaleDateString("en-AU",{day:"numeric",month:"short"})+" "+when.toLocaleTimeString("en-AU",{hour:"2-digit",minute:"2-digit"}) : "";
           return `<div class="newsitem"><span class="t">${esc(t)}</span> <a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}</a></div>`;
         }).join("");
+        if(typeof renderWhy==="function") renderWhy();
         try{ localStorage.setItem("mt_news", $("news").innerHTML); localStorage.setItem("mt_news_time",String(fetchedAt)); localStorage.setItem("mt_news_src",label); }catch(e){}
         return true;
       }
@@ -2434,7 +2453,7 @@ function renderTables(){
       <td><span class="sym">${tick}</span></td><td class="px">${fmt(c.usd)}</td><td>${fmt(c.aud)}</td>
       <td class="${cls(c.chgp)}">${arrow(c.chgp)} ${c.chgp==null?"—":Math.abs(c.chgp).toFixed(2)+"%"}</td></tr>`;
   }).join("");
-  renderHeat(); renderMap(); renderMovers(); renderTape(); renderConverter(); updatePanelLabels();
+  renderHeat(); renderMap(); renderWhy(); renderMovers(); renderTape(); renderConverter(); updatePanelLabels();
   Object.values(quotes).forEach(q=>{ if(q) q.flash=""; });
 }
 function heatColor(p){
@@ -2648,6 +2667,88 @@ function setFlights(on){
   });
 })();
 window.__worldMap={renderMap,fetchFlights,setFlights,WORLD,get flights(){return flights;},set flights(v){flights=v;}};
+
+
+/* ---------- why markets moved (generated from feeds, no AI API) ---------- */
+function whyPct(v){ return v==null?"—":(v>0?"+":"")+v.toFixed(2)+"%"; }
+function whyDir(v){ return v==null?"was little changed":v>0.25?"rose":v>0.05?"edged up":v<-0.25?"fell":v<-0.05?"eased":"was little changed"; }
+function renderWhy(){
+  const el=$("why-moved"); if(!el) return;
+  const q=s=>quotes[s]||{};
+  const ax=q("^AXJO"), sp=q("^GSPC"), nq=q("^IXIC"), ft=q("^FTSE"), nk=q("^N225"), hs=q("^HSI");
+  if(ax.chgp==null&&sp.chgp==null){ el.innerHTML='<span class="unavail">Market data unavailable right now — commentary will appear when quotes load.</span>'; return; }
+  /* ASX session state (Sydney) */
+  let session="";
+  try{
+    const parts=new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Sydney",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+    const get=t=>(parts.find(x=>x.type===t)||{}).value||"";
+    const wd=get("weekday"), mins=(parseInt(get("hour"),10)%24)*60+parseInt(get("minute"),10);
+    if(wd==="Sat"||wd==="Sun") session="The ASX is closed today (weekend), so Australian figures show the last session. ";
+    else if(mins<600) session="The ASX hasn't opened yet today, so Australian figures show the last session. ";
+    else if(mins>=960) session="The ASX has closed for today. ";
+  }catch(e){}
+  /* sector breadth from heatmap names */
+  const secMap={}; let adv=0,dec=0,flat=0; const movers=[];
+  HEAT.asx.forEach(([sym,name,sec])=>{
+    const qq=quotes[sym]; if(!qq||qq.chgp==null) return;
+    (secMap[sec]=secMap[sec]||[]).push(qq.chgp);
+    if(qq.chgp>0.05)adv++; else if(qq.chgp<-0.05)dec++; else flat++;
+    movers.push({sym,name,chgp:qq.chgp});
+  });
+  const sectors=Object.entries(secMap).map(([sec,list])=>({sec,avg:list.reduce((a,b)=>a+b,0)/list.length,n:list.length}))
+    .sort((a,b)=>b.avg-a.avg);
+  movers.sort((a,b)=>b.chgp-a.chgp);
+  const aud=q("AUDUSD=X"), gold=q("GC=F"), oil=q("BZ=F"), iron=q("TIO=F"), au10=q("AU10Y"), us10=q("^TNX");
+  const stale=[ax,sp,aud].some(x=>x.stale);
+  const nameLink=m=>'<span class="sym" data-sym="'+esc(m.sym)+'" style="cursor:pointer">'+esc(m.name)+"</span> ("+whyPct(m.chgp)+")";
+  /* client bullets */
+  const cli=[], advB=[];
+  if(ax.chgp!=null){
+    let s=session+(Math.abs(ax.chgp)<=0.05?"Australian shares were little changed ("+whyPct(ax.chgp)+")":"Australian shares "+whyDir(ax.chgp)+" "+Math.abs(ax.chgp).toFixed(2)+"%")+(session?" in the last session":" today")+", with the ASX 200 at "+fmt(ax.price)+".";
+    if(sectors.length>1) s+=" "+sectors[0].sec+" shares did best ("+whyPct(sectors[0].avg)+" on average), while "+sectors[sectors.length-1].sec.toLowerCase()+" lagged ("+whyPct(sectors[sectors.length-1].avg)+").";
+    if(adv+dec>0) s+=" Among the big names we track, "+adv+" rose and "+dec+" fell"+(flat?", with "+flat+" about flat":"")+".";
+    cli.push(s);
+    advB.push("ASX 200 "+whyPct(ax.chgp)+" to "+fmt(ax.price)+". Breadth ("+(adv+dec+flat)+" tracked names with data): "+adv+" advancers, "+dec+" decliners, "+flat+" flat."+
+      (sectors.length?" Sector averages: "+sectors.map(x=>x.sec+" "+whyPct(x.avg)).join(" · ")+".":""));
+  }
+  if(movers.length>3){
+    cli.push((movers[0].chgp>0?"The biggest risers among large Australian companies were ":"The large Australian companies that held up best were ")+movers.slice(0,3).map(nameLink).join(", ")+"; the biggest fallers were "+movers.slice(-3).reverse().map(nameLink).join(", ")+".");
+    advB.push("Top movers: "+movers.slice(0,3).map(nameLink).join(", ")+". Bottom: "+movers.slice(-3).reverse().map(nameLink).join(", ")+".");
+  }
+  if(sp.chgp!=null||nq.chgp!=null){
+    let s="Overseas, US shares "+(sp.chgp!=null&&Math.abs(sp.chgp)<=0.05?"were little changed ("+whyPct(sp.chgp)+", S&P 500)":whyDir(sp.chgp)+" "+(sp.chgp!=null?Math.abs(sp.chgp).toFixed(2)+"% (S&P 500)":""))+(nq.chgp!=null?", with the tech-heavy Nasdaq "+whyPct(nq.chgp):"")+".";
+    const others=[["the UK's FTSE 100",ft],["Japan's Nikkei",nk],["Hong Kong's Hang Seng",hs]].filter(x=>x[1].chgp!=null);
+    if(others.length) s+=" Elsewhere, "+others.map(x=>x[0]+" "+whyPct(x[1].chgp)).join(", ")+".";
+    cli.push(s);
+    advB.push("US: S&P 500 "+whyPct(sp.chgp)+" ("+fmt(sp.price)+"), Nasdaq "+whyPct(nq.chgp)+". UK FTSE 100 "+whyPct(ft.chgp)+", Nikkei "+whyPct(nk.chgp)+", Hang Seng "+whyPct(hs.chgp)+".");
+  }
+  {
+    const bits=[];
+    if(aud.price!=null) bits.push("the Australian dollar is buying US"+(aud.price*100).toFixed(1)+" cents ("+whyPct(aud.chgp)+" today)");
+    if(iron.chgp!=null) bits.push("iron ore — Australia's biggest export — "+whyDir(iron.chgp)+" "+Math.abs(iron.chgp).toFixed(2)+"%");
+    if(oil.chgp!=null) bits.push("oil (Brent) "+whyDir(oil.chgp)+" "+Math.abs(oil.chgp).toFixed(2)+"% to US$"+fmt(oil.price));
+    if(gold.chgp!=null) bits.push("gold "+whyDir(gold.chgp)+" "+Math.abs(gold.chgp).toFixed(2)+"% to US$"+fmt(gold.price));
+    if(bits.length) cli.push("On currencies and commodities, "+bits.join("; ")+".");
+    const abits=[];
+    if(aud.price!=null) abits.push("AUD/USD "+aud.price.toFixed(4)+" ("+whyPct(aud.chgp)+")");
+    if(iron.price!=null) abits.push("iron ore 62% US$"+fmt(iron.price)+" ("+whyPct(iron.chgp)+")");
+    if(oil.price!=null) abits.push("Brent US$"+fmt(oil.price)+" ("+whyPct(oil.chgp)+")");
+    if(gold.price!=null) abits.push("gold US$"+fmt(gold.price)+" ("+whyPct(gold.chgp)+")");
+    if(au10.price!=null) abits.push("AU 10yr yield "+au10.price.toFixed(2)+"%"+(au10.chg!=null?" ("+(au10.chg>0?"+":"")+Math.round(au10.chg*100)+"bp)":""));
+    if(us10.price!=null) abits.push("US 10yr yield "+us10.price.toFixed(2)+"%"+(us10.chg!=null?" ("+(us10.chg>0?"+":"")+Math.round(us10.chg*100)+"bp)":""));
+    if(abits.length) advB.push(abits.join(" · ")+".");
+  }
+  cli.push("Markets move for many reasons at once — company news, commodity prices, interest-rate expectations and overseas leads all play a part — so treat this as a summary of what moved, not a single cause.");
+  const items=(window.__newsItems||[]).slice(0,4);
+  const newsHtml=items.length?'<div class="why-news"><b>WHAT\'S IN THE NEWS</b> ('+esc(window.__newsSrc||"ABC/BBC")+')'+
+    items.map(it=>'<div>• <a href="'+esc(it.link)+'" target="_blank" rel="noopener">'+esc(it.title)+"</a></div>").join("")+"</div>":"";
+  el.innerHTML='<div class="why-adv"><ul class="why-list">'+advB.map(b=>"<li>"+b+"</li>").join("")+"</ul>"+newsHtml+"</div>"+
+    '<div class="why-cli"><ul class="why-list">'+cli.map(b=>"<li>"+b+"</li>").join("")+"</ul>"+newsHtml+"</div>";
+  setLabel("lbl-why",
+    '<span class="kind '+(stale?"cache":"live")+'">'+(stale?"◐ CACHED":"● LIVE (delayed)")+'</span> Generated '+fmtDT(Date.now())+' (Australia/Sydney) from CNBC delayed quotes + '+(window.__newsSrc||"ABC/BBC")+' headlines · general information only, not advice; moves have many causes and headlines are shown for context, not as proven causes',
+    '<span class="kind '+(stale?"cache":"live")+'">'+(stale?"Saved figures":"Updated today")+'</span> · Written '+fmtDT(Date.now())+' from delayed prices and '+(window.__newsSrc||"ABC/BBC")+' headlines · General information only, not personal advice');
+}
+window.__why={renderWhy};
 
 function renderMovers(){
   const rows = Object.entries(quotes)
@@ -5823,7 +5924,7 @@ function buildReportEl(version,scope){
     r.appendChild(s);
   }
   /* 1 Markets */
-  var marketPanels=['chart','indices','asx','mkt-returns','fx','commodities','crypto','yields','heat','worldmap','convamt','clocks']
+  var marketPanels=['why-moved','chart','indices','asx','mkt-returns','fx','commodities','crypto','yields','heat','worldmap','convamt','clocks']
     .map(function(id){ return cleanClone(panelByTable(id==='chart'?'chart':id)||document.getElementById(id)?.closest('.panel'),version); });
   var builders={
     markets:function(){return marketPanels;},
