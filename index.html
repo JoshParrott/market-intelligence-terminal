@@ -810,6 +810,12 @@ body.client .mod-field input,body.client .mod-field select{background:#fff;color
 .mod-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mod-help{color:var(--dim);font-size:11px;margin-top:3px;line-height:1.5}
 body.client .mod-help{font-size:13px}
+.mod-toggle{display:flex;border:1px solid var(--line2);margin-bottom:12px}
+.mod-toggle button{flex:1;min-height:48px;background:#000;color:var(--dim);border:0;font-size:14px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;font-family:inherit}
+.mod-toggle button.on{background:var(--amber);color:#000;font-weight:700}
+body.client .mod-toggle{border-color:#b9c6d4;border-radius:10px;overflow:hidden}
+body.client .mod-toggle button{background:#eef2f6;color:#5b6b7a;letter-spacing:0;text-transform:none;font-size:16px}
+body.client .mod-toggle button.on{background:#14508c;color:#fff}
 #mod-run{width:100%;min-height:52px;background:var(--amber);color:#000;border:0;font-weight:700;font-size:15px;letter-spacing:1px;cursor:pointer;margin-top:12px;font-family:inherit}
 body.client #mod-run{background:#14508c;color:#fff;border-radius:10px;letter-spacing:0}
 .mod-headline{font-size:44px;font-weight:700;line-height:1.1;color:var(--amber2)}
@@ -844,7 +850,8 @@ body.client .mod-warn{background:#fdf3e0;border-color:#e3b959;border-radius:14px
 <div class="mod-grid">
 <div class="mod-card">
 <h2>INPUTS</h2>
-<div class="mod-field"><label for="mod-balance">Joint total investment assets ($)</label><input id="mod-balance" type="number" inputmode="decimal" min="0" step="1000" value="800000"></div>
+<div class="mod-toggle" role="group" aria-label="Single or couple"><button type="button" id="mod-mode-single">Single</button><button type="button" id="mod-mode-couple" class="on">Couple</button></div>
+<div class="mod-field"><label for="mod-balance" id="mod-balance-label">Joint total investment assets ($)</label><input id="mod-balance" type="number" inputmode="decimal" min="0" step="1000" value="800000"></div>
 <div class="mod-row">
 <div class="mod-field"><label for="mod-withdrawal">Annual withdrawal ($/yr)</label><input id="mod-withdrawal" type="number" inputmode="decimal" min="0" step="500" value="40000"></div>
 <div class="mod-field"><label for="mod-rate">Withdrawal rate (% of balance)</label><input id="mod-rate" type="number" inputmode="decimal" min="0" step="0.1" value="5.0"></div>
@@ -859,11 +866,15 @@ body.client .mod-warn{background:#fdf3e0;border-color:#e3b959;border-radius:14px
 <div class="mod-field"><label for="mod-inflation">Withdrawal indexation (% p.a.)</label><input id="mod-inflation" type="number" inputmode="decimal" step="0.1" value="2.5"><p class="mod-help">Withdrawals rise by this each year (inflation).</p></div>
 <div class="mod-field"><label for="mod-fees">Fees (% p.a. of balance)</label><input id="mod-fees" type="number" inputmode="decimal" min="0" step="0.05" value="0"></div>
 </div>
-<div class="mod-row">
+<div class="mod-row" id="mod-single-fields" style="display:none">
+<div class="mod-field"><label for="mod-sex">Sex (for life table)</label><select id="mod-sex"><option value="f" selected>Female</option><option value="m">Male</option></select></div>
+<div class="mod-field"><label for="mod-age-single">Current age</label><input id="mod-age-single" type="number" inputmode="numeric" min="18" max="105" step="1" value="65"></div>
+</div>
+<div class="mod-row" id="mod-couple-fields">
 <div class="mod-field"><label for="mod-age-m">Male current age</label><input id="mod-age-m" type="number" inputmode="numeric" min="18" max="105" step="1" value="67"></div>
 <div class="mod-field"><label for="mod-age-f">Female current age</label><input id="mod-age-f" type="number" inputmode="numeric" min="18" max="105" step="1" value="65"></div>
 </div>
-<p class="mod-help">Leave one age blank for a single person.</p>
+<p class="mod-help" id="mod-ages-help">Couple: horizon is the average of the male and female life expectancies.</p>
 <div class="mod-field"><label for="mod-sims">Simulations</label>
 <select id="mod-sims"><option value="500">500</option><option value="1000" selected>1,000</option><option value="2000">2,000</option><option value="5000">5,000</option><option value="10000">10,000</option></select></div>
 <button id="mod-run" type="button">▶ RUN SIMULATION</button>
@@ -908,7 +919,12 @@ var spare=null;
 function gauss(){ if(spare!==null){var v=spare;spare=null;return v;}
   var u=0,v=0; while(u===0)u=Math.random(); v=Math.random();
   var r=Math.sqrt(-2*Math.log(u)),t=2*Math.PI*v; spare=r*Math.sin(t); return r*Math.cos(t); }
+var modMode='couple';
 function ages(){
+  if(modMode==='single'){
+    var sex=$('mod-sex').value,age=num('mod-age-single');
+    return (isFinite(age)&&age>=18&&age<=105)?[{sex:sex,age:age,rem:remaining(sex,age),le:age+remaining(sex,age)}]:[];
+  }
   var m=num('mod-age-m'),f=num('mod-age-f'),out=[];
   if(isFinite(m)&&m>=18&&m<=105)out.push({sex:'m',age:m,rem:remaining('m',m),le:m+remaining('m',m)});
   if(isFinite(f)&&f>=18&&f<=105)out.push({sex:'f',age:f,rem:remaining('f',f),le:f+remaining('f',f)});
@@ -1019,8 +1035,8 @@ function run(){
     : 'More than half of simulations still had money at age 105 ('+pct(res.neverDepleted)+' never ran out in the model).';
   $('mod-output').innerHTML=
     '<div class="mod-headline">'+pct(pLe)+'</div>'
-    +'<p><span class="lbl-adv">Probability joint assets fund the full indexed withdrawal to the couple-average life expectancy (age '+avgLe.toFixed(1)+'), across '+inp.sims.toLocaleString('en-AU')+' simulations.</span>'
-    +'<span class="lbl-cli">In <b>'+out100+' out of 100</b> simulated futures, the money lasted to age '+Math.round(avgLe)+' — the couple-average life expectancy.</span></p>'
+    +'<p><span class="lbl-adv">Probability '+(modMode==='couple'?'joint assets fund':'assets fund')+' the full indexed withdrawal to '+(modMode==='couple'?'the couple-average life expectancy':'life expectancy')+' (age '+avgLe.toFixed(1)+'), across '+inp.sims.toLocaleString('en-AU')+' simulations.</span>'
+    +'<span class="lbl-cli">In <b>'+out100+' out of 100</b> simulated futures, the money lasted to age '+Math.round(avgLe)+' — '+(modMode==='couple'?'the couple-average life expectancy':'average life expectancy for their age')+'.</span></p>'
     +'<div class="mod-bar"><i style="width:'+Math.round(pLe*100)+'%"></i></div>'
     +'<div class="mod-probs">'
     +'<div class="mod-prob"><b>'+pct(p90)+'</b><span>lasts to age 90</span></div>'
@@ -1033,7 +1049,7 @@ function run(){
     +'<table class="mod-table"><tr><th>Assumption</th><th>Value</th></tr>'
     +'<tr><td>Joint assets / withdrawal</td><td>'+money(inp.balance)+' · '+money(inp.withdrawal)+'/yr ('+(inp.balance?(inp.withdrawal/inp.balance*100).toFixed(1):'0')+'%), indexed '+(inp.inflation*100).toFixed(1)+'% p.a.</td></tr>'
     +'<tr><td>Return / volatility / fees</td><td>'+(inp.ret*100).toFixed(1)+'% p.a. · '+(inp.vol*100).toFixed(0)+'% · '+(inp.fees*100).toFixed(2)+'% p.a.</td></tr>'
-    +'<tr><td>Ages / horizon</td><td>'+a.map(function(x){return (x.sex==='m'?'Male ':'Female ')+x.age;}).join(', ')+' · average life expectancy age '+avgLe.toFixed(1)+'</td></tr>'
+    +'<tr><td>Ages / horizon</td><td>'+a.map(function(x){return (x.sex==='m'?'Male ':'Female ')+x.age;}).join(', ')+' · '+(modMode==='couple'?'couple-average':'')+' life expectancy age '+avgLe.toFixed(1)+'</td></tr>'
     +'<tr><td>Simulations</td><td>'+inp.sims.toLocaleString('en-AU')+' · run just now in-browser · inputs not saved</td></tr></table>';
   $('mod-method').innerHTML='';
   drawFan(res.fan,avgLe);
@@ -1058,6 +1074,23 @@ window.addEventListener('resize',function(){ if(lastResult)drawFan(lastResult.re
 document.addEventListener('click',function(e){
   if(e.target.closest&&e.target.closest('.mode-switch')&&lastResult)
     setTimeout(function(){drawFan(lastResult.res.fan,lastResult.avgLe);},60);
+});
+function setMode(mode){
+  modMode=mode;
+  $('mod-mode-single').classList.toggle('on',mode==='single');
+  $('mod-mode-couple').classList.toggle('on',mode==='couple');
+  $('mod-single-fields').style.display=mode==='single'?'grid':'none';
+  $('mod-couple-fields').style.display=mode==='couple'?'grid':'none';
+  $('mod-balance-label').textContent=mode==='couple'?'Joint total investment assets ($)':'Total investment assets ($)';
+  $('mod-ages-help').textContent=mode==='couple'
+    ?'Couple: horizon is the average of the male and female life expectancies.'
+    :'Single: horizon is this person\'s life-table life expectancy.';
+  queueRun();
+}
+$('mod-mode-single').addEventListener('click',function(){setMode('single');});
+$('mod-mode-couple').addEventListener('click',function(){setMode('couple');});
+['mod-sex','mod-age-single'].forEach(function(id){
+  $(id).addEventListener('input',queueRun); $(id).addEventListener('change',queueRun);
 });
 window.loadModelling=function(){ if(!hasRun)run(); else drawFan(lastResult.res.fan,lastResult.avgLe); };
 window.__modelling={simulate:simulate,remaining:remaining,run:run};
