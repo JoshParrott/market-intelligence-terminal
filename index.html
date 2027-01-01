@@ -1020,13 +1020,29 @@ if($('fac-avp')){
 
 /* ---------- Agenda ---------- */
 var TILES=[
- ['goals','Goals & priorities','What matters most to you now, and anything that has changed.','Life changes since last review; goal timeframes; priorities ranking.',10],
- ['cashflow','Cash flow & budget','Money in, money out, and whether the plan still fits your life.','Surplus/deficit; savings rate; upcoming big expenses.',10],
+ ['greeting','Welcome & greeting','Settling in before we start.','Greeting; drinks offer; rapport.',2],
+ ['consent','Consent to record','Agreeing whether the meeting is recorded for accurate notes.','Ask permission; confirm how recording is stored/used.',2],
+ ['confirm','Confirmation of meeting objectives & agenda items','Agreeing what we will cover today — and anything you want to add.','Confirm objectives; client additions; time available.',5],
+ ['intro','Introduction to Coastal Advisory Australia','Who we are and how we work with you.','Firm intro; adviser background; service model.',5],
+ ['personal','Your personal circumstances','Your situation now, and any changes since we last met.','Changes impacting advice; health, work, family updates.',10],
+ ['lifestyle','Lifestyle & values','What a good life looks like for you, and what you value most.','Values; spending priorities; trade-offs.',10],
+ ['contact','Contact preferences','How and how often you would like to hear from us.','Preferred channels; review frequency; who else to include.',2],
+ ['lifeevents','Life events timeline','Big events ahead that we should plan around.','Retirement date; inheritances; property moves; family events.',10],
+ ['goals','Your aspirations & affiliations','Your goals, and the groups and causes that matter to you.','Goals & priorities; memberships; volunteering; giving.',10],
+ ['cashflow','Your cash flow & financial position','Money in, money out, and your overall financial position.','Surplus/deficit; balance sheet; upcoming big expenses.',10],
+ ['strategies','Advice strategies','Strategies we could use to improve your position.','Strategy options; sequencing; pros/cons.',15],
+ ['modelling','Your financial forecast','Testing whether your money lasts — live scenarios.','Open Modelling tab; deterministic vs Monte Carlo; sustainable withdrawal.',15],
+ ['economic','Economic & market update','What is happening in the economy and markets, in plain English.','Rates, inflation, markets; link to Macro/Financial Markets tabs.',10],
+ ['legislation','Legislative update','New laws that could change your plan.','Open Legislation tab; CGT, super and Centrelink changes.',10],
+ ['portfolio','Portfolio management & product suitability','Whether your investments and products are still right for you.','Incl. risk profiling; product suitability; fees; Dimensional factors tab.',10],
  ['performance','Portfolio performance','How your investments have gone and why.','Returns vs benchmark; factor tilts; 12-month review tab.',10],
  ['allocation','Asset allocation & rebalancing','Whether your mix of growth and defensive assets is still right.','Drift vs target; risk profile; rebalancing trades.',10],
+ ['knowledge','Financial knowledge','Making sure everything is explained at the right level for you.','Gauge knowledge; explain concepts; check understanding.',5],
+ ['risktol','Risk tolerance','How much ups and downs you are comfortable with.','Risk profile questionnaire; capacity vs tolerance; past behaviour.',10],
+ ['invpref','Investment preferences','Your preferences — for example ethical, active vs passive, or factor tilts.','Preferences and exclusions; active/passive/factor discussion.',10],
+ ['plan','Your Financial Plan (previous advice/update)','Reviewing your existing plan and what needs updating.','Previous SOA/advice; what has been implemented; gaps.',10],
  ['super','Super contributions','Making the most of super caps and tax benefits.','Concessional/non-concessional caps; carry-forward; spouse contributions.',10],
  ['pension','Pension & drawdown','Income from super and how long it needs to last.','Minimum drawdowns; tax components; account-based pension vs accumulation.',10],
- ['modelling','Retirement modelling','Testing whether your money lasts — live scenarios.','Open Modelling tab; deterministic vs Monte Carlo; sustainable withdrawal.',15],
  ['centrelink','Centrelink','Age Pension and benefits — entitlements and reporting.','Assets/income test; deeming; reporting obligations; concessions.',10],
  ['tax','Tax planning','Structuring things tax-effectively, including new CGT rules.','CGT changes from 1 Jul 2027; trust minimum tax; Division 296; timing gains.',10],
  ['property','Investment property','Your property holdings, loans and plans.','Negative gearing changes; rent/yield; hold/sell analysis.',10],
@@ -1035,9 +1051,18 @@ var TILES=[
  ['estate','Estate planning & beneficiaries','Wills, super death benefit nominations and powers of attorney.','Binding nominations expiry; testamentary trusts; enduring powers.',10],
  ['smsf','SMSF','Your self-managed super fund — compliance and strategy.','Investment strategy review; LRBA ban; audit/admin; trustee duties.',10],
  ['agedcare','Aged care','Planning ahead for care needs and costs.','Home care vs residential; means testing; family home treatment.',10],
- ['legislation','Legislation changes affecting you','New laws that could change your plan.','Open Legislation tab; CGT, super and Centrelink changes.',10],
  ['fees','Fees & services','What you pay, what you get, and whether it still suits you.','Ongoing fee arrangement; services delivered; value discussion.',5],
- ['next','Next steps & actions','Agreeing who does what, and by when.','Action list; responsibilities; next review date.',5]
+ ['otherservices','Other services','Accounting, lending, insurance, Centrelink administration, aged care and estate administration services.','Referrals/coordination: accounting, lending, insurance, Centrelink admin, aged care, estate admin.',5],
+ ['bring','Items to take into meeting','Documents to bring so we can cover everything in one go.','Bank balances; statements; ID; tax return; insurance/super statements.',2],
+ ['xplan','Xplan assumptions','The assumptions behind any projections we show you.','Check Xplan assumptions: returns, inflation, fees, tax, longevity.',5],
+ ['paperwork','Sign paperwork','Signing the forms needed to proceed.','LOE/LOT, SS313, TPA, ATP, CSA as applicable.',5],
+ ['collectid','Collect ID (if required)','Verifying identity where required.','Certified ID; AML/CTF requirements.',2],
+ ['next','Next steps (scope & timeframe)','Agreeing who does what, and by when.','Scope of advice; action list; responsibilities; next review date.',5],
+ ['triggers','Review triggers','Events that should prompt an earlier review.','Life events; market/legislative triggers; contact us if X happens.',5],
+ ['tasks','Create follow-up tasks','Recording actions so nothing falls through the cracks.','Create tasks in Xplan; assign owners and due dates.',2],
+ ['feedback','Feedback & referrals','How we are doing, and people you know who might benefit.','Feedback; family/friends who may benefit from a discussion.',5],
+ ['ratings','Adviser Ratings / Google review','Sharing your experience if you are happy with the service.','Ask for Adviser Ratings/Google review; provide link.',2],
+ ['closeout','End recording & upload notes','Wrapping up and filing the meeting record.','End recording; upload file note; confirm summary email.',2]
 ];
 var selected=[]; /* ordered list of {id,title,desc,mins,custom} */
 var totalOverride=null;
