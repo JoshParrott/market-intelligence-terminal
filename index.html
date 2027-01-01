@@ -164,6 +164,12 @@ body.client .why-news b{color:#14508c}
 #chart{width:100%;height:300px;display:block;background:#030302}
 #chartstats{display:flex;flex-wrap:wrap;gap:2px 16px;color:var(--dim);font-size:11px;padding:4px 2px 2px}
 #chartstats b{color:var(--text);font-weight:600}
+#eventsbtn{margin-left:6px}
+#chartevent{display:none;margin:4px 2px;padding:6px 8px;border:1px solid var(--amber);color:var(--text);font-size:11.5px;line-height:1.45}
+#chartevent b{color:var(--amber2)}
+#charteventsrc{display:none;color:var(--dim);font-size:10.5px;padding:2px}
+body.client #chartevent{border-color:#14508c;background:#eef4fb;border-radius:6px}
+body.client #chartevent b{color:#14508c}
 /* news */
 .newsitem{padding:4px 2px;border-bottom:1px dotted #241c0c}
 .newsitem .t{color:var(--orange);font-size:10px;letter-spacing:1px}
@@ -781,9 +787,12 @@ body.client #pdfmenu .pdf-note{color:#5b6b7a}
           <button class="rbtn" data-range="6mo" data-int="1d">6M</button>
           <button class="rbtn" data-range="1y" data-int="1wk">1Y</button>
           <button class="rbtn" data-range="5y" data-int="1mo">5Y</button>
+          <button class="rbtn" id="eventsbtn" aria-pressed="false" title="Show major market events on the chart">Events</button>
         </span>
       </div>
       <canvas id="chart" width="900" height="300"></canvas>
+      <div id="chartevent" role="status"></div>
+      <div id="charteventsrc">◐ SNAPSHOT · Event annotations: curated major market events, dates checked 1 Jan 2027 against Federal Reserve, RBA, court/election records and Reuters/AP-style market reporting. Tap or hover a marker for detail. Events explain context; they do not prove why any one stock moved.</div>
       <div id="chartstats"></div><div class="src-label" id="lbl-chart" ><span class="lbl-adv"><span class="kind live">● LIVE · Source: CNBC bars (delayed) · loading…</span></span><span class="lbl-cli"><span class="kind live">Source: CNBC market data (delayed) · Loading…</span></span></div>
     </div>
   </section>
@@ -3012,6 +3021,50 @@ function renderConverter(){
 
 /* ================= chart ================= */
 let chartData = null;
+/* Major market events for chart annotations. Dates checked 1 Jan 2027.
+   [date, short label, title, why it mattered] */
+const MARKET_EVENTS = [
+ ["2008-09-15","Lehman","Lehman Brothers collapses","The largest US bankruptcy triggered the global financial crisis; banks stopped trusting each other and shares plunged worldwide."],
+ ["2011-08-05","US downgrade","US credit downgrade amid euro debt crisis","S&P cut the US from AAA while Europe's debt crisis spread; investors fled shares for safety."],
+ ["2016-06-23","Brexit vote","Brexit referendum","Britain voted to leave the EU, shocking markets and sending the pound and shares sharply lower."],
+ ["2016-11-08","Trump elected","Donald Trump elected US president","Markets first fell, then rallied on expected tax cuts, spending and deregulation."],
+ ["2020-03-11","COVID pandemic","COVID-19 declared a pandemic","Lockdowns shut economies; shares had one of their fastest crashes ever, then central banks intervened."],
+ ["2020-11-09","Vaccine news","Pfizer vaccine breakthrough","Positive vaccine results sparked a reopening rally in banks, travel and energy shares."],
+ ["2022-02-24","Ukraine invasion","Russia invades Ukraine","War sent oil, gas, wheat and fertiliser prices surging and stoked global inflation."],
+ ["2022-03-16","Fed hikes","US Federal Reserve starts raising rates","The first hike of the fastest tightening cycle in decades; higher rates hurt share and bond prices."],
+ ["2022-05-03","RBA hikes","RBA starts raising rates","Australia's first cash-rate rise since 2010 began a long run of hikes that squeezed borrowers."],
+ ["2023-03-10","SVB fails","Silicon Valley Bank fails","A US bank run revived fears of a banking crisis and forced regulators to guarantee deposits."],
+ ["2023-10-07","Israel attacked","Hamas attacks Israel","War in Gaza raised oil and defence-stock prices and added a geopolitical risk premium."],
+ ["2024-08-05","Yen unwind","Yen carry-trade unwind","Japan's Nikkei fell about 12% in a day as borrowed-yen trades unwound and volatility spiked."],
+ ["2024-09-18","Fed cuts","Fed cuts rates by 0.50%","The first US cut since 2020 signalled the inflation fight was easing."],
+ ["2024-11-05","Trump re-elected","Donald Trump re-elected","US shares and the dollar jumped on expected tax cuts and deregulation; tariff risks rose too."],
+ ["2025-01-27","DeepSeek shock","DeepSeek AI shock","A low-cost Chinese AI model knocked Nvidia down about 17% and questioned AI spending."],
+ ["2025-04-02","Tariff shock","'Liberation Day' tariffs announced","Sweeping US tariffs triggered the biggest global share selloff since COVID."],
+ ["2025-04-09","Tariff pause","Tariffs paused, markets surge","A 90-day pause on higher tariffs sparked one of the biggest one-day rallies on record."],
+ ["2025-05-03","Labor re-elected","Labor re-elected in Australia","Anthony Albanese won a second term with a bigger majority; markets took continuity in stride."],
+ ["2026-01-28","Gold record","Gold hits record high","Gold peaked near US$5,589/oz as investors sought safety amid doubts about the global order."],
+ ["2026-02-20","Tariffs struck down","US Supreme Court strikes down tariffs","The court ruled broad emergency tariffs unlawful, lifting trade-exposed shares."],
+ ["2026-02-28","Iran / Hormuz","US and Israel strike Iran; Hormuz closed","Strikes on Iran and closure of the Strait of Hormuz caused the largest oil-supply disruption on record."],
+ ["2026-05-22","New Fed chair","Kevin Warsh becomes Fed chair","A new Federal Reserve chair raised questions about how firmly rates would fight inflation."],
+ ["2026-09-16","Fed hikes again","Fed raises rates again","The first Fed hike since 2023, as the oil shock pushed inflation back up."],
+ ["2026-11-05","AI selloff","AI selloff after US midterms","Fears of AI/data-centre regulation after the midterms knocked the S&P 500 down 4.4% in a day."]
+];
+let showChartEvents = false, selectedChartEvent = null, chartEventMarkers = [];
+try{ showChartEvents = localStorage.getItem("mt_chart_events")==="1"; }catch(e){}
+function chartEventsInRange(pts){
+  if(!pts || !pts.length) return [];
+  const t0=pts[0].t*1000, t1=pts[pts.length-1].t*1000;
+  return MARKET_EVENTS.map(e=>({date:e[0],short:e[1],title:e[2],why:e[3],ts:Date.parse(e[0]+"T12:00:00Z")}))
+    .filter(e=>e.ts>=t0 && e.ts<=t1);
+}
+function showChartEventDetail(ev){
+  selectedChartEvent = ev ? ev.date : null;
+  const box=$("chartevent"); if(!box) return;
+  if(!ev){ box.style.display="none"; box.innerHTML=""; return; }
+  const d=new Date(ev.ts).toLocaleDateString("en-AU",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+  box.innerHTML = "<b>"+esc(ev.title)+"</b> · "+esc(d)+"<br>"+esc(ev.why);
+  box.style.display="block";
+}
 const CNBC_RANGES = {"1d":["5M",2],"5d":["30M",7],"1mo":["1H",31],"6mo":["1D",183],"1y":["1D",365],"5y":["1W",1826]};
 async function loadChart(){
   const sym = selected;
@@ -3151,6 +3204,41 @@ function drawChart(){
   ctx.fillStyle = cMark;
   ctx.beginPath(); ctx.arc(X(pts.length-1), Y(last), 3, 0, 7); ctx.fill();
   ctx.fillText(fmt(last), padL+plotW+6, Y(last)-6);
+  // major-event annotations
+  chartEventMarkers = [];
+  if(showChartEvents){
+    const evs = chartEventsInRange(pts);
+    const xForTs = ts => {
+      const sec = ts/1000;
+      if(sec<=pts[0].t) return X(0);
+      if(sec>=pts[pts.length-1].t) return X(pts.length-1);
+      let loI=0, hiI=pts.length-1;
+      while(hiI-loI>1){ const mid=(loI+hiI)>>1; if(pts[mid].t<=sec) loI=mid; else hiI=mid; }
+      const span=(pts[hiI].t-pts[loI].t)||1;
+      return X(loI) + (X(hiI)-X(loI))*((sec-pts[loI].t)/span);
+    };
+    const cEv = clientMode ? "#7a3b00" : "#ffcf5c";
+    const rowLastX = [-1e9,-1e9];
+    ctx.font = "10px "+getComputedStyle(document.body).fontFamily;
+    evs.forEach((ev,idx)=>{
+      const x = xForTs(ev.ts), row = idx%2, my = padT+8+row*14;
+      const sel = selectedChartEvent===ev.date;
+      ctx.strokeStyle = cEv; ctx.globalAlpha = sel?0.95:0.55; ctx.setLineDash([4,4]); ctx.lineWidth = sel?1.6:1;
+      ctx.beginPath(); ctx.moveTo(x,padT); ctx.lineTo(x,padT+plotH); ctx.stroke();
+      ctx.setLineDash([]); ctx.globalAlpha = 1;
+      ctx.fillStyle = cEv;
+      ctx.beginPath(); ctx.arc(x,my,sel?5:3.5,0,7); ctx.fill();
+      chartEventMarkers.push({x:x,y:my,ev:ev});
+      const lab = ev.short, lw = ctx.measureText(lab).width;
+      if(x-rowLastX[row] > lw+18 && x+lw < padL+plotW){
+        ctx.fillStyle = cEv;
+        ctx.fillText(lab, x+5, my+3);
+        rowLastX[row] = x+lw;
+      }
+    });
+    ctx.lineWidth = 1.6;
+  }
+  const srcBox=$("charteventsrc"); if(srcBox) srcBox.style.display = showChartEvents ? "block" : "none";
   // crosshair
   cv.onmousemove = ev => {
     const r = cv.getBoundingClientRect();
@@ -3164,6 +3252,19 @@ function drawChart(){
     const d = new Date(p.t*1000);
     const lab = `${selRange==="1d"?d.toLocaleTimeString("en-AU",{hour:"2-digit",minute:"2-digit"}):fdate(d)}  ${fmt(p.c)}`;
     ctx.fillText(lab, Math.min(X(i)+6, W-padR-110), padT+10);
+    if(showChartEvents && chartEventMarkers.length){
+      const mx = ev.clientX-r.left;
+      let best=null, bd=1e9;
+      chartEventMarkers.forEach(m=>{ const d=Math.abs(m.x-mx); if(d<bd){bd=d;best=m;} });
+      if(best && bd<=14 && selectedChartEvent!==best.ev.date){ showChartEventDetail(best.ev); }
+    }
+  };
+  cv.onclick = ev => {
+    if(!showChartEvents || !chartEventMarkers.length) return;
+    const r = cv.getBoundingClientRect(), mx = ev.clientX-r.left;
+    let best=null, bd=1e9;
+    chartEventMarkers.forEach(m=>{ const d=Math.abs(m.x-mx); if(d<bd){bd=d;best=m;} });
+    if(best && bd<=20){ showChartEventDetail(best.ev); drawChart(); }
   };
   cv.onmouseleave = () => drawChart();
   function drawChartBaseOnly(){ /* redraw without crosshair by re-running draw minus handler recursion */
@@ -5368,9 +5469,22 @@ $("cmdwrap").addEventListener("submit", e=>{
   if(up==="REFRESH"){ refresh(true); return; }
   selectSymbol(resolveTicker(raw));
 });
+(function(){
+  const eb=$("eventsbtn");
+  if(eb){
+    const sync=()=>{ eb.classList.toggle("on",showChartEvents); eb.setAttribute("aria-pressed",showChartEvents?"true":"false"); };
+    sync();
+    eb.addEventListener("click", ()=>{
+      showChartEvents=!showChartEvents;
+      try{ localStorage.setItem("mt_chart_events",showChartEvents?"1":"0"); }catch(e){}
+      if(!showChartEvents) showChartEventDetail(null);
+      sync(); drawChart();
+    });
+  }
+})();
 $("rangebtns").addEventListener("click", e=>{
-  const b = e.target.closest(".rbtn"); if(!b) return;
-  document.querySelectorAll(".rbtn").forEach(x=>x.classList.toggle("on",x===b));
+  const b = e.target.closest(".rbtn[data-range]"); if(!b) return;
+  document.querySelectorAll(".rbtn[data-range]").forEach(x=>x.classList.toggle("on",x===b));
   selRange = b.dataset.range; selInt = b.dataset.int;
   loadChart();
 });
