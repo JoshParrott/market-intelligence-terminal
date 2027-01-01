@@ -48,7 +48,6 @@ Sidebar is grouped (Meeting / Advice areas / Markets & policy) and scrolls. All 
 - **Cash Flow & Position** (`#cash-flow`) — editable income/expenses/assets/liabilities, surplus, net worth, savings rate, debt-to-assets, emergency-fund months.
 - **Centrelink** (`#centrelink`) — Age Pension estimator (assets + income tests, deeming, Rent Assistance). Services Australia rates 20 Sep 2026–19 Mar 2027, checked 1 Jan 2027; estimate only.
 - **Super & Tax** (`#super-tax`) — FY2026–27 ATO reference (concessional cap $32,500, non-concessional $130,000, transfer balance cap $2.1m, SG 12%, Division 293/296, preservation age, tax rates) + headroom/bring-forward calculators.
-- **Insurance** (`#insurance`) — indicative Life/TPD needs analysis, income protection at 70% of income, trauma input.
 - **Goals & Life Events** (`#goals`) — goals/events timeline with total funding need.
 - **Next Steps** (`#next-steps`) — action list (owner/due/status), PDFs with Agenda, share/email.
 - **Strategy Paper** (`#strategy-paper`) — select strategies by scope-of-advice area, per-strategy notes, generate paper, copy plain text for Xplan, PDF/share. **Titles + original generic descriptions only** — no licensee/IWF library text is stored in this public repo.

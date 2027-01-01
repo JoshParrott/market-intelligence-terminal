@@ -563,7 +563,6 @@ body.client #pdfmenu .pdf-note{color:#5b6b7a}
   <div class="side-group">Advice areas</div>
   <button class="sidebtn" data-view="centrelink" title="Centrelink Estimator">⌂<span> Centrelink</span></button>
   <button class="sidebtn" data-view="super-tax" title="Super &amp; Tax">⬢<span> Super &amp; Tax</span></button>
-  <button class="sidebtn" data-view="insurance" title="Insurance Needs">⛨<span> Insurance</span></button>
   <div class="side-group">Markets &amp; policy</div>
   <button class="sidebtn on" data-view="markets" title="Markets">▦<span> Markets</span></button>
   <button class="sidebtn" data-view="legislation" title="Legislation">§<span> Legislation</span></button>
@@ -1618,24 +1617,6 @@ body.client .nt-tag{font-size:12px;letter-spacing:0;text-transform:none;border-r
 <div class="nt-card"><div class="src-label">General information only, not personal advice. Contribution eligibility also depends on age, work test (deductions 67–75), fund acceptance rules, and notices of intent. Division 296 detail: see Legislation tab.</div></div>
 </section>
 
-<section id="insurance" class="nt-view" aria-label="Insurance needs">
-<div class="leg-head"><div class="mode-switch" role="group" aria-label="View mode: Adviser or Client"><button type="button" data-mode="adviser" class="on" aria-pressed="true">Adviser</button><button type="button" data-mode="client" aria-pressed="false">Client</button></div><h1>⛨ INSURANCE NEEDS</h1>
-<p><span class="lbl-adv">Indicative needs analysis: debts, income replacement, child/education costs and final expenses, less existing cover and earmarked assets. Inputs are not saved.</span><span class="lbl-cli">A rough guide to how much cover might be needed so your family is looked after if something happens. Nothing typed here is saved.</span></p>
-<p class="src-label"><span class="lbl-adv"><span class="kind illus">◆ ILLUSTRATIVE</span> Simple needs model for discussion; assumptions shown. Final recommendation requires full needs analysis, health/underwriting and affordability assessment.</span><span class="lbl-cli"><span class="kind illus">Illustrative</span> · A starting point — your adviser will work through the detail and cost with you.</span></p></div>
-<div class="nt-grid"><div class="nt-card"><h2>WHAT WOULD NEED TO BE COVERED?</h2>
-<div class="nt-field"><label for="ins-debts">Debts to clear — mortgage and other loans ($)</label><input id="ins-debts" type="number" inputmode="decimal" min="0" step="1000" placeholder="e.g. 500000"></div>
-<div class="nt-field"><label for="ins-income">Annual income to replace ($ per year)</label><input id="ins-income" type="number" inputmode="decimal" min="0" step="1000" placeholder="e.g. 80000"></div>
-<div class="nt-field"><label for="ins-years">Years of income replacement</label><input id="ins-years" type="number" inputmode="numeric" min="0" max="50" step="1" value="10"></div>
-<div class="nt-field"><label for="ins-discount">Discount rate for income replacement (% p.a., 0 = simple multiple)</label><input id="ins-discount" type="number" inputmode="decimal" min="0" step="0.5" value="0"></div>
-<div class="nt-field"><label for="ins-education">Childcare / education / future child costs ($)</label><input id="ins-education" type="number" inputmode="decimal" min="0" step="1000" placeholder="e.g. 100000"></div>
-<div class="nt-field"><label for="ins-final">Final expenses, medical and buffer ($)</label><input id="ins-final" type="number" inputmode="decimal" min="0" step="1000" placeholder="e.g. 25000"></div>
-<div class="nt-field"><label for="ins-existing">Existing Life/TPD cover ($)</label><input id="ins-existing" type="number" inputmode="decimal" min="0" step="1000" placeholder="e.g. 300000"></div>
-<div class="nt-field"><label for="ins-assets">Assets earmarked / available to offset ($)</label><input id="ins-assets" type="number" inputmode="decimal" min="0" step="1000" placeholder="e.g. 50000"></div>
-<div class="nt-field"><label for="ins-trauma">Trauma cover to consider ($, lump sum input)</label><input id="ins-trauma" type="number" inputmode="decimal" min="0" step="1000" placeholder="e.g. 150000"></div>
-<button type="button" class="nt-btn ghost" id="ins-reset">↺ Clear</button></div>
-<div class="nt-card" id="ins-summary"><h2>INDICATIVE NEED</h2><div id="ins-out"></div>
-<div class="src-label"><span class="lbl-adv">Estimate only. Income protection typically replaces up to ~70% of income (plus super contributions cover in some policies); waiting period = how long before benefits start (longer = cheaper), benefit period = how long they pay (e.g. 2 years, 5 years, to age 65/70). Ownership (super vs retail), stepped vs level premiums, tax and Centrelink interactions to be advised separately. General information only, not personal advice.</span><span class="lbl-cli">Income protection usually pays about 70% of your income while you can't work. The waiting period is how long until payments start; the benefit period is how long they last. General information only, not personal advice.</span></div></div></div>
-</section>
 
 <section id="goals" class="nt-view" aria-label="Goals and Life Events">
 <div class="leg-head"><div class="mode-switch" role="group" aria-label="View mode: Adviser or Client"><button type="button" data-mode="adviser" class="on" aria-pressed="true">Adviser</button><button type="button" data-mode="client" aria-pressed="false">Client</button></div><h1>⚑ GOALS &amp; LIFE EVENTS</h1>
@@ -1696,7 +1677,7 @@ body.client .nt-tag{font-size:12px;letter-spacing:0;text-transform:none;border-r
 <p class="nt-help" id="sp-copy-msg"></p>
 </section>
 <script>
-/* ===== New tabs: Cash Flow, Centrelink, Super & Tax, Insurance, Goals, Next Steps, Strategy Paper ===== */
+/* ===== New tabs: Cash Flow, Centrelink, Super & Tax, Goals, Next Steps, Strategy Paper ===== */
 (function(){
 "use strict";
 function $(id){return document.getElementById(id);}
@@ -1829,43 +1810,6 @@ if($('cl-single')){
 window.__centrelink={calc:clCalc,deemed:clDeemed,rates:CL};
 clToggle();
 
-/* ---------- 5. Insurance needs ---------- */
-function insCalc(o){
- var incomeNeed=o.discount>0?o.income*(1-Math.pow(1+o.discount/100,-o.years))/(o.discount/100):o.income*o.years;
- var gross=o.debts+incomeNeed+o.education+o.final;
- var net=Math.max(0,gross-o.existing-o.assets);
- return {incomeNeed:incomeNeed,gross:gross,net:net,ipMonthly:o.income*0.70/12,ipAnnual:o.income*0.70};
-}
-function insOut(){
- var out=$('ins-out');if(!out)return;
- var r=insCalc({debts:num('ins-debts'),income:num('ins-income'),years:num('ins-years'),discount:num('ins-discount'),
-  education:num('ins-education'),final:num('ins-final'),existing:num('ins-existing'),assets:num('ins-assets')});
- out.innerHTML='<div class="nt-verdict"><div class="nt-big">'+money(r.net)+'</div>'
-  +'<p>'+advCli('Indicative additional Life/TPD cover need (gross need '+money(r.gross)+' less existing cover and earmarked assets).',
-                 'That is the rough extra cover that would clear debts, replace income and cover costs, after counting cover and assets you already have.')+'</p></div>'
-  +'<div class="nt-wrap"><table class="nt-table"><tbody>'
-  +'<tr><td>Debts to clear</td><td>'+money(num('ins-debts'))+'</td></tr>'
-  +'<tr><td>Income replacement ('+num('ins-years')+' years'+(num('ins-discount')>0?', discounted at '+num('ins-discount')+'% p.a.':'')+')</td><td>'+money(r.incomeNeed)+'</td></tr>'
-  +'<tr><td>Child / education costs</td><td>'+money(num('ins-education'))+'</td></tr>'
-  +'<tr><td>Final expenses &amp; buffer</td><td>'+money(num('ins-final'))+'</td></tr>'
-  +'<tr><td><b>Gross need</b></td><td><b>'+money(r.gross)+'</b></td></tr>'
-  +'<tr><td>Less existing cover &amp; earmarked assets</td><td>−'+money(num('ins-existing')+num('ins-assets'))+'</td></tr>'
-  +'<tr><td><b>Indicative additional need</b></td><td><b>'+money(r.net)+'</b></td></tr>'
-  +'<tr><td>Income protection at 70% of income</td><td><b>'+money(r.ipMonthly)+'/month</b> ('+money(r.ipAnnual)+'/yr)</td></tr>'
-  +'<tr><td>Trauma cover to consider (input)</td><td>'+money(num('ins-trauma'))+'</td></tr>'
-  +'</tbody></table></div>'
-  +'<p class="nt-help">'+advCli('Assumptions: lump-sum need as above; no allowance for tax on benefits, superannuation death benefit tax to non-dependants, Centrelink, or investment earnings beyond the discount rate chosen. Affordability, stepped vs level, ownership and underwriting to be advised. Estimate only.',
-                                 'This is a guide only. Cost, health questions and the right type of cover all need a proper discussion.')+'</p>';
-}
-if($('ins-debts')){
- ['ins-debts','ins-income','ins-years','ins-discount','ins-education','ins-final','ins-existing','ins-assets','ins-trauma']
-  .forEach(function(id){$(id).addEventListener('input',insOut);});
- $('ins-reset').addEventListener('click',function(){
-  ['ins-debts','ins-income','ins-education','ins-final','ins-existing','ins-assets','ins-trauma'].forEach(function(id){$(id).value='';});
-  $('ins-years').value='10';$('ins-discount').value='0';insOut();});
-}
-window.__insurance={calc:insCalc};
-insOut();
 
 /* ---------- 6. Goals & Life Events ---------- */
 var glItems=[];
@@ -5006,7 +4950,7 @@ init();
   function show(view){
     btns.forEach(function(b){b.classList.toggle('on',b.dataset.view===view||(view==='watchlist'||view==='news')&&b.dataset.view===view);});
     var leg=view==='legislation';var mac=view==='macro';var fin=view==='financial-markets';var modv=view==='modelling';var facv=view==='factors';var agv=view==='agenda';
-    var ntViews=['cash-flow','centrelink','super-tax','insurance','goals','next-steps','strategy-paper'];
+    var ntViews=['cash-flow','centrelink','super-tax','goals','next-steps','strategy-paper'];
     var ntv=ntViews.indexOf(view)>=0;
     document.body.classList.toggle('legview',leg);document.body.classList.toggle('macroview',mac);document.body.classList.toggle('finview',fin);document.body.classList.toggle('modview',modv);document.body.classList.toggle('facview',facv);document.body.classList.toggle('agview',agv);document.body.classList.toggle('ntview',ntv);document.getElementById('factors').classList.toggle('open',facv);document.getElementById('agenda').classList.toggle('open',agv);
     ntViews.forEach(function(v){var el=document.getElementById(v);if(el)el.classList.toggle('open',v===view);});document.getElementById('modelling').classList.toggle('open',modv);if(modv&&window.loadModelling)window.loadModelling();document.getElementById('macro').classList.toggle('open',mac);document.getElementById('finmarkets').classList.toggle('open',fin);if(fin&&window.loadFin)window.loadFin();if(fin&&window.loadReturnTables)window.loadReturnTables('fin');
@@ -5018,7 +4962,7 @@ init();
     try{history.replaceState(null,'','#'+view);}catch(e){}
   }
   btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.view);});});
-  if(location.hash==='#legislation')show('legislation');if(location.hash==='#macro')show('macro');if(location.hash==='#financial-markets')show('financial-markets');if(location.hash==='#modelling')show('modelling');if(location.hash==='#factors')show('factors');if(location.hash==='#agenda')show('agenda');['#cash-flow','#centrelink','#super-tax','#insurance','#goals','#next-steps','#strategy-paper'].forEach(function(h){if(location.hash===h)show(h.slice(1));});
+  if(location.hash==='#legislation')show('legislation');if(location.hash==='#macro')show('macro');if(location.hash==='#financial-markets')show('financial-markets');if(location.hash==='#modelling')show('modelling');if(location.hash==='#factors')show('factors');if(location.hash==='#agenda')show('agenda');['#cash-flow','#centrelink','#super-tax','#goals','#next-steps','#strategy-paper'].forEach(function(h){if(location.hash===h)show(h.slice(1));});
   var fbtns=document.querySelectorAll('#legfilters .fbtn');
   fbtns.forEach(function(b){b.addEventListener('click',function(){
     fbtns.forEach(function(x){x.classList.toggle('on',x===b);});
@@ -5421,7 +5365,7 @@ window.__returns={computeReturns:computeReturns,PERIODS:PERIODS};
 (function(){
 "use strict";
 var wrap=document.createElement('span'); wrap.id='pdfwrap';
-var PDF_SECTIONS=[['agenda','Agenda'],['goals','Goals & Life Events'],['cashflow','Cash Flow & Position'],['modelling','Modelling'],['strategypaper','Strategy Paper'],['nextsteps','Next Steps'],['centrelink','Centrelink Estimator'],['supertax','Super & Tax'],['insurance','Insurance Needs'],['markets','Markets'],['legislation','Legislation'],['macro','Macro'],['financial','Financial Markets'],['factors','Dimensional & Factors'],['news','News']];
+var PDF_SECTIONS=[['agenda','Agenda'],['goals','Goals & Life Events'],['cashflow','Cash Flow & Position'],['modelling','Modelling'],['strategypaper','Strategy Paper'],['nextsteps','Next Steps'],['centrelink','Centrelink Estimator'],['supertax','Super & Tax'],['markets','Markets'],['legislation','Legislation'],['macro','Macro'],['financial','Financial Markets'],['factors','Dimensional & Factors'],['news','News']];
 wrap.innerHTML='<button class="hbtn" id="pdfbtn" type="button" aria-haspopup="true" aria-expanded="false">⬇ PDF REPORT</button>'
  +'<span id="pdfmenu" role="menu"><span class="pdf-note">Download a PDF of terminal data as currently loaded, with sources &amp; dates.</span>'
  +'<div class="pdf-h">Version</div><div class="pdf-seg">'
@@ -5445,7 +5389,7 @@ function curSection(){
   var v=on?on.dataset.view:'markets';
   return {markets:'markets',watchlist:'markets',legislation:'legislation',macro:'macro',
     'financial-markets':'financial',modelling:'modelling',factors:'factors',agenda:'agenda',news:'news',
-    'cash-flow':'cashflow',centrelink:'centrelink','super-tax':'supertax',insurance:'insurance',goals:'goals','next-steps':'nextsteps','strategy-paper':'strategypaper'}[v]||'markets';
+    'cash-flow':'cashflow',centrelink:'centrelink','super-tax':'supertax',goals:'goals','next-steps':'nextsteps','strategy-paper':'strategypaper'}[v]||'markets';
 }
 function paintMenu(){
   menu.querySelectorAll('[data-rpt]').forEach(function(b){b.classList.toggle('sel',b.dataset.rpt===pdfVersion);});
@@ -5456,7 +5400,7 @@ btn.addEventListener('click',function(e){
   e.stopPropagation();
   if(!menu.classList.contains('open')){
     pdfVersion=curMode();
-    pdfScope=(['modelling','agenda','goals','cashflow','strategypaper','nextsteps','centrelink','supertax','insurance'].indexOf(curSection())>=0)?'page':'all';
+    pdfScope=(['modelling','agenda','goals','cashflow','strategypaper','nextsteps','centrelink','supertax'].indexOf(curSection())>=0)?'page':'all';
     paintMenu();
   }
   menu.classList.toggle('open');
@@ -5639,12 +5583,12 @@ function buildReportEl(version,scope){
   var typeLabel=version==='client'?'Client Report':'Adviser Report';
   var r=document.createElement('div');
   r.id='print-report'; r.className='rpt-'+version;
-  var ALL=['agenda','goals','cashflow','modelling','strategypaper','nextsteps','centrelink','supertax','insurance','markets','legislation','macro','financial','factors','news'];
-  var TITLES={agenda:'Meeting agenda',goals:'Goals & life events',cashflow:'Cash flow & position',modelling:'Modelling — will the money last?',strategypaper:'Strategy paper — strategies proposed',nextsteps:'Next steps — agreed actions',centrelink:'Centrelink — Age Pension estimate',supertax:'Super & tax FY2026–27',insurance:'Insurance needs',markets:'Markets snapshot',legislation:'Legislation',macro:'Macroeconomics',financial:'Financial markets — last 12 months',factors:'Dimensional & Factors — have the tilts added value?',news:'News headlines'};
+  var ALL=['agenda','goals','cashflow','modelling','strategypaper','nextsteps','centrelink','supertax','markets','legislation','macro','financial','factors','news'];
+  var TITLES={agenda:'Meeting agenda',goals:'Goals & life events',cashflow:'Cash flow & position',modelling:'Modelling — will the money last?',strategypaper:'Strategy paper — strategies proposed',nextsteps:'Next steps — agreed actions',centrelink:'Centrelink — Age Pension estimate',supertax:'Super & tax FY2026–27',markets:'Markets snapshot',legislation:'Legislation',macro:'Macroeconomics',financial:'Financial markets — last 12 months',factors:'Dimensional & Factors — have the tilts added value?',news:'News headlines'};
   var explicit=Array.isArray(scope);
   var include=(explicit?scope:ALL).filter(function(k){return ALL.indexOf(k)>=0;});
   if(!explicit&&!window.__modellingRun)include=include.filter(function(k){return k!=='modelling';});
-  if(!explicit)include=include.filter(function(k){return ['agenda','goals','cashflow','strategypaper','nextsteps','centrelink','insurance'].indexOf(k)<0;});
+  if(!explicit)include=include.filter(function(k){return ['agenda','goals','cashflow','strategypaper','nextsteps','centrelink'].indexOf(k)<0;});
   var whenShort=now.toLocaleString('en-AU',{timeZone:'Australia/Sydney',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true});
   var contents=include.map(function(k){return TITLES[k];}).concat(['Important information &amp; disclaimers']);
   r.innerHTML='<div class="rpt-running">Generated as at '+whenShort+' (Australia/Sydney)</div><div class="rpt-cover"><div class="rpt-brand">Parrott Market &amp; Policy Terminal</div>'
@@ -5685,7 +5629,6 @@ function buildReportEl(version,scope){
     nextsteps:function(){return [cleanClone(document.getElementById('ns-summary'),version)];},
     centrelink:function(){return [cleanClone(sectionEl('centrelink'),version)];},
     supertax:function(){return [cleanClone(sectionEl('super-tax'),version)];},
-    insurance:function(){return [cleanClone(document.getElementById('ins-summary'),version)];},
     news:function(){return [cleanClone(panelByTable('news'),version)];}
   };
   include.forEach(function(k,i){ addSection((i+1)+' · '+TITLES[k],builders[k](),i===0); });
