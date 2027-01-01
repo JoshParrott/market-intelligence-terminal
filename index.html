@@ -261,7 +261,7 @@ body.client .mode-switch button:hover{color:#14508c}
 body.client .mode-switch button.on{background:#14508c;color:#fff}
 @media(max-width:640px){.mode-switch{margin:0 0 6px 8px}.mode-switch button{padding:5px 10px;font-size:11px}body.client .mode-switch button{padding:6px 12px;font-size:13px}header .mode-switch{order:5}}
 /* client view: simplify — hide adviser detail (sources, amendments, timelines, methodology) */
-body.client .adviser-only,body.client .leg-card .amend,body.client .leg-card .src,body.client .leg-timeline,body.client .ind-card .src{display:none!important}
+body.client .adviser-only,body.client .leg-card .amend,body.client .leg-timeline{display:none!important}
 
 /* ---------- live feeds + 12 month review ---------- */
 #review{display:none;max-width:1900px;margin:0 auto;padding:6px}
@@ -362,6 +362,21 @@ body.client .flash-up{animation-name:fuc}body.client .flash-dn{animation-name:fd
   .conv input{width:min(110px,38vw)}
   #dial-verdict{letter-spacing:1px}
 }
+
+/* ---------- source & date labels (both modes) ---------- */
+.src-label{color:var(--dim);font-size:10.5px;line-height:1.45;margin-top:5px;overflow-wrap:break-word}
+.src-label .kind{font-weight:700;letter-spacing:.6px;white-space:nowrap}
+.src-label .kind.live{color:var(--green)} .src-label .kind.snap{color:var(--amber2)} .src-label .kind.illus{color:var(--orange)} .src-label .kind.cache{color:var(--orange)}
+.lbl-cli{display:none} body.client .lbl-cli{display:inline} body.client .lbl-adv{display:none}
+body.client .src-label{font-size:13px;color:#5b6b7a}
+body.client .src-label .kind.live{color:#177245} body.client .src-label .kind.snap{color:#8a5a00} body.client .src-label .kind.illus,body.client .src-label .kind.cache{color:#b35400}
+body.client .leg-card .src,body.client .ind-card .src{display:block;font-size:13px;color:#5b6b7a}
+.leg-card .src,.ind-card .src{overflow-wrap:break-word}
+td.rate .snap-tag{display:block;font-size:9px;color:var(--amber2);letter-spacing:1px;font-weight:400}
+body.client td.rate .snap-tag{color:#8a5a00;font-size:11px;letter-spacing:0}
+body.client td.rate .live-tag{font-size:11px;letter-spacing:0}
+.leg-live .lbl-cli, .live-line .lbl-cli{color:inherit}
+.panel .src-label{padding:2px}
 </style>
 </head>
 <body>
@@ -411,23 +426,23 @@ body.client .flash-up{animation-name:fuc}body.client .flash-dn{animation-name:fd
         </span>
       </div>
       <canvas id="chart" width="900" height="300"></canvas>
-      <div id="chartstats"></div>
+      <div id="chartstats"></div><div class="src-label" id="lbl-chart" ><span class="lbl-adv"><span class="kind live">● LIVE · Source: CNBC bars (delayed) · loading…</span></span><span class="lbl-cli"><span class="kind live">Source: CNBC market data (delayed) · Loading…</span></span></div>
     </div>
   </section>
 
   <section class="panel c4">
     <h2>WORLD CLOCKS / SESSIONS <span class="sub">exchange hours, holidays excl.</span></h2>
-    <div class="body" id="clocks"></div>
+    <div class="body"><div id="clocks"></div><div class="src-label" id="lbl-clocks" ><span class="lbl-adv"><span class="kind live">● LIVE · Source: device clock (IANA time zones) · session hours scheduled, holidays excluded</span></span><span class="lbl-cli"><span class="kind live">Source: your device clock · Exchange opening hours only — public holidays not shown</span></span></div></div>
   </section>
 
   <section class="panel c4">
     <h2>INDICES</h2>
-    <div class="body"><table id="indices"></table></div>
+    <div class="body"><table id="indices"></table><div class="src-label" id="lbl-indices" ><span class="lbl-adv"><span class="kind live">● LIVE · Source: CNBC delayed quotes · loading…</span></span><span class="lbl-cli"><span class="kind live">Source: CNBC market prices (delayed) · Loading…</span></span></div></div>
   </section>
 
   <section class="panel c4">
     <h2>ASX BIG NAMES <span class="sub">click to chart</span></h2>
-    <div class="body"><table id="asx"></table></div>
+    <div class="body"><table id="asx"></table><div class="src-label" id="lbl-asx" ><span class="lbl-adv"><span class="kind live">● LIVE · Source: CNBC delayed quotes · loading…</span></span><span class="lbl-cli"><span class="kind live">Source: CNBC market prices (delayed) · Loading…</span></span></div></div>
   </section>
 
   <section class="panel c4">
@@ -438,36 +453,36 @@ body.client .flash-up{animation-name:fuc}body.client .flash-dn{animation-name:fd
         <input id="wlinput" placeholder="Add ticker e.g. RIO, VGS, MSFT" aria-label="Add to watchlist">
         <button class="hbtn" type="submit">+ ADD</button>
       </form>
-      <div class="hint">ASX codes can be typed bare. Stored in your browser only.</div>
+      <div class="hint">ASX codes can be typed bare. Stored in your browser only.</div><div class="src-label" id="lbl-watchlist" ><span class="lbl-adv"><span class="kind live">● LIVE · Source: CNBC delayed quotes · loading…</span></span><span class="lbl-cli"><span class="kind live">Source: CNBC market prices (delayed) · Loading…</span></span></div>
     </div>
   </section>
 
   <section class="panel c3">
     <h2>FX</h2>
-    <div class="body"><table id="fx"></table></div>
+    <div class="body"><table id="fx"></table><div class="src-label" id="lbl-fx" ><span class="lbl-adv"><span class="kind live">● LIVE · Source: CNBC delayed quotes · loading…</span></span><span class="lbl-cli"><span class="kind live">Source: CNBC market prices (delayed) · Loading…</span></span></div></div>
   </section>
 
   <section class="panel c3">
     <h2>COMMODITIES <span class="sub">USD</span></h2>
-    <div class="body"><table id="commodities"></table></div>
+    <div class="body"><table id="commodities"></table><div class="src-label" id="lbl-commodities" ><span class="lbl-adv"><span class="kind live">● LIVE · Source: CNBC delayed quotes · loading…</span></span><span class="lbl-cli"><span class="kind live">Source: CNBC market prices (delayed) · Loading…</span></span></div></div>
   </section>
 
   <section class="panel c3">
     <h2>CRYPTO <span class="sub">CoinGecko</span></h2>
-    <div class="body"><table id="crypto"></table></div>
+    <div class="body"><table id="crypto"></table><div class="src-label" id="lbl-crypto" ><span class="lbl-adv"><span class="kind live">● LIVE · Source: CoinGecko · loading…</span></span><span class="lbl-cli"><span class="kind live">Source: CoinGecko crypto prices · Loading…</span></span></div></div>
   </section>
 
   <section class="panel c3">
     <h2>US YIELDS / MOVERS</h2>
     <div class="body">
       <table id="yields"></table>
-      <div id="movers" style="padding-top:4px"></div>
+      <div id="movers" style="padding-top:4px"></div><div class="src-label" id="lbl-yields" ><span class="lbl-adv"><span class="kind live">● LIVE · Source: CNBC delayed quotes (AU/US yields + movers) · loading…</span></span><span class="lbl-cli"><span class="kind live">Source: CNBC market prices (delayed) · Loading…</span></span></div>
     </div>
   </section>
 
   <section class="panel c7">
     <h2>ASX HEATMAP <span class="sub">day % change</span></h2>
-    <div class="body"><div id="heat"></div></div>
+    <div class="body"><div id="heat"></div><div class="src-label" id="lbl-heat" ><span class="lbl-adv"><span class="kind live">● LIVE · Source: CNBC delayed ASX quotes · loading…</span></span><span class="lbl-cli"><span class="kind live">Source: CNBC share prices (delayed) · Loading…</span></span></div></div>
   </section>
 
   <section class="panel c5">
@@ -481,18 +496,18 @@ body.client .flash-up{animation-name:fuc}body.client .flash-dn{animation-name:fd
         <span id="convout">—</span>
       </div>
       <div class="hint" id="convnote">Rates from the FX panel above. For planning only — banks/exchanges add a margin.</div>
-      <div id="audpanel" style="padding-top:2px"></div>
+      <div id="audpanel" style="padding-top:2px"></div><div class="src-label" id="lbl-converter" ><span class="lbl-adv"><span class="kind live">● LIVE · Source: CNBC FX panel rates (delayed, indicative mid-rate) · loading…</span></span><span class="lbl-cli"><span class="kind live">Source: CNBC exchange rates (delayed, indicative) · Loading…</span></span></div>
     </div>
   </section>
 
   <section class="panel c12">
     <h2 id="news-panel">NEWS <span class="sub" id="newssrc">ABC Business / BBC Business via RSS</span></h2>
-    <div class="body" id="news"><span class="unavail">Loading headlines…</span></div>
+    <div class="body"><div id="news"><span class="unavail">Loading headlines…</span></div><div class="src-label" id="lbl-news" ><span class="lbl-adv"><span class="kind live">● LIVE · Source: ABC/BBC RSS via rss2json · loading…</span></span><span class="lbl-cli"><span class="kind live">Source: ABC / BBC headlines · Loading…</span></span></div></div>
   </section>
 </main>
 <section id="legislation" aria-label="Legislation">
 <div class="leg-head"><div class="mode-switch" role="group" aria-label="View mode: Adviser or Client"><button type="button" data-mode="adviser" class="on" aria-pressed="true">Adviser</button><button type="button" data-mode="client" aria-pressed="false">Client</button></div><h1>§ LEGISLATION</h1>
-<p class="adviser-only">Key Commonwealth legislation before Parliament or recently passed, filtered for a financial adviser with Centrelink and investment-property clients. <b style="color:var(--amber2)">Last checked 1 Jan 2027.</b> This is a static snapshot — stages change when Parliament sits (returns 2 Feb 2027); always verify at <a href="https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation" target="_blank" rel="noopener">aph.gov.au Bills</a> before advising. General information only, not financial advice.</p><p class="live-line" id="leglive">Bill stages: checking live Parliament feed… (snapshot 1 Jan 2027 shown until it loads)</p>
+<p class="adviser-only">Key Commonwealth legislation before Parliament or recently passed, filtered for a financial adviser with Centrelink and investment-property clients. <b style="color:var(--amber2)">Last checked 1 Jan 2027.</b> This is a static snapshot — stages change when Parliament sits (returns 2 Feb 2027); always verify at <a href="https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation" target="_blank" rel="noopener">aph.gov.au Bills</a> before advising. General information only, not financial advice.</p><div class="src-label" id="lbl-leg-head" ><span class="lbl-adv"><span class="kind snap">◐ MIXED · Bill stages: LIVE Parliament of Australia feed via billwatch (rebuilt twice daily) where marked · Summaries/amendments: SNAPSHOT checked 1 Jan 2027, sources linked on each card</span></span><span class="lbl-cli"><span class="kind snap">Bill stages update automatically from Parliament of Australia data where marked “Live”. Summaries were checked on 1 January 2027 — source links are on each card.</span></span></div><p class="live-line" id="leglive">Bill stages: checking live Parliament feed… (snapshot 1 Jan 2027 shown until it loads)</p>
 <div class="client-only client-note"><b>In plain English:</b> the key law changes that could affect Centrelink payments, investment property, super and tax — what stage each one is at, and what it means for you. General information only, not personal advice.</div>
 <div class="leg-filters" id="legfilters">
 <button class="fbtn on" data-f="all">All</button><button class="fbtn" data-f="Centrelink">Centrelink</button><button class="fbtn" data-f="Property">Property</button><button class="fbtn" data-f="Super">Super</button><button class="fbtn" data-f="Tax">Tax</button><button class="fbtn" data-f="Advice">Advice</button>
@@ -509,92 +524,92 @@ body.client .flash-up{animation-name:fuc}body.client .flash-dn{animation-name:fd
 <li><b>1 Jul 2027</b> — New CGT + negative-gearing rules start.</li></ul>
 <p class="why"><b>Why it matters:</b> Directly affects clients buying/selling investment property, sell/hold timing around 30 Jun 2027, trust ownership, and Centrelink means-test interactions still being drafted. Valuations/records at 30 Jun 2027 will matter.</p>
 <p class="amend"><b>Amendments / changes since first draft:</b> Yes — significant. Senate passed 33 amendments (30 Government, 3 Greens) including the SMSF residential LRBA ban (see below); tranche-2 clarifications followed in Tax Reform No. 3 (assent 2 Dec 2026); further detail is still exposure draft to 8 Jan 2027. Anything written before late June 2026 describes the proposal, not the final law.</p>
-<p class="src">Source: <a href="https://austax.tools/tax-insights/cgt-reform-legislated-what-passed-2026/" target="_blank" rel="noopener">AusTax final-law summary</a> · <a href="https://www.prattpartners.com.au/learning/federal-budget-2026-27-tax-reforms-status" target="_blank" rel="noopener">PRATT Partners status tracker</a> · <a href="https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation" target="_blank" rel="noopener">APH Bills</a></p></article></div>
+<p class="src">Source: <a href="https://austax.tools/tax-insights/cgt-reform-legislated-what-passed-2026/" target="_blank" rel="noopener">AusTax final-law summary</a> · <a href="https://www.prattpartners.com.au/learning/federal-budget-2026-27-tax-reforms-status" target="_blank" rel="noopener">PRATT Partners status tracker</a> · <a href="https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation" target="_blank" rel="noopener">APH Bills</a></p><p class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> Summary checked 1 Jan 2027 · source linked above · Stage below updates live from Parliament data where marked.</span><span class="lbl-cli"><span class="kind snap">Checked 1 Jan 2027</span> · Source linked above · Stage below updates live from Parliament data where marked.</span></p></article></div>
 <h2 class="leg-sec">BEFORE PARLIAMENT / NOT YET LAW (5)</h2><div class="leg-grid"><article class="leg-card" data-sec="before" data-tags="Advice Super" data-bill="r7575">
 <h3>Treasury Laws Amendment (Better Financial Frameworks and Other Measures) Bill 2026</h3><div class="tags"><span class="tag">Advice</span><span class="tag">Super</span></div>
 <span class="stage before">Before House of Reps — introduced 26 Nov 2026</span>
 <p class="dates">Introduced House 26 Nov 2026 · second reading moved same day</p><p>DBFO instalment: clarifies when super trustees may collectively charge members for personal (intra-fund) advice, via new regulation-making powers in SIS Act s99F. Also bankruptcy thresholds, DGR listings, crypto tax reporting, technical amendments. New adviser class, nudges and adviser-duty changes are NOT in this bill.</p>
 <p class="why"><b>Why it matters:</b> Shapes what advice funds can give/charge for vs what clients need a personal adviser for — retirement/pension advice topics may be prescribed.</p>
 <p class="amend"><b>Amendments / changes since first draft:</b> Bill largely follows Mar 2025 exposure draft; detail will sit in regulations not yet made. FSC opposed in current form (Dec 2026).</p>
-<p class="src">Source: <a href="https://www.mallesons.com/au/en/insights/latest-thinking/advice-through-superannuation-government-introduces-collective-charging-reforms.html" target="_blank" rel="noopener">King &amp; Wood Mallesons</a> · <a href="https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_before_Parliament?ps=10&sr=1&st=1" target="_blank" rel="noopener">APH Bills before Parliament</a></p></article><article class="leg-card" data-sec="before" data-tags="Tax Property" data-bill="r7566">
+<p class="src">Source: <a href="https://www.mallesons.com/au/en/insights/latest-thinking/advice-through-superannuation-government-introduces-collective-charging-reforms.html" target="_blank" rel="noopener">King &amp; Wood Mallesons</a> · <a href="https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_before_Parliament?ps=10&sr=1&st=1" target="_blank" rel="noopener">APH Bills before Parliament</a></p><p class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> Summary checked 1 Jan 2027 · source linked above · Stage below updates live from Parliament data where marked.</span><span class="lbl-cli"><span class="kind snap">Checked 1 Jan 2027</span> · Source linked above · Stage below updates live from Parliament data where marked.</span></p></article><article class="leg-card" data-sec="before" data-tags="Tax Property" data-bill="r7566">
 <h3>Treasury Laws Amendment (Tax Reform No. 4) Bill 2026</h3><div class="tags"><span class="tag">Tax</span><span class="tag">Property</span></div>
 <span class="stage before">Before Senate — committee report due 18 Mar 2027</span>
 <p class="dates">Introduced 27 Oct 2026 · passed House 29 Oct · Senate committee referral 26 Nov 2026 · submissions close 5 Feb 2027</p><p>Innovative Business CGT Concession (50% discount for eligible start-up investors/founders/employees, exempt from 30% CGT minimum tax), R&amp;D tax incentive changes, venture capital incentives, monthly PAYG instalments, EV FBT phase-in from 1 Apr 2027.</p>
 <p class="why"><b>Why it matters:</b> CGT concession carve-out matters for clients with start-up/employee shares; EV FBT timing is the urgent one.</p>
 <p class="amend"><b>Amendments / changes since first draft:</b> Referred to Senate Economics Committee on last sitting day 2026; extra exposure draft on IBCC detail released 30 Nov 2026 (consultation to 8 Jan 2027). Not law.</p>
-<p class="src">Source: <a href="https://www.bdo.com.au/en-au/insights/tax/articles/r-d-innovation-and-discretionary-trust-tax-reforms-further-consultation-underway" target="_blank" rel="noopener">BDO</a> · <a href="https://www.taxathand.com/article/42041/Australia/2026/Weekly-tax-round-up-30-November-2026" target="_blank" rel="noopener">Deloitte tax@hand</a></p></article><article class="leg-card" data-sec="before" data-tags="Property Tax Centrelink">
+<p class="src">Source: <a href="https://www.bdo.com.au/en-au/insights/tax/articles/r-d-innovation-and-discretionary-trust-tax-reforms-further-consultation-underway" target="_blank" rel="noopener">BDO</a> · <a href="https://www.taxathand.com/article/42041/Australia/2026/Weekly-tax-round-up-30-November-2026" target="_blank" rel="noopener">Deloitte tax@hand</a></p><p class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> Summary checked 1 Jan 2027 · source linked above · Stage below updates live from Parliament data where marked.</span><span class="lbl-cli"><span class="kind snap">Checked 1 Jan 2027</span> · Source linked above · Stage below updates live from Parliament data where marked.</span></p></article><article class="leg-card" data-sec="before" data-tags="Property Tax Centrelink">
 <h3>CGT / negative gearing / trust tranche-2 exposure drafts</h3><div class="tags"><span class="tag">Property</span><span class="tag">Tax</span><span class="tag">Centrelink</span></div>
 <span class="stage draft">Exposure draft — consultation closes 8 Jan 2027</span>
 <p class="dates">Released 30 Nov 2026 · submissions close 8 Jan 2027</p><p>Further draft rules: CGT roll-overs incl. deceased estates, partnerships, main-residence exemption interaction with deemed sale at 1 Jul 2027, loss-quarantining vs means-tested income thresholds, trust election timing.</p>
 <p class="why"><b>Why it matters:</b> The means-test interaction is key for Centrelink clients with rental losses; main-residence detail affects downsizers.</p>
 <p class="amend"><b>Amendments / changes since first draft:</b> This IS the post-first-draft detail — proposed only, may change before introduction. Do not advise as law.</p>
-<p class="src">Source: <a href="https://trinitygroup.com.au/post/negative-gearing-cgt-changes-law/" target="_blank" rel="noopener">Trinity Group</a> · <a href="https://www.prattpartners.com.au/reform" target="_blank" rel="noopener">PRATT reform tracker</a></p></article><article class="leg-card" data-sec="before" data-tags="Super Advice">
+<p class="src">Source: <a href="https://trinitygroup.com.au/post/negative-gearing-cgt-changes-law/" target="_blank" rel="noopener">Trinity Group</a> · <a href="https://www.prattpartners.com.au/reform" target="_blank" rel="noopener">PRATT reform tracker</a></p><p class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> Summary checked 1 Jan 2027 · source linked above · Stage: snapshot checked 1 Jan 2027 (no live bill feed for this item).</span><span class="lbl-cli"><span class="kind snap">Checked 1 Jan 2027</span> · Source linked above · Stage: snapshot checked 1 Jan 2027 (no live bill feed for this item).</span></p></article><article class="leg-card" data-sec="before" data-tags="Super Advice">
 <h3>SMSF set-up safeguards &amp; $295 supervisory levy</h3><div class="tags"><span class="tag">Super</span><span class="tag">Advice</span></div>
 <span class="stage draft">Announced — not yet law, no bill/start date</span>
 <p class="dates">Announced 19 Aug 2026 · confirmed MYEFO 11 Dec 2026 · ATO: not yet law</p><p>ATO power to block rollovers into new SMSFs under fraud/abuse investigation, mandatory trustee education before registration, uniquely identifiable bank accounts, upfront written investment strategy, levy $259 → $295 paid from establishment.</p>
 <p class="why"><b>Why it matters:</b> New SMSF set-ups will get slower/more homework; warn clients not to budget $295 yet — current levy remains $259.</p>
 <p class="amend"><b>Amendments / changes since first draft:</b> No bill introduced as at Dec 2026; consultation continuing. Related draft: stopping family-violence perpetrators receiving victims’ death benefits, comments to 29 Jan 2027.</p>
-<p class="src">Source: <a href="https://aussietax.au/smsf-levy-rises-295/" target="_blank" rel="noopener">Aussie Tax (ATO/MYEFO)</a> · <a href="https://www.pbis.co/blog/smsf-tax-year-in-review-2026/" target="_blank" rel="noopener">PBIS year in review</a></p></article><article class="leg-card" data-sec="before" data-tags="Centrelink" data-bill="s1466">
+<p class="src">Source: <a href="https://aussietax.au/smsf-levy-rises-295/" target="_blank" rel="noopener">Aussie Tax (ATO/MYEFO)</a> · <a href="https://www.pbis.co/blog/smsf-tax-year-in-review-2026/" target="_blank" rel="noopener">PBIS year in review</a></p><p class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> Summary checked 1 Jan 2027 · source linked above · Stage: snapshot checked 1 Jan 2027 (no live bill feed for this item).</span><span class="lbl-cli"><span class="kind snap">Checked 1 Jan 2027</span> · Source linked above · Stage: snapshot checked 1 Jan 2027 (no live bill feed for this item).</span></p></article><article class="leg-card" data-sec="before" data-tags="Centrelink" data-bill="s1466">
 <h3>Social Security Amendment (Responding to Robodebt) Bill 2025 [No. 2]</h3><div class="tags"><span class="tag">Centrelink</span></div>
 <span class="stage before">Before Senate — private senator’s bill</span>
 <p class="dates">Introduced Senate 26 Aug 2025 (Sen. Allman-Payne) · still before Senate</p><p>Would amend social security/family assistance/student law to implement Robodebt Royal Commission recommendations on debts and automated recovery.</p>
 <p class="why"><b>Why it matters:</b> Centrelink debt rules for clients with historic debts — but private bill, low passage prospects without Government support.</p>
 <p class="amend"><b>Amendments / changes since first draft:</b> House twin (Wilkie MP) was removed from Notice Paper 24 Mar 2026 and is not proceeding; Senate [No. 2] remains.</p>
-<p class="src">Source: <a href="https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7355" target="_blank" rel="noopener">APH bill page (House twin)</a></p></article></div>
+<p class="src">Source: <a href="https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7355" target="_blank" rel="noopener">APH bill page (House twin)</a></p><p class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> Summary checked 1 Jan 2027 · source linked above · Stage below updates live from Parliament data where marked.</span><span class="lbl-cli"><span class="kind snap">Checked 1 Jan 2027</span> · Source linked above · Stage below updates live from Parliament data where marked.</span></p></article></div>
 <h2 class="leg-sec">RECENTLY PASSED / COMMENCED (8)</h2><div class="leg-grid"><article class="leg-card" data-sec="law" data-tags="Tax Property" data-bill="r7555">
 <h3>Discretionary trust 30% minimum tax (Tax Reform No. 3)</h3><div class="tags"><span class="tag">Tax</span><span class="tag">Property</span></div>
 <span class="stage law">Law — assent 2 Dec 2026 · applies 1 Jul 2028</span>
 <p class="dates">Senate passed with amendments 25 Nov 2026 · House agreed 26 Nov · assent 2 Dec 2026 (Acts 112–113)</p><p>30% minimum tax on net income of certain discretionary trusts from 2028–29; fixed/managed/charitable/super trusts excluded. Three-year CGT roll-over from 1 Jul 2027 to restructure out.</p>
 <p class="why"><b>Why it matters:</b> Family-trust property/business clients need restructure decisions well before 2028; roll-over window is the planning lever.</p>
 <p class="amend"><b>Amendments / changes since first draft:</b> Passed Senate with 6 Government amendments after Greens agreement; further exposure draft 30 Nov 2026 (extra election year etc.) is proposed only.</p>
-<p class="src">Source: <a href="https://au.andersen.com/december-2026-monthly-tax-update/" target="_blank" rel="noopener">Andersen Dec 2026 update</a></p></article><article class="leg-card" data-sec="law" data-tags="Super Tax" data-bill="r7437">
+<p class="src">Source: <a href="https://au.andersen.com/december-2026-monthly-tax-update/" target="_blank" rel="noopener">Andersen Dec 2026 update</a></p><p class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> Summary checked 1 Jan 2027 · source linked above · Stage below updates live from Parliament data where marked.</span><span class="lbl-cli"><span class="kind snap">Checked 1 Jan 2027</span> · Source linked above · Stage below updates live from Parliament data where marked.</span></p></article><article class="leg-card" data-sec="law" data-tags="Super Tax" data-bill="r7437">
 <h3>Division 296 — extra tax on super balances over $3m</h3><div class="tags"><span class="tag">Super</span><span class="tag">Tax</span></div>
 <span class="stage law">Law — assent 13 Mar 2026 · applies 1 Jul 2026</span>
 <p class="dates">Passed 10 Mar 2026 · assent 13 Mar 2026 · first year 2026–27 · LISTO rise 1 Jul 2027</p><p>Extra 15% on earnings attributable to balance $3m–$10m, further 10% above $10m; realised earnings only; thresholds CPI-indexed. LISTO threshold $37k→$45k, max $500→$810 from 1 Jul 2027.</p>
 <p class="why"><b>Why it matters:</b> SMSF/high-balance clients: 30 Jun 2027 balance is first test date; asset values/cost bases at 30 Jun 2026 feed calculations.</p>
 <p class="amend"><b>Amendments / changes since first draft:</b> Redesigned vs lapsed 2023 bill: unrealised-gains tax dropped, $10m tier + indexation added. ATO draft guidance comments close Jan–Feb 2027.</p>
-<p class="src">Source: <a href="https://www.aperio.com.au/insights/division-296-tax-super-over-3-million" target="_blank" rel="noopener">Aperio (checked 17 Dec 2026)</a> · <a href="https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/bd/bd2526/26bd048" target="_blank" rel="noopener">APH Bills Digest</a></p></article><article class="leg-card" data-sec="law" data-tags="Super" data-bill="r7373">
+<p class="src">Source: <a href="https://www.aperio.com.au/insights/division-296-tax-super-over-3-million" target="_blank" rel="noopener">Aperio (checked 17 Dec 2026)</a> · <a href="https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/bd/bd2526/26bd048" target="_blank" rel="noopener">APH Bills Digest</a></p><p class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> Summary checked 1 Jan 2027 · source linked above · Stage below updates live from Parliament data where marked.</span><span class="lbl-cli"><span class="kind snap">Checked 1 Jan 2027</span> · Source linked above · Stage below updates live from Parliament data where marked.</span></p></article><article class="leg-card" data-sec="law" data-tags="Super" data-bill="r7373">
 <h3>Payday Super</h3><div class="tags"><span class="tag">Super</span></div>
 <span class="stage law">In force — from 1 Jul 2026</span>
 <p class="dates">Act 2025 · commenced 1 Jul 2026 · first-year ATO compliance approach to 30 Jun 2027</p><p>Employers pay 12% SG on qualifying earnings each payday; fund must receive within 7 business days. Transitional relief (Tax Reform No. 3) disregards some June-2026-quarter contributions for 2026–27 concessional caps.</p>
 <p class="why"><b>Why it matters:</b> Employed clients see super land each pay; salary-sacrifice/cap planning in transition year needs care.</p>
 <p class="amend"><b>Amendments / changes since first draft:</b> Transitional cap relief added later via Tax Reform No. 3 (assent 2 Dec 2026).</p>
-<p class="src">Source: <a href="https://www.egu.au/insights/payday-super-what-changes-on-1-july-2026-and-what-employers-need-to-address" target="_blank" rel="noopener">EGU payday super guide</a></p></article><article class="leg-card" data-sec="law" data-tags="Super Property">
+<p class="src">Source: <a href="https://www.egu.au/insights/payday-super-what-changes-on-1-july-2026-and-what-employers-need-to-address" target="_blank" rel="noopener">EGU payday super guide</a></p><p class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> Summary checked 1 Jan 2027 · source linked above · Stage below updates live from Parliament data where marked.</span><span class="lbl-cli"><span class="kind snap">Checked 1 Jan 2027</span> · Source linked above · Stage below updates live from Parliament data where marked.</span></p></article><article class="leg-card" data-sec="law" data-tags="Super Property">
 <h3>SMSF ban on new residential-property LRBAs</h3><div class="tags"><span class="tag">Super</span><span class="tag">Property</span></div>
 <span class="stage law">Commenced 10 Aug 2026</span>
 <p class="dates">Greens amendment agreed 23 Jun 2026 · assent 26 Jun · commenced 10 Aug 2026</p><p>New limited recourse borrowing arrangements can only acquire business real property. Existing residential LRBAs grandfathered and can be refinanced; nothing must be sold.</p>
 <p class="why"><b>Why it matters:</b> Clients planning SMSF residential property with borrowing: that door closed Aug 2026; commercial property still possible.</p>
 <p class="amend"><b>Amendments / changes since first draft:</b> Not in original Budget bill — added by Senate amendment as price of Greens support for Tax Reform No. 1.</p>
-<p class="src">Source: <a href="https://wealthlab.com.au/smsf-rule-changes-2026/" target="_blank" rel="noopener">Wealthlab SMSF changes</a></p></article><article class="leg-card" data-sec="law" data-tags="Centrelink Tax" data-bill="r7564">
+<p class="src">Source: <a href="https://wealthlab.com.au/smsf-rule-changes-2026/" target="_blank" rel="noopener">Wealthlab SMSF changes</a></p><p class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> Summary checked 1 Jan 2027 · source linked above · Stage: snapshot checked 1 Jan 2027 (no live bill feed for this item).</span><span class="lbl-cli"><span class="kind snap">Checked 1 Jan 2027</span> · Source linked above · Stage: snapshot checked 1 Jan 2027 (no live bill feed for this item).</span></p></article><article class="leg-card" data-sec="law" data-tags="Centrelink Tax" data-bill="r7564">
 <h3>Private health insurance rebate — age uplift removed</h3><div class="tags"><span class="tag">Centrelink</span><span class="tag">Tax</span></div>
 <span class="stage law">Law — assent 2 Dec 2026 · starts 1 Apr 2027</span>
 <p class="dates">Introduced (No. 2) 15 Oct 2026 · passed 25 Nov · assent 2 Dec 2026 (Act 116)</p><p>From 1 Apr 2027 over-65s get under-65 rebate % for their income tier — UNLESS policy covers an Age Pension recipient, who keeps higher age-based rebate.</p>
 <p class="why"><b>Why it matters:</b> Self-funded retiree clients 65+ pay more from Apr 2027; part-pensioners protected — check pension status before cancelling cover.</p>
 <p class="amend"><b>Amendments / changes since first draft:</b> As introduced it removed uplift for everyone; House crossbench amendments 25 Nov 2026 added Age Pension carve-out.</p>
-<p class="src">Source: <a href="https://bpag.net.au/guides/private-health-insurance-rebate-changes" target="_blank" rel="noopener">BPAG rebate guide</a></p></article><article class="leg-card" data-sec="law" data-tags="Centrelink" data-bill="r7515">
+<p class="src">Source: <a href="https://bpag.net.au/guides/private-health-insurance-rebate-changes" target="_blank" rel="noopener">BPAG rebate guide</a></p><p class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> Summary checked 1 Jan 2027 · source linked above · Stage below updates live from Parliament data where marked.</span><span class="lbl-cli"><span class="kind snap">Checked 1 Jan 2027</span> · Source linked above · Stage below updates live from Parliament data where marked.</span></p></article><article class="leg-card" data-sec="law" data-tags="Centrelink" data-bill="r7515">
 <h3>Social Security Technical Changes No. 2 Act 2026</h3><div class="tags"><span class="tag">Centrelink</span></div>
 <span class="stage law">Law — assent 26 Nov 2026</span>
 <p class="dates">Assent 26 Nov 2026 (Act 107 of 2026)</p><p>Technical/administrative amendments across social security, family assistance and child support, incl. automated decision-making for advances and small-debt waiver threshold indexation ($260).</p>
 <p class="why"><b>Why it matters:</b> Mostly back-office, but debt-waiver and advance rules touch Centrelink clients directly.</p>
 <p class="amend"><b>Amendments / changes since first draft:</b> Government technical bill; no headline rate changes — rates move by indexation (below).</p>
-<p class="src">Source: <a href="https://au.andersen.com/december-2026-monthly-tax-update/" target="_blank" rel="noopener">Andersen Dec 2026 update</a></p></article><article class="leg-card" data-sec="law" data-tags="Centrelink">
+<p class="src">Source: <a href="https://au.andersen.com/december-2026-monthly-tax-update/" target="_blank" rel="noopener">Andersen Dec 2026 update</a></p><p class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> Summary checked 1 Jan 2027 · source linked above · Stage below updates live from Parliament data where marked.</span><span class="lbl-cli"><span class="kind snap">Checked 1 Jan 2027</span> · Source linked above · Stage below updates live from Parliament data where marked.</span></p></article><article class="leg-card" data-sec="law" data-tags="Centrelink">
 <h3>Age Pension indexation &amp; deeming rate rise</h3><div class="tags"><span class="tag">Centrelink</span></div>
 <span class="stage law">Commenced 20 Sep 2026 (indexation)</span>
 <p class="dates">From 20 Sep 2026 · next indexation 20 Mar 2027</p><p>Max Age Pension $1,237.70/fn single, $1,866 couple combined. Deeming rose to 1.75% (first $66,800 single / $110,600 couple) and 3.75% above. Income free area $226/fn single, $396 couple.</p>
 <p class="why"><b>Why it matters:</b> Part-pensioners with financial assets may have lost pension from deeming rise despite rate increase — recheck entitlements.</p>
 <p class="amend"><b>Amendments / changes since first draft:</b> Not a bill — scheduled indexation + ministerial deeming determination.</p>
-<p class="src">Source: <a href="https://retireecentral.co/tips/age-pension-rates/" target="_blank" rel="noopener">Retiree Central rates (checked Dec 2026)</a></p></article><article class="leg-card" data-sec="law" data-tags="Property">
+<p class="src">Source: <a href="https://retireecentral.co/tips/age-pension-rates/" target="_blank" rel="noopener">Retiree Central rates (checked Dec 2026)</a></p><p class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> Summary checked 1 Jan 2027 · source linked above · Stage: snapshot checked 1 Jan 2027 (no live bill feed for this item).</span><span class="lbl-cli"><span class="kind snap">Checked 1 Jan 2027</span> · Source linked above · Stage: snapshot checked 1 Jan 2027 (no live bill feed for this item).</span></p></article><article class="leg-card" data-sec="law" data-tags="Property">
 <h3>Foreign buyer ban on established homes (extended)</h3><div class="tags"><span class="tag">Property</span></div>
 <span class="stage law">In force — ban to 30 Jun 2029</span>
 <p class="dates">Ban 1 Apr 2025 – 30 Jun 2029 · extended in 2026–27 Budget</p><p>Foreign persons incl. temporary residents cannot buy established dwellings until 30 Jun 2029 (was 31 Mar 2027); new dwellings/vacant land still possible with FIRB approval. 5% Deposit Scheme (no income caps/places since Oct 2025) and Help to Buy shared equity run alongside.</p>
 <p class="why"><b>Why it matters:</b> Affects competition for established stock and first-home-buyer clients comparing schemes (cannot combine 5% Deposit + Help to Buy).</p>
 <p class="amend"><b>Amendments / changes since first draft:</b> Extension announced Budget May 2026; FIRB guidance updated Jul 2026.</p>
-<p class="src">Source: <a href="https://ministers.treasury.gov.au/ministers/clare-oneil-2025/media-releases/more-homes-and-fair-go-first-home-buyers" target="_blank" rel="noopener">Treasury Ministers release</a></p></article></div>
+<p class="src">Source: <a href="https://ministers.treasury.gov.au/ministers/clare-oneil-2025/media-releases/more-homes-and-fair-go-first-home-buyers" target="_blank" rel="noopener">Treasury Ministers release</a></p><p class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> Summary checked 1 Jan 2027 · source linked above · Stage: snapshot checked 1 Jan 2027 (no live bill feed for this item).</span><span class="lbl-cli"><span class="kind snap">Checked 1 Jan 2027</span> · Source linked above · Stage: snapshot checked 1 Jan 2027 (no live bill feed for this item).</span></p></article></div>
 </section>
 
 <section id="macro" aria-label="Macroeconomics">
 <div class="leg-head"><div class="mode-switch" role="group" aria-label="View mode: Adviser or Client"><button type="button" data-mode="adviser" class="on" aria-pressed="true">Adviser</button><button type="button" data-mode="client" aria-pressed="false">Client</button></div><h1>◈ MACROECONOMICS</h1>
-<p>Central bank policy rates and Australia's key economic indicators. <b style="color:var(--amber2)">Last checked 1 Jan 2027.</b> This is a verified dated snapshot, not a live feed — rates change at central bank meetings and indicators at each ABS release, so check the source links before advising. General information only, not financial advice.</p><p class="live-line" id="macrolive">Cash rates: checking live central-bank feeds… (snapshot 1 Jan 2027 shown until they load)</p></div>
+<p>Central bank policy rates and Australia's key economic indicators. <b style="color:var(--amber2)">Last checked 1 Jan 2027.</b> This is a verified dated snapshot, not a live feed — rates change at central bank meetings and indicators at each ABS release, so check the source links before advising. General information only, not financial advice.</p><div class="src-label" id="lbl-macro-head" ><span class="lbl-adv"><span class="kind snap">◐ MIXED · Cash rates: LIVE where marked (RBA/Fed/ECB/BoC/SNB APIs), SNAPSHOT checked 1 Jan 2027 for BoE/BoJ/RBNZ/PBOC · Indicators: ABS SNAPSHOT checked 1 Jan 2027 unless marked live · Dial: ILLUSTRATIVE</span></span><span class="lbl-cli"><span class="kind snap">Some interest rates update automatically where marked “Live”; the rest were checked on 1 January 2027. Australian indicators are from the Australian Bureau of Statistics, checked 1 January 2027.</span></span></div><p class="live-line" id="macrolive">Cash rates: checking live central-bank feeds… (snapshot 1 Jan 2027 shown until they load)</p></div>
 
 <div class="client-only client-note"><b>In plain English:</b> how Australia's economy is travelling, the official interest rates here and overseas, and the key numbers behind them. General information only, not personal advice.</div>
 <div class="leg-head" id="aus-dial" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
@@ -612,7 +627,7 @@ body.client .flash-up{animation-name:fuc}body.client .flash-dn{animation-name:fd
 <text x="245" y="175" fill="#00e676" font-size="11" font-family="monospace">STRONG</text>
 </svg>
 <div id="dial-score" style="font-size:42px;font-weight:700;color:var(--amber2);line-height:1">48<span style="font-size:16px;color:var(--dim)"> / 100</span></div>
-<div id="dial-verdict" style="letter-spacing:2px;color:var(--amber)">MIXED — NOT IN TROUBLE, NOT COMFORTABLE</div>
+<div id="dial-verdict" style="letter-spacing:2px;color:var(--amber)">MIXED — NOT IN TROUBLE, NOT COMFORTABLE</div><div class="src-label" id="lbl-dial" ><span class="lbl-adv"><span class="kind illus">◆ ILLUSTRATIVE · Model composite designed for this terminal (not ABS/RBA/Treasury) · inputs &amp; weights below · checked 1 Jan 2027</span></span><span class="lbl-cli"><span class="kind illus">Illustrative only — a model score made for this page, not an official statistic · Checked 1 January 2027</span></span></div>
 </div>
 <div style="flex:1 1 420px;min-width:280px">
 <h1 style="font-size:18px">🇦🇺 AUSTRALIA FINANCIAL HEALTH DIAL</h1>
@@ -621,12 +636,12 @@ body.client .flash-up{animation-name:fuc}body.client .flash-dn{animation-name:fd
 <div class="macro-wrap adviser-only"><table class="macro-table"><thead><tr><th>Component</th><th>Weight</th><th>Score</th><th>Input (sourced, dated)</th></tr></thead><tbody><tr><td><b>Inflation vs target</b></td><td>20%</td><td class=rate>48</td><td>Trimmed mean 3.8%/yr (Oct 2026) vs RBA 2–3% band, 2.5% midpoint; headline 4.9%. Score falls 40 pts per 1pt above midpoint.</td></tr><tr><td><b>Economic growth</b></td><td>15%</td><td class=rate>55</td><td>Real GDP +1.9%/yr, +0.3% Sep qtr 2026 — growing, but below long-run trend and flat per person.</td></tr><tr><td><b>Jobs</b></td><td>15%</td><td class=rate>60</td><td>Unemployment 4.8% (Nov 2026) is still low, but full-time jobs fell 41,800 in the month.</td></tr><tr><td><b>Wages / real incomes</b></td><td>10%</td><td class=rate>35</td><td>WPI +3.5%/yr (Sep qtr) vs CPI — real wages −0.4%/yr; households going backwards.</td></tr><tr><td><b>Households</b></td><td>10%</td><td class=rate>35</td><td>Saving ratio 5.1% and falling (Sep qtr); consumer sentiment 83.5 (Dec, neutral=100).</td></tr><tr><td><b>Business confidence</b></td><td>10%</td><td class=rate>20</td><td>NAB conditions −11, confidence −19 (Nov 2026) — weakest conditions outside pandemic since GFC.</td></tr><tr><td><b>External position</b></td><td>10%</td><td class=rate>45</td><td>Goods surplus +$1.54b (Oct) and terms of trade +2.3%, but current account −$37.7b in Sep qtr.</td></tr><tr><td><b>Public finances</b></td><td>10%</td><td class=rate>75</td><td>2025–26 underlying cash deficit 0.8% of GDP; Commonwealth net debt 18.8% of GDP, gross 33.2% (30 Jun 2026) — low by global standards, though deficits forecast to persist.</td></tr></tbody></table></div>
 <p class="adviser-only" style="font-size:11px">Sources: ABS CPI/Labour Force/National Accounts/WPI/Trade (see indicator cards below); Westpac–Melbourne Institute sentiment Dec 2026 <a href="https://melbourneinstitute.unimelb.edu.au/research/macroeconomics/latest-news/index-of-consumer-sentiment" target="_blank" rel="noopener">melbourneinstitute.unimelb.edu.au</a>; NAB business survey Nov 2026 via <a href="https://www.selfwealth.com.au/blog/ai-risks-australia-economy-weekly-wrap" target="_blank" rel="noopener">Selfwealth wrap</a>; Final Budget Outcome 2025–26 / MYEFO Dec 2026 via <a href="https://kalkine.com.au/news/economic-news/251-billion-now-466-billion-in-202829-the-deficit-path-in-chalmers-mid-year-update" target="_blank" rel="noopener">Kalkine MYEFO report</a> and <a href="https://www.davemanuel.com/australia-national-debt-clock.php" target="_blank" rel="noopener">debt summary</a>.</p>
 </div></div>
-<h2 class="leg-sec">CENTRAL BANK POLICY / CASH RATES</h2>
-<div class="macro-wrap"><table class="macro-table"><thead><tr><th>Central bank</th><th>Rate</th><th>Latest decision</th><th>Last change</th><th>Next meeting</th><th>Source</th></tr></thead><tbody><tr><td><b>🇦🇺 Reserve Bank of Australia</b><br><span style='color:var(--dim)'>Cash rate target</span></td><td class=rate data-rate="rba">4.85%</td><td><span class=hold>HELD</span> 8 Dec 2026</td><td>▲ +0.25 · 3 Nov 2026 (eff. 4 Nov)</td><td>8–9 Feb 2027 · decision 9 Feb</td><td><a href='https://www.rba.gov.au/' target='_blank' rel='noopener'>RBA</a></td></tr><tr><td><b>🇺🇸 US Federal Reserve</b><br><span style='color:var(--dim)'>Fed funds target range</span></td><td class=rate data-rate="fed">4.00–4.25%</td><td><span class=up>▲ +0.25</span> 9 Dec 2026</td><td>9 Dec 2026</td><td>26–27 Jan 2027</td><td><a href='https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm' target='_blank' rel='noopener'>Federal Reserve</a></td></tr><tr><td><b>🇪🇺 European Central Bank</b><br><span style='color:var(--dim)'>Deposit facility rate</span></td><td class=rate data-rate="ecb">2.75%</td><td><span class=up>▲ +0.25</span> 17 Dec 2026 (eff. 23 Dec)</td><td>17 Dec 2026 · 3rd hike of 2026</td><td>4 Feb 2027</td><td><a href='https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html' target='_blank' rel='noopener'>ECB</a></td></tr><tr><td><b>🇬🇧 Bank of England</b><br><span style='color:var(--dim)'>Bank Rate</span></td><td class=rate data-rate="boe">4.00%</td><td><span class=hold>HELD</span> 17 Dec 2026 (5–4)</td><td>▲ +0.25 · 5 Nov 2026</td><td>4 Feb 2027</td><td><a href='https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026' target='_blank' rel='noopener'>Bank of England</a></td></tr><tr><td><b>🇯🇵 Bank of Japan</b><br><span style='color:var(--dim)'>Overnight call rate (guideline)</span></td><td class=rate data-rate="boj">~1.50%</td><td><span class=up>▲ +0.25</span> 18 Dec 2026 (eff. 21 Dec, 7–2)</td><td>18 Dec 2026 · highest since 1995</td><td>21–22 Jan 2027</td><td><a href='https://fxrecap.com/forex-news/top-stories/december-central-bank-decisions-recap' target='_blank' rel='noopener'>FX Recap of BoJ decision</a></td></tr><tr><td><b>🇳🇿 Reserve Bank of NZ</b><br><span style='color:var(--dim)'>Official Cash Rate</span></td><td class=rate data-rate="rbnz">3.00%</td><td><span class=up>▲ +0.25</span> 9 Dec 2026</td><td>9 Dec 2026</td><td>10 Feb 2027</td><td><a href='https://www.icmarkets.com.au/blog/asia-fundamental-forecast-29-december-2026-ic-markets/' target='_blank' rel='noopener'>RBNZ via IC Markets</a></td></tr><tr><td><b>🇨🇦 Bank of Canada</b><br><span style='color:var(--dim)'>Target overnight rate</span></td><td class=rate data-rate="boc">2.75%</td><td><span class=up>▲ +0.25</span> 9 Dec 2026 · 2nd straight hike</td><td>9 Dec 2026</td><td>27 Jan 2027</td><td><a href='https://strictlyfactual.com/news/bank-of-canada-hikes-rate-to-2-75-percent-snb-holds-at-zero-december-2026/' target='_blank' rel='noopener'>Bank of Canada reporting</a></td></tr><tr><td><b>🇨🇭 Swiss National Bank</b><br><span style='color:var(--dim)'>SNB policy rate</span></td><td class=rate data-rate="snb">0.00%</td><td><span class=hold>HELD</span> 10 Dec 2026</td><td>At zero since Jun 2025</td><td>18 Mar 2027</td><td><a href='https://nexovey.pages.dev/interest-rates/' target='_blank' rel='noopener'>SNB via rate table</a></td></tr><tr><td><b>🇨🇳 People's Bank of China</b><br><span style='color:var(--dim)'>Loan Prime Rate 1-yr / 5-yr+</span></td><td class=rate data-rate="pboc">3.00% / 3.50%</td><td><span class=hold>HELD</span> 21 Dec 2026 · 19th straight month</td><td>Unchanged since May 2025; main policy rate now overnight reverse repo 1.25% (from 2 Nov 2026)</td><td>LPR fixing 20 Jan 2027</td><td><a href='https://investinglive.com/central-banks/china-holds-lending-rates-for-19th-month-but-the-overnight-rate-is-now-the-one-to-watch/' target='_blank' rel='noopener'>PBOC reporting</a></td></tr></tbody></table></div>
+<h2 class="leg-sec">CENTRAL BANK POLICY / CASH RATES</h2><div class="src-label" id="lbl-cash" ><span class="lbl-adv"><span class="kind snap">◐ MIXED · LIVE rows tagged with API source + observation date · SNAPSHOT rows checked 1 Jan 2027 · decision/meeting dates snapshot 1 Jan 2027, source linked per row</span></span><span class="lbl-cli"><span class="kind snap">Rates marked “Live” update automatically; others were checked on 1 January 2027. The source for each row is linked in the table.</span></span></div>
+<div class="macro-wrap"><table class="macro-table"><thead><tr><th>Central bank</th><th>Rate</th><th>Latest decision</th><th>Last change</th><th>Next meeting</th><th>Source</th></tr></thead><tbody><tr><td><b>🇦🇺 Reserve Bank of Australia</b><br><span style='color:var(--dim)'>Cash rate target</span></td><td class=rate data-rate="rba">4.85%<span class="snap-tag">◐ SNAPSHOT · checked 1 Jan 2027</span></td><td><span class=hold>HELD</span> 8 Dec 2026</td><td>▲ +0.25 · 3 Nov 2026 (eff. 4 Nov)</td><td>8–9 Feb 2027 · decision 9 Feb</td><td><a href='https://www.rba.gov.au/' target='_blank' rel='noopener'>RBA</a></td></tr><tr><td><b>🇺🇸 US Federal Reserve</b><br><span style='color:var(--dim)'>Fed funds target range</span></td><td class=rate data-rate="fed">4.00–4.25%<span class="snap-tag">◐ SNAPSHOT · checked 1 Jan 2027</span></td><td><span class=up>▲ +0.25</span> 9 Dec 2026</td><td>9 Dec 2026</td><td>26–27 Jan 2027</td><td><a href='https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm' target='_blank' rel='noopener'>Federal Reserve</a></td></tr><tr><td><b>🇪🇺 European Central Bank</b><br><span style='color:var(--dim)'>Deposit facility rate</span></td><td class=rate data-rate="ecb">2.75%<span class="snap-tag">◐ SNAPSHOT · checked 1 Jan 2027</span></td><td><span class=up>▲ +0.25</span> 17 Dec 2026 (eff. 23 Dec)</td><td>17 Dec 2026 · 3rd hike of 2026</td><td>4 Feb 2027</td><td><a href='https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html' target='_blank' rel='noopener'>ECB</a></td></tr><tr><td><b>🇬🇧 Bank of England</b><br><span style='color:var(--dim)'>Bank Rate</span></td><td class=rate data-rate="boe">4.00%<span class="snap-tag">◐ SNAPSHOT · checked 1 Jan 2027</span></td><td><span class=hold>HELD</span> 17 Dec 2026 (5–4)</td><td>▲ +0.25 · 5 Nov 2026</td><td>4 Feb 2027</td><td><a href='https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026' target='_blank' rel='noopener'>Bank of England</a></td></tr><tr><td><b>🇯🇵 Bank of Japan</b><br><span style='color:var(--dim)'>Overnight call rate (guideline)</span></td><td class=rate data-rate="boj">~1.50%<span class="snap-tag">◐ SNAPSHOT · checked 1 Jan 2027</span></td><td><span class=up>▲ +0.25</span> 18 Dec 2026 (eff. 21 Dec, 7–2)</td><td>18 Dec 2026 · highest since 1995</td><td>21–22 Jan 2027</td><td><a href='https://fxrecap.com/forex-news/top-stories/december-central-bank-decisions-recap' target='_blank' rel='noopener'>FX Recap of BoJ decision</a></td></tr><tr><td><b>🇳🇿 Reserve Bank of NZ</b><br><span style='color:var(--dim)'>Official Cash Rate</span></td><td class=rate data-rate="rbnz">3.00%<span class="snap-tag">◐ SNAPSHOT · checked 1 Jan 2027</span></td><td><span class=up>▲ +0.25</span> 9 Dec 2026</td><td>9 Dec 2026</td><td>10 Feb 2027</td><td><a href='https://www.icmarkets.com.au/blog/asia-fundamental-forecast-29-december-2026-ic-markets/' target='_blank' rel='noopener'>RBNZ via IC Markets</a></td></tr><tr><td><b>🇨🇦 Bank of Canada</b><br><span style='color:var(--dim)'>Target overnight rate</span></td><td class=rate data-rate="boc">2.75%<span class="snap-tag">◐ SNAPSHOT · checked 1 Jan 2027</span></td><td><span class=up>▲ +0.25</span> 9 Dec 2026 · 2nd straight hike</td><td>9 Dec 2026</td><td>27 Jan 2027</td><td><a href='https://strictlyfactual.com/news/bank-of-canada-hikes-rate-to-2-75-percent-snb-holds-at-zero-december-2026/' target='_blank' rel='noopener'>Bank of Canada reporting</a></td></tr><tr><td><b>🇨🇭 Swiss National Bank</b><br><span style='color:var(--dim)'>SNB policy rate</span></td><td class=rate data-rate="snb">0.00%<span class="snap-tag">◐ SNAPSHOT · checked 1 Jan 2027</span></td><td><span class=hold>HELD</span> 10 Dec 2026</td><td>At zero since Jun 2025</td><td>18 Mar 2027</td><td><a href='https://nexovey.pages.dev/interest-rates/' target='_blank' rel='noopener'>SNB via rate table</a></td></tr><tr><td><b>🇨🇳 People's Bank of China</b><br><span style='color:var(--dim)'>Loan Prime Rate 1-yr / 5-yr+</span></td><td class=rate data-rate="pboc">3.00% / 3.50%<span class="snap-tag">◐ SNAPSHOT · checked 1 Jan 2027</span></td><td><span class=hold>HELD</span> 21 Dec 2026 · 19th straight month</td><td>Unchanged since May 2025; main policy rate now overnight reverse repo 1.25% (from 2 Nov 2026)</td><td>LPR fixing 20 Jan 2027</td><td><a href='https://investinglive.com/central-banks/china-holds-lending-rates-for-19th-month-but-the-overnight-rate-is-now-the-one-to-watch/' target='_blank' rel='noopener'>PBOC reporting</a></td></tr></tbody></table></div>
 <p style="color:var(--dim);margin:6px 2px">Theme of Dec 2026: five hikes (Fed, ECB, BoJ, RBNZ, BoC), RBA/BoE/SNB/PBOC on hold. RBA at 4.85% is the highest of the majors listed; SNB at 0% the lowest. AUD/USD and bond yields are live-ish on the Markets view.</p>
-<h2 class="leg-sec">AUSTRALIA — KEY ECONOMIC INDICATORS</h2>
-<div class="ind-grid"><article class=ind-card><h3>Inflation — CPI (headline)</h3><div class=ind-val data-ind="cpi">4.9% <small>yr to Oct 2026</small></div><p>Previous: 4.3% (Sep) · +0.5% in Oct. Housing +6.4%/yr largest contributor; electricity +25.2%/yr as rebates ended.</p><p class=why><b>Why it matters:</b> Drives RBA decisions, pension indexation and client cost-of-living — well above the 2–3% target band.</p><p class=src>Source: <a href='https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/oct-2026' target='_blank' rel='noopener'>ABS CPI Oct 2026 (25 Nov) · next 6 Jan 2027</a></p></article><article class=ind-card><h3>Inflation — trimmed mean (underlying)</h3><div class=ind-val>3.8% <small>yr to Oct 2026</small></div><p>Previous: 3.6% (Sep). RBA's preferred underlying measure; fuel excluded in Oct.</p><p class=why><b>Why it matters:</b> The number the RBA watches most — still rising, so restrictive policy likely stays.</p><p class=src>Source: <a href='https://www.abs.gov.au/media-centre/media-releases/cpi-rose-49-year-october-2026' target='_blank' rel='noopener'>ABS CPI Oct 2026 · next 6 Jan 2027</a></p></article><article class=ind-card><h3>Unemployment rate</h3><div class=ind-val>4.8% <small>Nov 2026</small></div><p>Previous: 4.9% (Oct) · employment +17,900 (part-time +59,700, full-time −41,800) · participation 66.5% steady.</p><p class=why><b>Why it matters:</b> Jobs market softening at the edges — full-time falling matters for client incomes and Centrelink claims.</p><p class=src>Source: <a href='https://www.abs.gov.au/media-centre/media-releases/unemployment-rate-falls-48' target='_blank' rel='noopener'>ABS Labour Force Nov 2026 (17 Dec) · next 21 Jan 2027</a></p></article><article class=ind-card><h3>GDP growth</h3><div class=ind-val>+0.3% <small>Sep qtr 2026 · +1.9%/yr</small></div><p>Previous: +0.5% Jun qtr. GDP per capita flat; nominal GDP +2.1% in quarter.</p><p class=why><b>Why it matters:</b> Slow real growth with high inflation = stagflation-lite; earnings and tax receipts under pressure.</p><p class=src>Source: <a href='https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-national-income-expenditure-and-product/sep-2026?' target='_blank' rel='noopener'>ABS National Accounts Sep 2026 (2 Dec)</a></p></article><article class=ind-card><h3>Wage Price Index</h3><div class=ind-val>+3.5% <small>yr to Sep qtr 2026</small></div><p> +1.1% in quarter (strongest since Dec 2023) · private +3.4%/yr, public +3.9%/yr · real wages −0.4%/yr.</p><p class=why><b>Why it matters:</b> Pay rises still lag inflation — clients going backwards in real terms; award rise 4.75% from 1 Jul 2026 in the mix.</p><p class=src>Source: <a href='https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/wage-price-index-australia/sep-2026' target='_blank' rel='noopener'>ABS WPI Sep 2026 (18 Nov) · next 23 Feb 2027</a></p></article><article class=ind-card><h3>Household spending</h3><div class=ind-val>+0.1% <small>Oct 2026 · +5.4%/yr</small></div><p>Nominal (current prices), so real spending roughly flat vs 4.9% inflation. Retail turnover $39.72b in Oct, +2.9%/yr (was +4.9% Sep).</p><p class=why><b>Why it matters:</b> Consumers treading water — discretionary retailers weakest; watch Black Friday/Christmas print.</p><p class=src>Source: <a href='https://www.abs.gov.au/statistics/economy/finance/monthly-household-spending-indicator/latest-release' target='_blank' rel='noopener'>ABS Household Spending Indicator Oct 2026 · next 12 Jan 2027</a></p></article><article class=ind-card><h3>Household saving ratio</h3><div class=ind-val>5.1% <small>Sep qtr 2026</small></div><p>Previous: 5.3% (Jun) · third straight fall; mortgage interest weighed on disposable income.</p><p class=why><b>Why it matters:</b> Thinner buffers = less resilience to rate rises; relevant to insurance/advice conversations.</p><p class=src>Source: <a href='https://www.abs.gov.au/statistics/economy/national-accounts' target='_blank' rel='noopener'>ABS National Accounts Sep 2026</a></p></article><article class=ind-card><h3>Building approvals</h3><div class=ind-val>17,336 <small>dwellings, Oct 2026</small></div><p>−1.1% in month, +5.1%/yr · private houses 10,070 (−2.5% m/m, +5.5%/yr) · units ex-houses −9.2% m/m.</p><p class=why><b>Why it matters:</b> Housing supply still short of population growth — supports prices/rents for property clients.</p><p class=src>Source: <a href='https://www.abs.gov.au/statistics/industry/building-and-construction/building-approvals-australia/latest-release' target='_blank' rel='noopener'>ABS Building Approvals Oct 2026</a></p></article><article class=ind-card><h3>Trade & current account</h3><div class=ind-val>+$1.54b <small>goods surplus, Oct 2026</small></div><p>Previous: +$2.78b (Sep). Current account −$37.7b Sep qtr (was −$32.8b Jun); terms of trade +2.3% to 101.4.</p><p class=why><b>Why it matters:</b> Export prices helping national income, but services/income deficits widening — AUD sensitive.</p><p class=src>Source: <a href='https://www.abs.gov.au/statistics/economy/international-trade/balance-payments-and-international-investment-position-australia/sep-2026' target='_blank' rel='noopener'>ABS Trade Oct 2026; Balance of Payments Sep qtr</a></p></article><article class=ind-card><h3>Population</h3><div class=ind-val>27.99m <small>30 Jun 2026 · +1.4%/yr</small></div><p> +389,200 over year · net overseas migration 286,400 · natural increase 102,800. Slowest growth since 2011 ex-COVID.</p><p class=why><b>Why it matters:</b> Still strong housing/services demand, but easing — state mix matters (WA +2.1%, Vic +1.5%).</p><p class=src>Source: <a href='https://www.abs.gov.au/statistics/people/population/national-state-and-territory-population/jun-2026' target='_blank' rel='noopener'>ABS Population Jun 2026 (17 Dec) · next 18 Mar 2027</a></p></article></div>
-<h2 class="leg-sec">UPCOMING — DATA &amp; MEETINGS</h2>
+<h2 class="leg-sec">AUSTRALIA — KEY ECONOMIC INDICATORS</h2><div class="src-label" id="lbl-indicators" ><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT · Source: ABS releases linked on each card · checked 1 Jan 2027 (headline CPI switches to LIVE ABS Data API only if that feed loads)</span></span><span class="lbl-cli"><span class="kind snap">Source: Australian Bureau of Statistics (ABS), linked on each card · Checked 1 January 2027</span></span></div>
+<div class="ind-grid"><article class=ind-card><h3>Inflation — CPI (headline)</h3><div class=ind-val data-ind="cpi">4.9% <small>yr to Oct 2026</small></div><p>Previous: 4.3% (Sep) · +0.5% in Oct. Housing +6.4%/yr largest contributor; electricity +25.2%/yr as rebates ended.</p><p class=why><b>Why it matters:</b> Drives RBA decisions, pension indexation and client cost-of-living — well above the 2–3% target band.</p><p class=src>Source: <a href='https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/oct-2026' target='_blank' rel='noopener'>ABS CPI Oct 2026 (25 Nov) · next 6 Jan 2027</a></p><p class="src-label" id="lbl-cpi"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> ABS release linked above · checked 1 Jan 2027</span><span class="lbl-cli"><span class="kind snap">Checked 1 Jan 2027</span> · Source: ABS, linked above</span></p></article><article class=ind-card><h3>Inflation — trimmed mean (underlying)</h3><div class=ind-val>3.8% <small>yr to Oct 2026</small></div><p>Previous: 3.6% (Sep). RBA's preferred underlying measure; fuel excluded in Oct.</p><p class=why><b>Why it matters:</b> The number the RBA watches most — still rising, so restrictive policy likely stays.</p><p class=src>Source: <a href='https://www.abs.gov.au/media-centre/media-releases/cpi-rose-49-year-october-2026' target='_blank' rel='noopener'>ABS CPI Oct 2026 · next 6 Jan 2027</a></p><p class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> ABS release linked above · checked 1 Jan 2027</span><span class="lbl-cli"><span class="kind snap">Checked 1 Jan 2027</span> · Source: ABS, linked above</span></p></article><article class=ind-card><h3>Unemployment rate</h3><div class=ind-val>4.8% <small>Nov 2026</small></div><p>Previous: 4.9% (Oct) · employment +17,900 (part-time +59,700, full-time −41,800) · participation 66.5% steady.</p><p class=why><b>Why it matters:</b> Jobs market softening at the edges — full-time falling matters for client incomes and Centrelink claims.</p><p class=src>Source: <a href='https://www.abs.gov.au/media-centre/media-releases/unemployment-rate-falls-48' target='_blank' rel='noopener'>ABS Labour Force Nov 2026 (17 Dec) · next 21 Jan 2027</a></p><p class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> ABS release linked above · checked 1 Jan 2027</span><span class="lbl-cli"><span class="kind snap">Checked 1 Jan 2027</span> · Source: ABS, linked above</span></p></article><article class=ind-card><h3>GDP growth</h3><div class=ind-val>+0.3% <small>Sep qtr 2026 · +1.9%/yr</small></div><p>Previous: +0.5% Jun qtr. GDP per capita flat; nominal GDP +2.1% in quarter.</p><p class=why><b>Why it matters:</b> Slow real growth with high inflation = stagflation-lite; earnings and tax receipts under pressure.</p><p class=src>Source: <a href='https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-national-income-expenditure-and-product/sep-2026?' target='_blank' rel='noopener'>ABS National Accounts Sep 2026 (2 Dec)</a></p><p class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> ABS release linked above · checked 1 Jan 2027</span><span class="lbl-cli"><span class="kind snap">Checked 1 Jan 2027</span> · Source: ABS, linked above</span></p></article><article class=ind-card><h3>Wage Price Index</h3><div class=ind-val>+3.5% <small>yr to Sep qtr 2026</small></div><p> +1.1% in quarter (strongest since Dec 2023) · private +3.4%/yr, public +3.9%/yr · real wages −0.4%/yr.</p><p class=why><b>Why it matters:</b> Pay rises still lag inflation — clients going backwards in real terms; award rise 4.75% from 1 Jul 2026 in the mix.</p><p class=src>Source: <a href='https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/wage-price-index-australia/sep-2026' target='_blank' rel='noopener'>ABS WPI Sep 2026 (18 Nov) · next 23 Feb 2027</a></p><p class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> ABS release linked above · checked 1 Jan 2027</span><span class="lbl-cli"><span class="kind snap">Checked 1 Jan 2027</span> · Source: ABS, linked above</span></p></article><article class=ind-card><h3>Household spending</h3><div class=ind-val>+0.1% <small>Oct 2026 · +5.4%/yr</small></div><p>Nominal (current prices), so real spending roughly flat vs 4.9% inflation. Retail turnover $39.72b in Oct, +2.9%/yr (was +4.9% Sep).</p><p class=why><b>Why it matters:</b> Consumers treading water — discretionary retailers weakest; watch Black Friday/Christmas print.</p><p class=src>Source: <a href='https://www.abs.gov.au/statistics/economy/finance/monthly-household-spending-indicator/latest-release' target='_blank' rel='noopener'>ABS Household Spending Indicator Oct 2026 · next 12 Jan 2027</a></p><p class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> ABS release linked above · checked 1 Jan 2027</span><span class="lbl-cli"><span class="kind snap">Checked 1 Jan 2027</span> · Source: ABS, linked above</span></p></article><article class=ind-card><h3>Household saving ratio</h3><div class=ind-val>5.1% <small>Sep qtr 2026</small></div><p>Previous: 5.3% (Jun) · third straight fall; mortgage interest weighed on disposable income.</p><p class=why><b>Why it matters:</b> Thinner buffers = less resilience to rate rises; relevant to insurance/advice conversations.</p><p class=src>Source: <a href='https://www.abs.gov.au/statistics/economy/national-accounts' target='_blank' rel='noopener'>ABS National Accounts Sep 2026</a></p><p class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> ABS release linked above · checked 1 Jan 2027</span><span class="lbl-cli"><span class="kind snap">Checked 1 Jan 2027</span> · Source: ABS, linked above</span></p></article><article class=ind-card><h3>Building approvals</h3><div class=ind-val>17,336 <small>dwellings, Oct 2026</small></div><p>−1.1% in month, +5.1%/yr · private houses 10,070 (−2.5% m/m, +5.5%/yr) · units ex-houses −9.2% m/m.</p><p class=why><b>Why it matters:</b> Housing supply still short of population growth — supports prices/rents for property clients.</p><p class=src>Source: <a href='https://www.abs.gov.au/statistics/industry/building-and-construction/building-approvals-australia/latest-release' target='_blank' rel='noopener'>ABS Building Approvals Oct 2026</a></p><p class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> ABS release linked above · checked 1 Jan 2027</span><span class="lbl-cli"><span class="kind snap">Checked 1 Jan 2027</span> · Source: ABS, linked above</span></p></article><article class=ind-card><h3>Trade & current account</h3><div class=ind-val>+$1.54b <small>goods surplus, Oct 2026</small></div><p>Previous: +$2.78b (Sep). Current account −$37.7b Sep qtr (was −$32.8b Jun); terms of trade +2.3% to 101.4.</p><p class=why><b>Why it matters:</b> Export prices helping national income, but services/income deficits widening — AUD sensitive.</p><p class=src>Source: <a href='https://www.abs.gov.au/statistics/economy/international-trade/balance-payments-and-international-investment-position-australia/sep-2026' target='_blank' rel='noopener'>ABS Trade Oct 2026; Balance of Payments Sep qtr</a></p><p class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> ABS release linked above · checked 1 Jan 2027</span><span class="lbl-cli"><span class="kind snap">Checked 1 Jan 2027</span> · Source: ABS, linked above</span></p></article><article class=ind-card><h3>Population</h3><div class=ind-val>27.99m <small>30 Jun 2026 · +1.4%/yr</small></div><p> +389,200 over year · net overseas migration 286,400 · natural increase 102,800. Slowest growth since 2011 ex-COVID.</p><p class=why><b>Why it matters:</b> Still strong housing/services demand, but easing — state mix matters (WA +2.1%, Vic +1.5%).</p><p class=src>Source: <a href='https://www.abs.gov.au/statistics/people/population/national-state-and-territory-population/jun-2026' target='_blank' rel='noopener'>ABS Population Jun 2026 (17 Dec) · next 18 Mar 2027</a></p><p class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> ABS release linked above · checked 1 Jan 2027</span><span class="lbl-cli"><span class="kind snap">Checked 1 Jan 2027</span> · Source: ABS, linked above</span></p></article></div>
+<h2 class="leg-sec">UPCOMING — DATA &amp; MEETINGS</h2><div class="src-label" id="lbl-upcoming" ><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT · Scheduled ABS release &amp; central-bank meeting dates as checked 1 Jan 2027 · dates can move — verify with ABS / the central bank</span></span><span class="lbl-cli"><span class="kind snap">Scheduled release and meeting dates checked 1 January 2027 — dates can move, so please verify.</span></span></div>
 <div class="macro-wrap"><table class="macro-table"><tbody>
 <tr><td>6 Jan 2027</td><td>ABS CPI — November 2026</td></tr>
 <tr><td>12 Jan 2027</td><td>ABS Household Spending Indicator — November 2026</td></tr>
@@ -645,26 +660,26 @@ body.client .flash-up{animation-name:fuc}body.client .flash-dn{animation-name:fd
 <div class="leg-head"><div class="mode-switch" role="group" aria-label="View mode: Adviser or Client"><button type="button" data-mode="adviser" class="on" aria-pressed="true">Adviser</button><button type="button" data-mode="client" aria-pressed="false">Client</button></div><h1>▲ FINANCIAL MARKETS — LAST 12 MONTHS</h1>
 <p>Did each major share market have a <b>good</b>, <b>neutral</b> or <b>bad</b> year? Verdicts use <b>total return</b> — share price movement <b>plus dividends reinvested</b> — because that is what an investor actually earns. A price-only index (like the headline ASX 200) leaves dividends out and understates the return, especially in Australia where dividends are large.</p>
 <p class="adviser-only"><b>How we measure it:</b> each market is tracked by a low-cost index ETF (shown on each card) using its dividend-adjusted price history from Yahoo Finance, so dividends are included. Overseas ETFs are priced in US dollars, so their returns also include currency movement against the US dollar — not the Australian dollar. <b>Thresholds:</b> <span style="color:var(--green)"><b>GOOD</b></span> better than +10% · <span style="color:var(--amber2)"><b>NEUTRAL</b></span> −5% to +10% · <span style="color:var(--red)"><b>BAD</b></span> worse than −5%. Past performance is not a reliable indicator of future performance. General information only, not personal advice.</p>
-<p id="finstatus" style="color:var(--dim)">Loading 12-month total returns…</p></div>
+<p id="finstatus" style="color:var(--dim)">Loading 12-month total returns…</p><div class="src-label" id="lbl-fin-head" ><span class="lbl-adv"><span class="kind live">● LIVE where marked · Source: Yahoo Finance dividend-adjusted ETF history (via proxy) · cached/seed values labelled with date · verdict thresholds are this terminal’s model, not official</span></span><span class="lbl-cli"><span class="kind live">Source: Yahoo Finance fund history with dividends reinvested · Each card shows whether it updated today or is showing last-known figures.</span></span></div></div>
 <div class="client-only client-note"><b>In plain English:</b> each card shows what happened to $10,000 invested in that share market a year ago, with dividends put back in. Green means a good year, amber means roughly flat-to-modest, red means a poor year. One year is a short time in investing — markets swing around, and what matters most is staying invested for your long-term goals.</div>
 <div class="fin-sum" id="finsum"></div>
 <div class="fin-grid" id="fingrid"></div>
-<p style="color:var(--dim);font-size:11px;margin-top:8px">Source: Yahoo Finance dividend-adjusted (total-return) history for the ETF proxies shown; CNBC price history as labelled fallback if Yahoo is unavailable. Delayed/indicative. Franking credits are not included in the Australian figure, so an Australian taxpayer's after-tax return may be higher.</p>
+<p style="color:var(--dim);font-size:11px;margin-top:8px">Source: Yahoo Finance dividend-adjusted (total-return) history for the ETF proxies shown, fetched via a public proxy; if that feed fails, cached or 1 Jan 2027 seed values are shown and labelled on each card. Delayed/indicative. Franking credits are not included in the Australian figure, so an Australian taxpayer's after-tax return may be higher.</p>
 </section>
 
 <section id="review" aria-label="12 Month Review">
 <div class="leg-head"><div class="mode-switch" role="group" aria-label="View mode: Adviser or Client"><button type="button" data-mode="adviser" class="on" aria-pressed="true">Adviser</button><button type="button" data-mode="client" aria-pressed="false">Client</button></div><h1>↺ 12 MONTH REVIEW — BALANCED PORTFOLIO &amp; THE YEAR THAT WAS</h1>
 <p class="adviser-only">Weekly commentary, updated with the Monday refresh job. <b style="color:var(--amber2)">Commentary dated 1 Jan 2027.</b> Model balanced portfolio below is an <b>illustrative 60% growth / 40% defensive</b> mix (25% Australian shares, 30% international shares, 5% listed property, 25% Australian bonds, 15% cash), not any actual client portfolio, before fees, tax and franking. Asset returns are total return (dividends/distributions reinvested) via the ETF proxies shown, Yahoo Finance dividend-adjusted history, live-refreshed where the feed loads. <b>Verdict thresholds for a balanced mix:</b> <span style="color:var(--green)"><b>GOOD</b></span> better than +7% (comfortably ahead of inflation) · <span style="color:var(--amber2)"><b>NEUTRAL</b></span> 0% to +7% · <span style="color:var(--red)"><b>BAD</b></span> negative. Past performance is not a reliable indicator of future performance. General information only, not personal advice.</p>
-<p class="live-line" id="revstatus">Portfolio returns: last-known 1 Jan 2027, live feed refreshing…</p></div>
+<div class="src-label" id="lbl-rev-head" ><span class="lbl-adv"><span class="kind illus">◆ ILLUSTRATIVE model portfolio (60/40 mix chosen for this terminal, not a client portfolio) · asset returns: Yahoo Finance dividend-adjusted, LIVE where marked, otherwise last-known 1 Jan 2027 · commentary/timeline SNAPSHOT dated 1 Jan 2027</span></span><span class="lbl-cli"><span class="kind illus">Illustrative example portfolio only — not your portfolio · Returns come from Yahoo Finance fund history; commentary was written on 1 January 2027.</span></span></div><p class="live-line" id="revstatus">Portfolio returns: last-known 1 Jan 2027, live feed refreshing…</p></div>
 <div class="client-only client-note"><b>In plain English:</b> how a typical balanced portfolio — a mix of shares, property, bonds and cash — went over the last 12 months, why it did what it did, and the big economic events behind it. This is general information about markets, not personal advice about your portfolio, and past performance doesn't guarantee future returns.</div>
 <div class="fin-sum" id="revsum"></div>
 <div class="rev-grid" id="revgrid"></div>
-<h2 class="leg-sec">Commentary — week of 1 Jan 2027</h2>
+<h2 class="leg-sec">Commentary — week of 1 Jan 2027</h2><div class="src-label" id="lbl-commentary" ><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT · Written commentary dated 1 Jan 2027, based on the model returns above and ABS/RBA/APH sources linked on Macro &amp; Legislation tabs · refreshed weekly</span></span><span class="lbl-cli"><span class="kind snap">Written on 1 January 2027 from the figures above · Updated weekly</span></span></div>
 <div class="rev-card">
 <p class="adviser-only"><b>Adviser version:</b> The model balanced portfolio returned about <b>+6.0%</b> over the 12 months to 31 Dec 2026 — a <b>neutral-to-solid</b> year: ahead of headline inflation (4.9%/yr to Oct) by roughly 1 point in real terms, but short of the +7% "good year" bar. International shares did the heavy lifting (+10.3% via VGS, AUD unhedged), Australian shares contributed steadily (+6.3% total return via IOZ, dividends roughly doubling the +3.2% price-only index), and defensive assets finally earned their keep — bonds +4.1% (VAF) and cash +4.5% (AAA) with the RBA cash rate ending the year at 4.85% after a November hike. The drag was listed property (−7.0% via VAP), hurt by higher-for-longer rates and the CGT/negative-gearing reforms legislated in June. The story of the year was inflation that wouldn't die: trimmed mean rose to 3.8%, forcing the RBA, Fed, ECB, BoJ, RBNZ and Bank of Canada into December hikes, while unemployment drifted up to 4.8% and GDP grew just 1.9%/yr. For clients: diversification worked as designed — no single asset class carried or sank the portfolio — but real returns were thin, and the 1 Jul 2027 CGT/negative-gearing start date is now the key planning horizon for property holders.</p>
 <p><b>Client version:</b> If you had a balanced portfolio — roughly 60% in growth assets like shares and 40% in steadier assets like bonds and cash — it likely grew by about <b>6% over the year</b>. That's a fair, middle-of-the-road result: ahead of inflation, so your money went slightly forwards in real terms, but not a boom year. Overseas shares were the star, Australian shares chipped in steadily (dividends did a lot of the work), and bonds and cash paid a decent return for the first time in years because interest rates stayed high. Property trusts went backwards, which held the total down. The big backdrop was stubborn inflation, which kept central banks raising rates into December. The lesson of the year: spreading money across different asset types smoothed the ride — nothing carried the portfolio, and nothing sank it.</p>
 </div>
-<h2 class="leg-sec">Economic events — last 12 months</h2>
+<h2 class="leg-sec">Economic events — last 12 months</h2><div class="src-label" id="lbl-timeline" ><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT · Timeline compiled 1 Jan 2027 from ABS, RBA, APH Bills, Federal Register of Legislation &amp; central-bank decisions (linked on Macro/Legislation tabs)</span></span><span class="lbl-cli"><span class="kind snap">Compiled 1 January 2027 from ABS, Reserve Bank, Parliament and central-bank sources</span></span></div>
 <div class="rev-card"><div class="timeline">
 <div><b>13 Mar 2026</b> — Division 296 extra tax on super balances over $3m becomes law (applies from 1 Jul 2026).</div>
 <div><b>12 May 2026</b> — Federal Budget: CGT discount to be replaced by CPI indexation + 30% minimum tax; negative gearing limited to new builds, grandfathering cut-off Budget night.</div>
@@ -679,7 +694,7 @@ body.client .flash-up{animation-name:fuc}body.client .flash-dn{animation-name:fd
 <div><b>Dec 2026</b> — Global tightening wave: Fed, ECB, Bank of Japan, RBNZ and Bank of Canada all hike; Bank of England holds 4.00%.</div>
 <div><b>31 Dec 2026</b> — Year closes: Japan the only "good" major share market (+11.0% total return); China −22.4%, India −6.4%; Australia +6.3% with dividends reinvested.</div>
 </div>
-<p class="adviser-only" style="color:var(--dim);font-size:11px">Sources: ABS CPI/Labour Force/National Accounts/WPI, RBA, APH Bills, Federal Register of Legislation, central bank decisions — as linked on the Macro and Legislation tabs. Timeline and commentary refresh with the weekly Monday job; portfolio returns refresh live from Yahoo Finance where the feed loads.</p></div>
+<p class="src-label">Sources: ABS CPI/Labour Force/National Accounts/WPI, RBA, APH Bills, Federal Register of Legislation, central bank decisions — as linked on the Macro and Legislation tabs. Timeline and commentary refresh with the weekly Monday job; portfolio returns refresh live from Yahoo Finance where the feed loads.</p></div>
 </section>
 <footer>
   <b>DATA &amp; LIMITS:</b> Quotes and charts from <b>CNBC</b> (delayed — ASX quotes are not real-time, and outside ASX hours the last close is shown with day change sometimes unavailable), with <b>Yahoo Finance</b> as chart fallback.
@@ -749,6 +764,10 @@ function timeAgo(ts){
   if(s<172800) return (s/3600).toFixed(1)+"h ago";
   return Math.round(s/86400)+"d ago";
 }
+function fmtDT(ts){ if(!ts) return ""; const d=new Date(ts); return d.toLocaleDateString("en-AU",{day:"numeric",month:"short",year:"numeric"})+" "+d.toLocaleTimeString("en-AU",{hour:"2-digit",minute:"2-digit"}); }
+function setLabel(id,adv,cli){ const el=$(id); if(el) el.innerHTML='<span class="lbl-adv">'+adv+'</span><span class="lbl-cli">'+cli+'</span>'; }
+let quotesFetchedAt=0, cryptoFetchedAt=0;
+try{ quotesFetchedAt=+localStorage.getItem("mt_quotes_time")||0; }catch(e){}
 function dispSym(s){ return s.replace(/\.AX$/,"").replace(/=X$/,"").replace(/=F$/,"").replace(/^\^/,""); }
 
 /* ================= data fetching ================= */
@@ -833,7 +852,8 @@ async function fetchQuotes(){
       got++;
     }
   }catch(e){ /* keep last-known values, already marked stale */ }
-  try{ localStorage.setItem("mt_quotes", JSON.stringify(quotes)); }catch(e){}
+  if(got>0){ quotesFetchedAt=Date.now(); }
+  try{ localStorage.setItem("mt_quotes", JSON.stringify(quotes)); if(quotesFetchedAt)localStorage.setItem("mt_quotes_time",String(quotesFetchedAt)); }catch(e){}
   return got>0 ? 1 : 0;
 }
 async function fetchCrypto(){
@@ -845,6 +865,7 @@ async function fetchCrypto(){
       if(d[id]) crypto[tick] = {usd:d[id].usd, aud:d[id].aud, chgp:d[id].usd_24h_change,
         chgpAud:d[id].aud_24h_change, time:d[id].last_updated_at||null, stale:false};
     });
+    cryptoFetchedAt=Date.now();
     return true;
   }catch(e){
     Object.values(crypto).forEach(c=>c.stale=true);
@@ -862,19 +883,28 @@ async function fetchNews(){
       const d = await fetchJSON("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(feed), 20000);
       if(d && d.status==="ok" && d.items && d.items.length){
         $("newssrc").textContent = label + " via RSS";
+        const fetchedAt=Date.now();
+        setLabel("lbl-news",'<span class="kind live">● LIVE</span> Source: '+esc(label)+' RSS via rss2json · fetched '+fmtDT(fetchedAt)+' · headline times as published',
+          '<span class="kind live">Updated today</span> · Source: '+esc(label)+' headlines · Fetched '+fmtDT(fetchedAt));
         $("news").innerHTML = d.items.slice(0,12).map(it=>{
           const when = it.pubDate ? new Date(it.pubDate.replace(" ","T")) : null;
-          const t = when && !isNaN(when) ? when.toLocaleTimeString("en-AU",{hour:"2-digit",minute:"2-digit"}) : "";
+          const t = when && !isNaN(when) ? when.toLocaleDateString("en-AU",{day:"numeric",month:"short"})+" "+when.toLocaleTimeString("en-AU",{hour:"2-digit",minute:"2-digit"}) : "";
           return `<div class="newsitem"><span class="t">${esc(t)}</span> <a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}</a></div>`;
         }).join("");
-        try{ localStorage.setItem("mt_news", $("news").innerHTML); }catch(e){}
+        try{ localStorage.setItem("mt_news", $("news").innerHTML); localStorage.setItem("mt_news_time",String(fetchedAt)); localStorage.setItem("mt_news_src",label); }catch(e){}
         return true;
       }
     }catch(e){}
   }
   const cached = localStorage.getItem("mt_news");
-  if(cached) $("news").innerHTML = cached + `<div class="hint">Headlines feed unavailable right now — showing last fetched.</div>`;
-  else $("news").innerHTML = `<span class="unavail">Headlines unavailable right now.</span>`;
+  const ctime = +localStorage.getItem("mt_news_time")||0, csrc = localStorage.getItem("mt_news_src")||"ABC/BBC";
+  if(cached){ $("news").innerHTML = cached;
+    setLabel("lbl-news",'<span class="kind cache">◐ CACHED</span> Source: '+esc(csrc)+' RSS via rss2json · headlines feed unavailable — showing last fetched '+(ctime?fmtDT(ctime):"(fetch time not recorded)"),
+      '<span class="kind cache">Saved headlines</span> · Source: '+esc(csrc)+' · Last fetched '+(ctime?fmtDT(ctime):"earlier (time not recorded)"));
+  } else { $("news").innerHTML = `<span class="unavail">Headlines unavailable right now.</span>`;
+    setLabel("lbl-news",'<span class="kind cache">◐ UNAVAILABLE</span> Source: ABC/BBC RSS via rss2json · feed failed '+fmtDT(Date.now())+' · no cached headlines',
+      '<span class="kind cache">Unavailable</span> · ABC/BBC headlines could not be loaded just now');
+  }
   return false;
 }
 
@@ -892,6 +922,41 @@ function quoteRow(sym, label, opts={}){
     <td class="${cls(q.chgp)}">${arrow(q.chgp)} ${q.chgp==null?"—":Math.abs(q.chgp).toFixed(2)+"%"}</td></tr>`;
 }
 function tableHead(cols){ return `<tr>${cols.map(c=>`<th>${c}</th>`).join("")}</tr>`; }
+function panelLabel(id,syms,srcAdv,srcCli){
+  const rows=syms.map(x=>quotes[x]).filter(q=>q&&q.price!=null);
+  if(!rows.length){ setLabel(id,'<span class="kind cache">◐ UNAVAILABLE</span> Source: '+srcAdv+' · no values loaded yet · checked '+fmtDT(Date.now()),
+    '<span class="kind cache">Unavailable</span> · Source: '+srcCli+' · No values loaded yet'); return; }
+  const fresh=rows.filter(q=>!q.stale), stale=rows.filter(q=>q.stale);
+  const latest=Math.max(...rows.map(q=>q.time||0))*1000;
+  if(fresh.length&&!stale.length){
+    setLabel(id,'<span class="kind live">● LIVE</span> Source: '+srcAdv+' · fetched '+(quotesFetchedAt?fmtDT(quotesFetchedAt):"just now")+(latest?' · latest quote '+fmtDT(latest):''),
+      '<span class="kind live">Updated today</span> · Source: '+srcCli+' · Fetched '+(quotesFetchedAt?fmtDT(quotesFetchedAt):"just now"));
+  } else if(fresh.length){
+    setLabel(id,'<span class="kind cache">◐ PARTLY CACHED</span> Source: '+srcAdv+' · '+fresh.length+' live (fetched '+(quotesFetchedAt?fmtDT(quotesFetchedAt):"just now")+'), '+stale.length+' dimmed = last-known'+(latest?' · latest quote '+fmtDT(latest):''),
+      '<span class="kind cache">Partly saved</span> · Source: '+srcCli+' · Dimmed figures are last-known values');
+  } else {
+    setLabel(id,'<span class="kind cache">◐ CACHED</span> Source: '+srcAdv+' · feed unavailable — dimmed values are last-known'+(quotesFetchedAt?' from fetch '+fmtDT(quotesFetchedAt):'')+(latest?' · latest quote '+fmtDT(latest):''),
+      '<span class="kind cache">Saved figures</span> · Source: '+srcCli+' · Dimmed values are last-known'+(quotesFetchedAt?' from '+fmtDT(quotesFetchedAt):''));
+  }
+}
+function updatePanelLabels(){
+  const cnbc='CNBC delayed quotes', cli='CNBC market prices (delayed)';
+  panelLabel('lbl-indices',DEFS.indices.map(x=>x[0]),cnbc,cli);
+  panelLabel('lbl-asx',DEFS.asx.map(x=>x[0]),cnbc,cli);
+  panelLabel('lbl-heat',DEFS.asx.map(x=>x[0]),'CNBC delayed ASX quotes','CNBC share prices (delayed)');
+  panelLabel('lbl-fx',DEFS.fx.map(x=>x[0]),cnbc,cli);
+  panelLabel('lbl-commodities',DEFS.commodities.map(x=>x[0]),cnbc+' · iron ore 62% Fe CFR China futures reference, trading days only',cli);
+  panelLabel('lbl-yields',DEFS.yields.map(x=>x[0]),cnbc+' (AU/US yields; movers derived from loaded quotes)',cli);
+  panelLabel('lbl-watchlist',watchlist,cnbc,cli);
+  panelLabel('lbl-converter',DEFS.fx.map(x=>x[0]),'CNBC FX rates (delayed, indicative mid-rate)','CNBC exchange rates (delayed, indicative)');
+  const cs=Object.values(crypto);
+  if(!cs.length) setLabel('lbl-crypto','<span class="kind cache">◐ UNAVAILABLE</span> Source: CoinGecko · no values loaded yet · checked '+fmtDT(Date.now()),
+    '<span class="kind cache">Unavailable</span> · Source: CoinGecko crypto prices · No values loaded yet');
+  else if(cs.some(c=>c.stale)) setLabel('lbl-crypto','<span class="kind cache">◐ CACHED</span> Source: CoinGecko · feed unavailable — dimmed values last fetched '+(cryptoFetchedAt?fmtDT(cryptoFetchedAt):"earlier"),
+    '<span class="kind cache">Saved figures</span> · Source: CoinGecko · Last fetched '+(cryptoFetchedAt?fmtDT(cryptoFetchedAt):"earlier"));
+  else setLabel('lbl-crypto','<span class="kind live">● LIVE</span> Source: CoinGecko · fetched '+(cryptoFetchedAt?fmtDT(cryptoFetchedAt):"just now"),
+    '<span class="kind live">Updated today</span> · Source: CoinGecko crypto prices · Fetched '+(cryptoFetchedAt?fmtDT(cryptoFetchedAt):"just now"));
+}
 function renderTables(){
   $("indices").innerHTML = tableHead(["INDEX","LAST","CHG","%"]) +
     DEFS.indices.map(([s,n])=>quoteRow(s,n)).join("");
@@ -922,7 +987,7 @@ function renderTables(){
       <td><span class="sym">${tick}</span></td><td class="px">${fmt(c.usd)}</td><td>${fmt(c.aud)}</td>
       <td class="${cls(c.chgp)}">${arrow(c.chgp)} ${c.chgp==null?"—":Math.abs(c.chgp).toFixed(2)+"%"}</td></tr>`;
   }).join("");
-  renderHeat(); renderMovers(); renderTape(); renderConverter();
+  renderHeat(); renderMovers(); renderTape(); renderConverter(); updatePanelLabels();
   Object.values(quotes).forEach(q=>{ if(q) q.flash=""; });
 }
 function heatColor(p){
@@ -992,6 +1057,8 @@ function renderClocks(){
       <span class="badge ${isOpen?"open":"closed"}">${isOpen?"● OPEN":"○ CLOSED"}</span></div></div>`;
   }).join("") +
   `<div class="hint">Local time ${now.toLocaleTimeString("en-AU")} · session hours only — public holidays not shown.</div>`;
+  setLabel("lbl-clocks",'<span class="kind live">● LIVE</span> Source: device clock (IANA time zones) · updated '+fmtDT(now.getTime())+' · session hours are scheduled times, holidays excluded',
+    '<span class="kind live">Live clock</span> · Source: your device clock · Updated '+fmtDT(now.getTime())+' · Public holidays not shown');
 }
 
 /* ================= converter ================= */
@@ -1013,7 +1080,7 @@ function renderConverter(){
   if(isFinite(amt) && rf && rt){
     const out = amt/rf*rt;
     $("convout").textContent = fmt(out, out>=100?2:4) + " " + to.value;
-    $("convnote").textContent = `1 ${from.value} = ${fmt(rt/rf,4)} ${to.value} · indicative mid-rate, banks add a margin.`;
+    $("convnote").textContent = `1 ${from.value} = ${fmt(rt/rf,4)} ${to.value} · indicative mid-rate (CNBC FX, delayed${quotesFetchedAt?", fetched "+fmtDT(quotesFetchedAt):""}), banks add a margin.`;
   } else {
     $("convout").textContent = "—";
   }
@@ -1065,11 +1132,21 @@ async function loadChart(){
     }
     if(!pts.length) throw new Error("empty series");
     if(pts.length>500){ const step=Math.ceil(pts.length/500); pts=pts.filter((_,i)=>i%step===0||i===pts.length-1); }
-    chartData = {sym, pts, meta};
+    chartData = {sym, pts, meta, source, fetchedAt: Date.now()};
     drawChart();
     $("chartsub").textContent = "delayed · indicative · " + source;
+    const lastPt = pts[pts.length-1];
+    setLabel("lbl-chart",'<span class="kind live">● LIVE</span> Source: '+esc(source)+(source==="CNBC"?" bars (delayed)":source==="Yahoo Finance"?" chart history via proxy":" market chart")+' · fetched '+fmtDT(chartData.fetchedAt)+' · last data point '+fmtDT(lastPt.t*1000),
+      '<span class="kind live">Updated today</span> · Source: '+esc(source)+' (delayed) · Fetched '+fmtDT(chartData.fetchedAt));
   }catch(e){
     $("chartsub").textContent = "chart unavailable — feed error, will retry on refresh";
+    if(chartData && chartData.sym===sym){
+      setLabel("lbl-chart",'<span class="kind cache">◐ CACHED</span> Source: '+esc(chartData.source||"CNBC/Yahoo Finance")+' · feed error '+fmtDT(Date.now())+' — showing chart fetched '+(chartData.fetchedAt?fmtDT(chartData.fetchedAt):"earlier"),
+        '<span class="kind cache">Saved chart</span> · Source: '+esc(chartData.source||"market data")+' · Fetched '+(chartData.fetchedAt?fmtDT(chartData.fetchedAt):"earlier"));
+    } else {
+      setLabel("lbl-chart",'<span class="kind cache">◐ UNAVAILABLE</span> Source: CNBC bars, Yahoo Finance fallback, CoinGecko for crypto · feed error '+fmtDT(Date.now()),
+        '<span class="kind cache">Unavailable</span> · Chart data could not be loaded just now');
+    }
     if(!chartData || chartData.sym!==sym){
       $("charttitle").innerHTML = `<span class="sym">${esc(dispSym(sym.replace("crypto:","").toUpperCase()))}</span>`;
       $("chartpx").textContent = ""; $("chartchg").textContent = "";
@@ -1258,11 +1335,11 @@ async function refresh(manual){
   if(okChunks>0 || cryptoOk){
     lastOk = Date.now();
     $("feeddot").className = "dot ok";
-    $("feedstat").innerHTML = "live-ish · updated <b>" + new Date().toLocaleTimeString("en-AU") + "</b>";
+    $("feedstat").innerHTML = "● LIVE feeds (CNBC/CoinGecko, delayed) · fetched <b>" + fmtDT(Date.now()) + "</b>";
   } else {
     $("feeddot").className = "dot bad";
     $("feedstat").textContent = anyQuote || before.size
-      ? "feed unavailable — showing last-known (dimmed)"
+      ? "◐ CACHED — feed unavailable, showing last-known (dimmed)"
       : "feed unavailable — retrying automatically";
   }
   $("lastupd").textContent = lastOk ? "Last successful refresh " + new Date(lastOk).toLocaleString("en-AU") + "." : "";
@@ -1277,7 +1354,11 @@ function init(){
   renderClocks();
   setInterval(renderClocks, 1000);
   const cachedNews = localStorage.getItem("mt_news");
-  if(cachedNews) $("news").innerHTML = cachedNews;
+  if(cachedNews){ $("news").innerHTML = cachedNews;
+    const ct=+localStorage.getItem("mt_news_time")||0, cs=localStorage.getItem("mt_news_src")||"ABC/BBC";
+    setLabel("lbl-news",'<span class="kind cache">◐ CACHED</span> Source: '+esc(cs)+' RSS via rss2json · showing last fetched '+(ct?fmtDT(ct):"(fetch time not recorded)")+' · refreshing…',
+      '<span class="kind cache">Saved headlines</span> · Source: '+esc(cs)+' · Last fetched '+(ct?fmtDT(ct):"earlier")+' · Refreshing…');
+  }
   refresh();
   fetchNews();
   setInterval(()=>{ if(!document.hidden) refresh(); }, 60000);
@@ -1349,7 +1430,13 @@ init();
        +'<canvas data-spark="'+m[2]+'" width="560" height="112"></canvas>'
        +'<div class="fin-meta"><b>$10,000 a year ago → $'+Math.round(ten).toLocaleString('en-AU')+'</b> (dividends reinvested)<br>'
        +'Level: <b>'+m[4]+d.level.toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2})+'</b> · '+(d.tr?'Total return (dividends reinvested)':'<b>Price return only</b> — dividend data unavailable')+'<br>'
-       +fmtDate(d.t0)+' → '+fmtDate(d.t1)+(d.stale?' · <i>last-known, feed refreshing</i>':'')+'</div></div>';
+       +fmtDate(d.t0)+' → '+fmtDate(d.t1)+'</div>'
+       +'<div class="src-label"><span class="lbl-adv">'+(d.fetchedAt&&!d.stale?'<span class="kind live">● LIVE</span> Source: Yahoo Finance dividend-adjusted ETF history via proxy · fetched '+new Date(d.fetchedAt).toLocaleString('en-AU')+' · period '+fmtDate(d.t0)+' → '+fmtDate(d.t1)
+          :d.fetchedAt?'<span class="kind cache">◐ CACHED</span> Source: Yahoo Finance dividend-adjusted ETF history · last fetched '+new Date(d.fetchedAt).toLocaleString('en-AU')+' · period '+fmtDate(d.t0)+' → '+fmtDate(d.t1)
+          :'<span class="kind snap">◐ SNAPSHOT</span> Source: Yahoo Finance dividend-adjusted ETF history · seed values checked 1 Jan 2027 · period '+fmtDate(d.t0)+' → '+fmtDate(d.t1))+'</span>'
+       +'<span class="lbl-cli">'+(d.fetchedAt&&!d.stale?'<span class="kind live">Updated today</span> · Source: Yahoo Finance, dividends reinvested · Fetched '+new Date(d.fetchedAt).toLocaleString('en-AU')
+          :d.fetchedAt?'<span class="kind cache">Saved figures</span> · Source: Yahoo Finance · Last fetched '+new Date(d.fetchedAt).toLocaleString('en-AU')
+          :'<span class="kind snap">Checked 1 Jan 2027</span> · Source: Yahoo Finance, dividends reinvested')+'</span></div></div>';
     });
     grid.innerHTML=html;
     document.getElementById('finsum').innerHTML=
@@ -1379,7 +1466,7 @@ init();
       var step=Math.ceil(pairs.length/80),spark=[];
       pairs.forEach(function(p,i){if(i%step===0||i===pairs.length-1)spark.push(p[1]/pairs[0][1]*100);});
       return {ret:(pairs[pairs.length-1][1]/pairs[0][1]-1)*100,level:pairs[pairs.length-1][2],
-              t0:pairs[0][0],t1:pairs[pairs.length-1][0],tr:true,spark:spark};
+              t0:pairs[0][0],t1:pairs[pairs.length-1][0],tr:true,spark:spark,fetchedAt:Date.now()};
     });
   }
   window.loadFin=function(){
@@ -1392,9 +1479,9 @@ init();
       .then(function(){done++;render();
         try{localStorage.setItem('mt_fin',JSON.stringify(cache));}catch(e){}
         if(done===MARKETS.length){
-          document.getElementById('finstatus').textContent=ok===MARKETS.length
-            ?'Live total-return data loaded just now (Yahoo Finance, dividend-adjusted).'
-            :'Loaded '+ok+' of '+MARKETS.length+' markets live; the rest show last-known values from 1 Jan 2027 — refresh to retry.';
+          document.getElementById('finstatus').innerHTML=ok===MARKETS.length
+            ?'<span class="lbl-adv"><span class="kind live">● LIVE</span> All '+MARKETS.length+' markets fetched just now · Yahoo Finance dividend-adjusted history via proxy · '+new Date().toLocaleString('en-AU')+'</span><span class="lbl-cli"><span class="kind live">Updated today</span> · Source: Yahoo Finance · Fetched '+new Date().toLocaleString('en-AU')+'</span>'
+            :'<span class="lbl-adv"><span class="kind cache">◐ PARTLY CACHED</span> '+ok+' of '+MARKETS.length+' markets live just now (Yahoo Finance via proxy); the rest are cached or 1 Jan 2027 seed values — each card is labelled. Refresh to retry.</span><span class="lbl-cli"><span class="kind cache">Partly saved</span> · '+ok+' of '+MARKETS.length+' markets updated today; the rest show last-known figures, labelled on each card.</span>';
         }});
     });
   };
@@ -1431,28 +1518,31 @@ init();
    BoE / BoJ / RBNZ / PBOC: no keyless CORS feed verified — dated snapshot remains, weekly refresh covers.
    Every feed falls back to the dated snapshot; nothing is blanked or invented. */
 (function(){
-  function tag(cell,txt){ if(!cell)return; var s=document.createElement('span'); s.className='live-tag'; s.textContent=txt; cell.appendChild(s); }
+  function tag(cell,txt,cli){ if(!cell)return; var old=cell.querySelector('.snap-tag,.live-tag'); if(old)old.remove();
+    var s=document.createElement('span'); s.className='live-tag';
+    s.innerHTML='<span class="lbl-adv">● LIVE · '+txt+'</span><span class="lbl-cli">Live · '+cli+'</span>'; cell.appendChild(s); }
   function rateCell(k){ return document.querySelector('[data-rate="'+k+'"]'); }
-  function setRate(k,val,src){
+  function setRate(k,val,src,cli){
     var c=rateCell(k); if(!c||val==null||isNaN(val))return false;
     c.firstChild.textContent=(typeof val==='string'?val:val.toFixed(2)+'%');
-    tag(c,'● LIVE · '+src); return true;
+    tag(c,src+' · fetched '+new Date().toLocaleString('en-AU'),cli||src); return true;
   }
   var liveCount=0, liveTotal=5;
   function macroDone(){
     var el=document.getElementById('macrolive'); if(!el)return;
-    el.innerHTML='<b>'+liveCount+' of '+liveTotal+' cash rates live</b> via central-bank APIs (RBA, Fed, ECB, Canada, SNB) just now. Bank of England, Japan, NZ and China have no keyless browser feed verified, so they show the 1 Jan 2027 snapshot — the weekly Monday refresh covers them. Indicator cards are the dated ABS snapshot unless marked live.';
+    el.innerHTML='<span class="lbl-adv"><b>'+liveCount+' of '+liveTotal+' cash rates LIVE</b> via central-bank APIs (RBA via DBnomics, NY Fed, ECB Data Portal, Bank of Canada Valet, SNB via proxy), fetched '+new Date().toLocaleString('en-AU')+'. Bank of England, Japan, NZ and China: SNAPSHOT checked 1 Jan 2027 (no keyless browser feed verified; weekly Monday refresh). Indicator cards: ABS SNAPSHOT checked 1 Jan 2027 unless marked live.</span>'
+      +'<span class="lbl-cli"><b>'+liveCount+' of '+liveTotal+' rates updated today</b> from central-bank data. The other rates and the Australian indicators were checked on 1 January 2027.</span>';
   }
   // RBA via DBnomics
   fetchJSON('https://api.db.nomics.world/v22/series/RBA/F1/FIRMMCRTD?observations=1',20000).then(function(d){
     var s=d.series.docs[0],vals=[];
     s.period.forEach(function(p,i){ if(s.value[i]!=='NA')vals.push([p,s.value[i]]); });
-    if(vals.length&&setRate('rba',vals[vals.length-1][1],'RBA via DBnomics '+vals[vals.length-1][0]))liveCount++;
+    if(vals.length&&setRate('rba',vals[vals.length-1][1],'RBA via DBnomics · obs '+vals[vals.length-1][0],'Reserve Bank of Australia rate, updated today'))liveCount++;
   }).catch(function(){}).then(macroDone);
   // Fed target range via NY Fed
   fetchJSON('https://markets.newyorkfed.org/api/rates/unsecured/effr/last/1.json',20000).then(function(d){
     var r=d.refRates[0];
-    if(setRate('fed',r.targetRateFrom.toFixed(2)+'–'+r.targetRateTo.toFixed(2)+'%','NY Fed '+r.effectiveDate))liveCount++;
+    if(setRate('fed',r.targetRateFrom.toFixed(2)+'–'+r.targetRateTo.toFixed(2)+'%','NY Fed Markets API · effective '+r.effectiveDate,'US Federal Reserve rate, updated today'))liveCount++;
   }).catch(function(){}).then(macroDone);
   // ECB deposit facility CSV
   fetch('https://data-api.ecb.europa.eu/service/data/FM/B.U2.EUR.4F.KR.DFR.LEV?format=csvdata&lastNObservations=1')
@@ -1460,18 +1550,18 @@ init();
      var lines=t.trim().split('\n'); if(lines.length<2)return;
      var head=lines[0].split(','),row=lines[1].match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g);
      var vi=head.indexOf('OBS_VALUE'),ti=head.indexOf('TIME_PERIOD');
-     if(vi>=0&&setRate('ecb',parseFloat(row[vi]),'ECB since '+row[ti]))liveCount++;
+     if(vi>=0&&setRate('ecb',parseFloat(row[vi]),'ECB Data Portal · since '+row[ti],'European Central Bank rate, updated today'))liveCount++;
    }).catch(function(){}).then(macroDone);
   // Bank of Canada Valet
   fetchJSON('https://www.bankofcanada.ca/valet/observations/V39079/json?recent=1',20000).then(function(d){
     var o=d.observations[d.observations.length-1];
-    if(setRate('boc',parseFloat(o.V39079.v),'BoC Valet '+o.d))liveCount++;
+    if(setRate('boc',parseFloat(o.V39079.v),'Bank of Canada Valet · obs '+o.d,'Bank of Canada rate, updated today'))liveCount++;
   }).catch(function(){}).then(macroDone);
   // SNB via proxy
   fetchJSON(PROXY('https://data.snb.ch/api/cube/snboffzisa/data/json/en'),25000).then(function(d){
     var vals=d.timeseries[0].values.filter(function(v){return v.value!=null;});
     var last=vals[vals.length-1];
-    if(setRate('snb',last.value,'SNB '+last.date))liveCount++;
+    if(setRate('snb',last.value,'SNB data API via proxy · obs '+last.date,'Swiss National Bank rate, updated today'))liveCount++;
   }).catch(function(){}).then(macroDone);
 
   // Legislation stages via billwatch (Parliament data)
@@ -1482,14 +1572,17 @@ init();
       var b=byId[card.dataset.bill]; if(!b)return; n++;
       var div=document.createElement('div'); div.className='leg-live';
       var st=b.latest_stage||{};
-      div.innerHTML='<b>● LIVE STAGE</b> '+(b.status||'')+(st.event?' — '+st.event:'')+(st.date?' · '+st.date:'')+(st.chamber?' · '+st.chamber:'')+' <span class="adviser-only">(Parliament feed, rebuilt twice daily)</span>';
+      div.innerHTML='<b>● LIVE STAGE</b> '+(b.status||'')+(st.event?' — '+st.event:'')+(st.date?' · '+st.date:'')+(st.chamber?' · '+st.chamber:'')
+        +'<span class="src-label" style="display:block"><span class="lbl-adv"><span class="kind live">● LIVE</span> Source: Parliament of Australia bills data via billwatch (rebuilt twice daily) · feed generated '+new Date(d.generated).toLocaleString('en-AU')+' · fetched '+new Date().toLocaleString('en-AU')+'</span>'
+        +'<span class="lbl-cli"><span class="kind live">Live stage</span> · Source: Parliament of Australia data · Updated '+new Date(d.generated).toLocaleDateString('en-AU')+'</span></span>';
       card.appendChild(div);
     });
     var el=document.getElementById('leglive');
-    if(el)el.innerHTML='<b>'+n+' bill stages live</b> from the Parliament of Australia feed (via billwatch, rebuilt twice daily; feed generated '+new Date(d.generated).toLocaleString('en-AU')+'). Summaries, amendments analysis and items without a bill (exposure drafts, announced measures, indexation) remain the 1 Jan 2027 snapshot, refreshed weekly.';
+    if(el)el.innerHTML='<span class="lbl-adv"><b>'+n+' bill stages LIVE</b> · Source: Parliament of Australia bills data via billwatch (rebuilt twice daily) · feed generated '+new Date(d.generated).toLocaleString('en-AU')+' · fetched '+new Date().toLocaleString('en-AU')+'. Summaries, amendments and non-bill items: SNAPSHOT checked 1 Jan 2027, refreshed weekly.</span>'
+      +'<span class="lbl-cli"><b>'+n+' bill stages updated</b> from Parliament of Australia data ('+new Date(d.generated).toLocaleDateString('en-AU')+'). Summaries were checked on 1 January 2027.</span>';
   }).catch(function(){
     var el=document.getElementById('leglive');
-    if(el)el.textContent='Live Parliament feed unavailable right now — showing the 1 Jan 2027 snapshot stages. Refresh to retry.';
+    if(el)el.innerHTML='<span class="lbl-adv"><span class="kind cache">◐ CACHED/SNAPSHOT</span> Live Parliament feed unavailable at '+new Date().toLocaleString('en-AU')+' — showing snapshot stages checked 1 Jan 2027. Refresh to retry.</span><span class="lbl-cli"><span class="kind cache">Saved stages</span> · Live Parliament update unavailable — showing stages checked 1 January 2027.</span>';
   });
 
   // ABS CPI attempt (SDMX CSV); snapshot fallback
@@ -1509,6 +1602,8 @@ init();
      if(el){ el.innerHTML=parseFloat(last[vi]).toFixed(1)+'% <small>yr to '+last[ti]+' · ● LIVE ABS</small>';
        var p=el.nextElementSibling;
        if(p&&prev)p.textContent='Previous: '+parseFloat(prev[vi]).toFixed(1)+'% ('+prev[ti]+'). Live from the ABS Data API; commentary below is the 1 Jan 2027 snapshot.';
+       var lab=document.getElementById('lbl-cpi');
+       if(lab)lab.innerHTML='<span class="lbl-adv"><span class="kind live">● LIVE</span> Source: ABS Data API (CPI) · fetched '+new Date().toLocaleString('en-AU')+' · reference period '+last[ti]+' · commentary is 1 Jan 2027 snapshot</span><span class="lbl-cli"><span class="kind live">Updated today</span> · Source: Australian Bureau of Statistics · Fetched '+new Date().toLocaleString('en-AU')+'</span>';
      }
    }).catch(function(){ /* ABS API unavailable — snapshot stands */ });
 
@@ -1521,6 +1616,8 @@ init();
     ['Cash',15,'AAA.AX','BetaShares Australian High Interest Cash (AAA)',4.50]
   ];
   var revCache={}; try{revCache=JSON.parse(localStorage.getItem('mt_review')||'{}');}catch(e){}
+  var revTimes={}; try{revTimes=JSON.parse(localStorage.getItem('mt_review_times')||'{}');}catch(e){}
+  var revLive={};
   var revLoaded=false;
   function revVerdict(r){return r>7?['good','● GOOD YEAR']:r>=0?['neutral','● NEUTRAL YEAR']:['bad','● BAD YEAR'];}
   function renderReview(){
@@ -1532,14 +1629,20 @@ init();
       var col=ret>=0?'var(--green)':'var(--red)';
       html+='<div class="rev-card"><h3>'+a[0]+' — '+a[1]+'% of portfolio</h3><div class="proxy" style="color:var(--dim);font-size:11px">'+a[3]+' · total return, distributions reinvested</div>'
         +'<div class="fin-ret" style="color:'+col+'">'+(ret>=0?'+':'')+ret.toFixed(1)+'%</div>'
-        +'<div class="fin-meta">Contribution to portfolio: <b>'+(contrib>=0?'+':'')+contrib.toFixed(2)+' points</b>'+(revCache[a[2]]!=null?' · ● live':' · last-known 1 Jan 2027')+'</div></div>';
+        +'<div class="fin-meta">Contribution to portfolio: <b>'+(contrib>=0?'+':'')+contrib.toFixed(2)+' points</b></div>'
+        +'<div class="src-label"><span class="lbl-adv">'+(revLive[a[2]]?'<span class="kind live">● LIVE</span> Source: Yahoo Finance dividend-adjusted history via proxy · fetched '+new Date(revTimes[a[2]]).toLocaleString('en-AU')+' · 12 months to latest close'
+          :revCache[a[2]]!=null?'<span class="kind cache">◐ CACHED</span> Source: Yahoo Finance dividend-adjusted history · last fetched '+(revTimes[a[2]]?new Date(revTimes[a[2]]).toLocaleString('en-AU'):'earlier (time not recorded)')
+          :'<span class="kind snap">◐ SNAPSHOT</span> Source: Yahoo Finance dividend-adjusted history · seed value checked 1 Jan 2027 (12 months to 31 Dec 2026)')+'</span>'
+        +'<span class="lbl-cli">'+(revLive[a[2]]?'<span class="kind live">Updated today</span> · Source: Yahoo Finance, distributions reinvested'
+          :revCache[a[2]]!=null?'<span class="kind cache">Saved figure</span> · Source: Yahoo Finance · Last fetched '+(revTimes[a[2]]?new Date(revTimes[a[2]]).toLocaleString('en-AU'):'earlier')
+          :'<span class="kind snap">Checked 1 Jan 2027</span> · Source: Yahoo Finance, distributions reinvested')+'</span></div></div>';
     });
     grid.innerHTML=html;
     var v=revVerdict(total);
     document.getElementById('revsum').innerHTML=
       '<div><b style="color:'+(total>=0?'var(--green)':'var(--red)')+'">'+(total>=0?'+':'')+total.toFixed(1)+'%</b>model balanced portfolio, 12 months<br><span style="color:var(--dim)">60% growth / 40% defensive, before fees &amp; tax</span></div>'
      +'<div><b class="fin-badge '+v[0]+'" style="font-size:16px">'+v[1]+'</b><br><span style="color:var(--dim)">good &gt; +7% · neutral 0 to +7% · bad &lt; 0%</span></div>'
-     +'<div><b>$'+Math.round(100000*(1+total/100)).toLocaleString('en-AU')+'</b>$100,000 a year ago became<br><span style="color:var(--dim)">illustrative only, not a client portfolio</span></div>';
+     +'<div><b>$'+Math.round(100000*(1+total/100)).toLocaleString('en-AU')+'</b>$100,000 a year ago became<br><span style="color:var(--dim)">◆ ILLUSTRATIVE model only, not a client portfolio · 60/40 mix chosen for this terminal · before fees, tax &amp; franking</span></div>';
   }
   window.loadReview=function(){
     renderReview();
@@ -1552,15 +1655,15 @@ init();
             adj=(r.indicators.adjclose&&r.indicators.adjclose[0].adjclose)||[],pairs=[];
         ts.forEach(function(t,i){if(adj[i])pairs.push(adj[i]);});
         if(pairs.length<50)throw new Error('short');
-        revCache[a[2]]=(pairs[pairs.length-1]/pairs[0]-1)*100; ok++;
+        revCache[a[2]]=(pairs[pairs.length-1]/pairs[0]-1)*100; revTimes[a[2]]=Date.now(); revLive[a[2]]=true; ok++;
       }).catch(function(){}).then(function(){
         done++; renderReview();
-        try{localStorage.setItem('mt_review',JSON.stringify(revCache));}catch(e){}
+        try{localStorage.setItem('mt_review',JSON.stringify(revCache));localStorage.setItem('mt_review_times',JSON.stringify(revTimes));}catch(e){}
         if(done===ASSETS.length){
           var el=document.getElementById('revstatus');
-          if(el)el.textContent=ok===ASSETS.length
-            ?'Portfolio returns live just now (Yahoo Finance, dividend-adjusted). Commentary and timeline refresh with the weekly Monday job.'
-            :'Loaded '+ok+' of '+ASSETS.length+' asset classes live; the rest show last-known 1 Jan 2027 values. Commentary refreshes weekly.';
+          if(el)el.innerHTML=ok===ASSETS.length
+            ?'<span class="lbl-adv"><span class="kind live">● LIVE</span> All asset returns fetched just now · Yahoo Finance dividend-adjusted history via proxy · '+new Date().toLocaleString('en-AU')+' · model mix is ILLUSTRATIVE · commentary/timeline SNAPSHOT dated 1 Jan 2027, refreshed weekly.</span><span class="lbl-cli"><span class="kind live">Updated today</span> · Illustrative example portfolio · Source: Yahoo Finance · Commentary written 1 January 2027.</span>'
+            :'<span class="lbl-adv"><span class="kind cache">◐ PARTLY CACHED</span> '+ok+' of '+ASSETS.length+' asset classes live just now (Yahoo Finance via proxy); the rest are cached or 1 Jan 2027 seed values — each card is labelled. Model mix is ILLUSTRATIVE; commentary SNAPSHOT dated 1 Jan 2027.</span><span class="lbl-cli"><span class="kind cache">Partly saved</span> · Illustrative example portfolio · '+ok+' of '+ASSETS.length+' parts updated today; the rest show last-known figures, labelled on each card.</span>';
         }
       });
     });
