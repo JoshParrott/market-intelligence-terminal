@@ -88,12 +88,29 @@ tr.sel td{background:#2a1f08;box-shadow:inset 2px 0 0 var(--amber)}
 .flash-up{animation:fu .8s}.flash-dn{animation:fd .8s}
 @keyframes fu{0%{background:#063d22}100%{background:transparent}}
 @keyframes fd{0%{background:#4d0d0a}100%{background:transparent}}
-/* heat tiles */
-#heat{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:3px}
-.tile{padding:6px 4px;text-align:center;cursor:pointer;border:1px solid #000}
-.tile b{display:block;font-size:13px;color:#fff}
-.tile span{font-size:11px;color:#ffe9c4}
-.tile:hover{outline:1px solid var(--amber)}
+
+/* ---------- stock heatmap (treemap) ---------- */
+#heat{position:relative;height:460px;background:#000;border:1px solid var(--line);overflow:hidden}
+.heat-sector{position:absolute;border:1px solid #000;box-sizing:border-box;overflow:hidden}
+.heat-sector-label{position:absolute;top:0;left:0;right:0;height:15px;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#ffe9c4;background:rgba(0,0,0,.55);padding:2px 5px;white-space:nowrap;overflow:hidden;z-index:2;pointer-events:none}
+.tile{position:absolute;border:1px solid rgba(0,0,0,.65);box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2px;overflow:hidden}
+.tile b{color:#fff;font-size:15px;line-height:1.1;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.tile span{color:#ffe9c4;font-size:12px;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.tile small{color:rgba(255,255,255,.75);font-size:9.5px;white-space:nowrap}
+.tile.t-sm b{font-size:11px}.tile.t-sm span{font-size:10px}.tile.t-sm small{display:none}
+.tile.t-xs b{font-size:9px}.tile.t-xs span,.tile.t-xs small{display:none}
+.tile:hover{outline:2px solid var(--amber);outline-offset:-2px;z-index:3}
+.heat-toggle{float:right;display:inline-flex;border:1px solid var(--line2);border-radius:999px;padding:2px;gap:2px;background:#000}
+.heat-toggle button{background:transparent;border:0;color:var(--dim);padding:6px 16px;cursor:pointer;font:inherit;font-size:12px;letter-spacing:1px;border-radius:999px;min-height:36px}
+.heat-toggle button.on{background:var(--amber);color:#000;font-weight:700}
+.heat-legend{display:flex;gap:16px;font-size:11px;color:var(--dim);padding:6px 2px 0}
+.hl-neg{color:var(--red)}.hl-pos{color:var(--green)}
+body.client #heat{background:#eef2f6;border-color:#dbe5ee}
+body.client .heat-toggle{background:#eef2f6;border-color:#b9c6d4}
+body.client .heat-toggle button{color:#5b6b7a}
+body.client .heat-toggle button.on{background:#14508c;color:#fff}
+@media(max-width:760px){#heat{height:540px}}
+@media print{#print-report #heat{position:relative;height:340px}}
 /* clocks */
 .clock{display:flex;justify-content:space-between;align-items:center;padding:3px 2px;border-bottom:1px dotted #241c0c}
 .clock .city{color:var(--amber2);font-weight:700;letter-spacing:1px}
@@ -142,6 +159,67 @@ body{padding-left:152px}
 a.sidebtn{display:block;text-decoration:none;font-family:inherit}
 #sidebar .side-foot{margin-top:auto;padding:8px 12px;color:#6b5c33;font-size:9px;line-height:1.5}
 @media(max-width:760px){body{padding-left:52px}#sidebar{width:52px}#sidebar .side-logo small,#sidebar .side-foot,.sidebtn span{display:none}.sidebtn{text-align:center;padding:10px 2px;font-size:15px}#sidebar .side-logo{padding:2px 4px 8px;text-align:center}}
+
+/* ---------- Agenda ---------- */
+#agenda{max-width:1200px}
+#agenda .leg-head{border-radius:14px;padding:20px 22px;margin-bottom:14px}
+#agenda .leg-head h1{font-size:26px;letter-spacing:.5px;text-transform:none}
+#agenda .leg-head p{font-size:14px;line-height:1.55;margin-top:6px}
+.ag-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:14px 0}
+.ag-controls label{display:block;font-size:12px;color:var(--dim);margin-bottom:5px;letter-spacing:.4px}
+.ag-controls input{background:#000;border:1px solid var(--line2);color:var(--text);padding:11px 12px;font:inherit;border-radius:8px;min-height:48px;box-sizing:border-box}
+.ag-btn{background:var(--amber);color:#000;border:0;padding:12px 20px;font-weight:700;cursor:pointer;font:inherit;border-radius:999px;min-height:48px}
+.ag-btn.ghost{background:none;border:1px solid var(--line2);color:var(--amber)}
+.ag-btn:active{transform:scale(.98)}
+.ag-group{color:var(--amber);font-size:14px;letter-spacing:1.5px;text-transform:uppercase;margin:22px 2px 10px}
+.ag-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.ag-tile{position:relative;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px;cursor:pointer;color:var(--text);font:inherit;min-height:104px;display:flex;flex-direction:column;gap:5px}
+.ag-tile:hover{border-color:var(--amber)}
+.ag-tile h3{font-size:15px;line-height:1.3;color:var(--white);padding-right:44px}
+.ag-tile p{font-size:13px;line-height:1.45;color:var(--dim)}
+.ag-tile .ag-prompt{font-size:11.5px;color:var(--amber2)}
+.ag-mins{margin-top:auto;font-size:11px;color:var(--dim);letter-spacing:.5px}
+.ag-check{position:absolute;top:12px;right:12px;min-width:30px;height:30px;padding:0 6px;border-radius:999px;border:1px solid var(--line2);color:var(--dim);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+.ag-tile.sel{border:2px solid var(--amber);background:#1d1503;padding:15px 15px 13px}
+.ag-tile.sel .ag-check{background:var(--amber);color:#000;border-color:var(--amber)}
+#agenda-summary{border-radius:14px;padding:22px;margin-top:18px}
+#ag-sum-title{font-size:20px;letter-spacing:.3px;text-transform:none;margin-bottom:14px}
+.ag-item{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}
+.ag-item:last-child{border-bottom:0}
+.ag-num{flex:0 0 32px;height:32px;border-radius:50%;background:var(--amber);color:#000;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+.ag-body{flex:1;min-width:0;line-height:1.5}
+.ag-body b{font-size:15.5px;color:var(--white)}
+.ag-item-mins{color:var(--dim);font-size:12.5px;white-space:nowrap}
+.ag-desc{color:var(--dim);font-size:13.5px;margin-top:2px}
+.ag-prompt2{color:var(--amber2);font-size:12.5px;margin-top:3px}
+.ag-item-btns{display:flex;gap:4px}
+.ag-item-btns button{width:40px;height:40px;border-radius:8px;background:none;border:1px solid var(--line2);color:var(--dim);cursor:pointer;font-size:15px}
+.ag-empty{color:var(--dim);font-size:14px;padding:10px 0}
+#ag-sum-meta{color:var(--amber2);font-weight:700;margin-top:14px;font-size:14px}
+body.client #agenda .leg-head{background:#fff;border:1px solid #dbe5ee;box-shadow:0 2px 10px rgba(16,42,67,.07)}
+body.client #agenda .leg-head h1{color:#102a43}
+body.client .ag-controls label{color:#5b6b7a;font-size:13.5px}
+body.client .ag-controls input{background:#fff;border-color:#b9c6d4;color:#102a43}
+body.client .ag-btn{background:#14508c;color:#fff}
+body.client .ag-btn.ghost{background:#fff;border-color:#b9c6d4;color:#14508c}
+body.client .ag-group{color:#14508c;text-transform:none;letter-spacing:.2px;font-size:17px}
+body.client .ag-tile{background:#fff;border:1px solid #dbe5ee;box-shadow:0 1px 5px rgba(16,42,67,.06)}
+body.client .ag-tile:hover{border-color:#14508c}
+body.client .ag-tile h3{color:#102a43;font-size:16px}
+body.client .ag-tile p{color:#5b6b7a;font-size:14px}
+body.client .ag-check{border-color:#b9c6d4;color:#5b6b7a}
+body.client .ag-tile.sel{border:2px solid #14508c;background:#eaf2fa}
+body.client .ag-tile.sel .ag-check{background:#14508c;color:#fff;border-color:#14508c}
+body.client #agenda-summary{background:#fff;border:1px solid #dbe5ee}
+body.client #ag-sum-title{color:#102a43}
+body.client .ag-item{border-bottom-color:#e3eaf1}
+body.client .ag-num{background:#14508c;color:#fff}
+body.client .ag-body b{color:#102a43;font-size:16.5px}
+body.client .ag-desc{color:#5b6b7a;font-size:14.5px}
+body.client .ag-item-btns button{border-color:#b9c6d4;color:#14508c}
+body.client #ag-sum-meta{color:#14508c}
+@media(max-width:640px){.ag-grid{grid-template-columns:1fr 1fr;gap:8px}.ag-tile{padding:13px 12px;min-height:96px}.ag-tile h3{font-size:13.5px;padding-right:34px}.ag-tile p{font-size:12px}#agenda .leg-head{padding:16px}#agenda-summary{padding:16px}.ag-controls input{width:100%}}
+@media(max-width:380px){.ag-grid{grid-template-columns:1fr}}
 /* ---------- view isolation: non-Markets tabs show only their own content ---------- */
 #factors,#agenda,#modelling{display:none;max-width:1900px;margin:0 auto;padding:6px}
 #factors.open,#agenda.open,#modelling.open{display:block}
@@ -424,7 +502,6 @@ body.client .flash-up{animation-name:fuc}body.client .flash-dn{animation-name:fd
   #statusline{white-space:normal}
   .logo{white-space:normal}
   .rbtns{margin-left:0}
-  #heat{grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}
   .leg-head .mode-switch{float:none;display:inline-flex;margin:0 0 8px}
   .leg-head h1{font-size:17px}
   body.client{font-size:15px}
@@ -542,7 +619,6 @@ body.client #pdfmenu .pdf-note{color:#5b6b7a}
 #print-report .tag,#print-report .stage,#print-report .fin-badge{border:1px solid #b9c6d4;border-radius:99pt;padding:1pt 7pt;font-size:8pt;display:inline-block}
 #print-report img.rpt-chart{width:100%;border:1px solid #cfdce8;border-radius:6pt}
 #print-report img.rpt-spark{width:100%;height:42pt}
-#print-report #heat{display:grid;grid-template-columns:repeat(6,1fr);gap:3pt}
 #print-report .client-note{background:#eef2f6!important;border-left:4px solid #14508c;padding:8pt 11pt;border-radius:0 6pt 6pt 0;color:#102a43!important}
 #print-report .rpt-disclaimer{page-break-before:always;border:1.5px solid #14508c;border-radius:6pt;padding:14pt 16pt;background:#f4f7fa!important}
 #print-report .rpt-disclaimer h1{margin-top:0}
@@ -670,9 +746,12 @@ body.client #pdfmenu .pdf-note{color:#5b6b7a}
     </div>
   </section>
 
-  <section class="panel c7">
-    <h2>ASX HEATMAP <span class="sub">day % change</span></h2>
-    <div class="body"><div id="heat"></div><div class="src-label" id="lbl-heat" ><span class="lbl-adv"><span class="kind live">● LIVE · Source: CNBC delayed ASX quotes · loading…</span></span><span class="lbl-cli"><span class="kind live">Source: CNBC share prices (delayed) · Loading…</span></span></div></div>
+  <section class="panel c12">
+    <h2><span id="heat-title">ASX HEATMAP</span> <span class="sub">tile size = market cap · colour = day % change · tap a tile to chart it</span>
+      <span class="heat-toggle" role="group" aria-label="Heatmap market"><button type="button" data-heat="asx" class="on" aria-pressed="true">ASX</button><button type="button" data-heat="us" aria-pressed="false">US</button></span></h2>
+    <div class="body"><div id="heat" aria-label="Stock heatmap"></div>
+    <div class="heat-legend"><span class="hl-neg">▼ −3% or more</span><span class="hl-flat">■ flat</span><span class="hl-pos">▲ +3% or more</span></div>
+    <div class="src-label" id="lbl-heat"><span class="lbl-adv"><span class="kind live">● LIVE (delayed)</span> Day % change: CNBC delayed quotes · <span class="kind snap">◐ SNAPSHOT</span> Tile size: market cap at 31 Dec 2026 close (ASX: TickerProfile A$; US: TradeAlmanac US$), checked 1 Jan 2027 · Grouped by sector</span><span class="lbl-cli">Bigger tiles are bigger companies (size at 31 December 2026). Green means the share price rose today, red means it fell — prices are delayed.</span></div></div>
   </section>
 
   <section class="panel c5">
@@ -905,12 +984,11 @@ body.client #pdfmenu .pdf-note{color:#5b6b7a}
 </section>
 
 <section id="agenda" aria-label="Meeting Agenda">
-<div class="leg-head"><div class="mode-switch" role="group" aria-label="View mode: Adviser or Client"><button type="button" data-mode="adviser" class="on" aria-pressed="true">Adviser</button><button type="button" data-mode="client" aria-pressed="false">Client</button></div><h1>☑ MEETING AGENDA</h1>
+<div class="leg-head"><div class="mode-switch" role="group" aria-label="View mode: Adviser or Client"><button type="button" data-mode="adviser" class="on" aria-pressed="true">Adviser</button><button type="button" data-mode="client" aria-pressed="false">Client</button></div><h1>☑ Meeting agenda</h1>
 <p><span class="lbl-adv">Tap tiles to build the agenda for this meeting. Add custom items, reorder, then PDF or share it. Reset clears everything for the next client. Nothing is saved on this device.</span><span class="lbl-cli">Choose what you'd like to talk about today — tap a topic to add it to our agenda, tap again to remove it. You can also ask for anything else to be added.</span></p></div>
 <div class="ag-controls">
-<div><label for="ag-name">Client name (optional, not saved)</label><input id="ag-name" type="text" autocomplete="off" placeholder="e.g. John &amp; Mary Smith"></div>
 <div><label for="ag-date">Meeting date</label><input id="ag-date" type="date"></div>
-<div><label for="ag-total">Estimated length (minutes, editable)</label><input id="ag-total" type="number" min="0" step="5" style="width:110px"></div>
+<div><label for="ag-total">Estimated length (minutes)</label><input id="ag-total" type="number" min="0" step="5" style="width:110px"></div>
 <button type="button" class="ag-btn ghost" id="ag-reset">↺ Reset for next meeting</button>
 </div>
 <div class="ag-tiles" id="ag-tiles"></div>
@@ -919,8 +997,8 @@ body.client #pdfmenu .pdf-note{color:#5b6b7a}
 <div style="flex:1;min-width:220px"><label for="ag-custom-note">Note (optional)</label><input id="ag-custom-note" type="text" style="width:100%" placeholder="Anything specific to cover"></div>
 <button type="button" class="ag-btn" id="ag-add">+ Add topic</button>
 </div>
-<div class="ret-card" id="agenda-summary"><h2 id="ag-sum-title">AGENDA</h2><div id="ag-list"></div>
-<p id="ag-sum-meta" style="color:var(--dim);margin-top:8px"></p>
+<div class="ret-card" id="agenda-summary"><h2 id="ag-sum-title">Meeting agenda</h2><div id="ag-list"></div>
+<p id="ag-sum-meta"></p>
 <div class="src-label"><span class="lbl-adv">General information only — agenda topics do not constitute personal advice. Modelling figures, if discussed, are illustrative only.</span><span class="lbl-cli">This agenda is a guide for our conversation. Anything we discuss is general information until we consider your personal circumstances.</span></div></div>
 <div class="ag-controls">
 <button type="button" class="ag-btn" id="ag-pdf">⬇ PDF agenda</button>
@@ -1027,12 +1105,18 @@ var TILES=[
 var selected=[]; /* ordered list of {id,title,desc,mins,custom} */
 var totalOverride=null;
 function tileById(id){return TILES.filter(function(t){return t[0]===id;})[0];}
+var AG_GROUPS=[['Getting started',0,4],['About you & your goals',4,10],['Markets, portfolio & your plan',10,21],['Strategy topics',21,31],['Fees, paperwork & next steps',31,43]];
 function renderTiles(){
  var el=$('ag-tiles'); if(!el)return;
- el.innerHTML=TILES.map(function(t){
-   var sel=selected.some(function(s){return s.id===t[0];});
-   return '<button type="button" class="ag-tile'+(sel?' sel':'')+'" data-tile="'+t[0]+'" aria-pressed="'+sel+'"><h3>'+t[1]+'</h3><p>'+t[2]+'</p>'
-     +'<p class="ag-prompt adviser-only">Talking points: '+t[3]+'</p><p style="margin-top:4px">~'+t[4]+' min</p></button>';
+ el.innerHTML=AG_GROUPS.map(function(g){
+   var tiles=TILES.slice(g[1],g[2]).map(function(t){
+     var sel=selected.some(function(s){return s.id===t[0];});
+     var num=sel?selected.findIndex(function(s){return s.id===t[0];})+1:0;
+     return '<button type="button" class="ag-tile'+(sel?' sel':'')+'" data-tile="'+t[0]+'" aria-pressed="'+sel+'">'
+       +'<span class="ag-check" aria-hidden="true">'+(sel?'✓ '+num:'+')+'</span><h3>'+t[1]+'</h3><p>'+t[2]+'</p>'
+       +'<p class="ag-prompt adviser-only">Talking points: '+t[3]+'</p><span class="ag-mins">~'+t[4]+' min</span></button>';
+   }).join('');
+   return '<h2 class="ag-group">'+g[0]+'</h2><div class="ag-grid">'+tiles+'</div>';
  }).join('');
  el.querySelectorAll('[data-tile]').forEach(function(b){
    b.addEventListener('click',function(){
@@ -1046,14 +1130,14 @@ function renderTiles(){
 function estTotal(){return totalOverride!=null?totalOverride:selected.reduce(function(a,s){return a+s.mins;},0);}
 function renderAgenda(){
  var list=$('ag-list'); if(!list)return;
- var name=$('ag-name').value.trim(),date=$('ag-date').value;
+ var date=$('ag-date').value;
  var dateStr=date?new Date(date+'T12:00:00').toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
- $('ag-sum-title').textContent='AGENDA'+(name?' — '+name:'')+(dateStr?' · '+dateStr:'');
- if(!selected.length){list.innerHTML='<p style="color:var(--dim)">No topics selected yet — tap tiles above to build the agenda.</p>';}
+ $('ag-sum-title').textContent='Meeting agenda'+(dateStr?' · '+dateStr:'');
+ if(!selected.length){list.innerHTML='<p class="ag-empty">No topics selected yet — tap the topic cards above to build the agenda.</p>';}
  else list.innerHTML=selected.map(function(s,i){
-   return '<div class="ag-item"><span class="ag-num">'+(i+1)+'.</span><div class="ag-body"><b>'+s.title+'</b> <span style="color:var(--dim)">(~'+s.mins+' min)</span><br><span style="color:var(--dim)">'+s.desc+'</span>'
-     +(s.prompt?'<br><span class="adviser-only" style="color:var(--amber2)">Talking points: '+s.prompt+'</span>':'')
-     +'</div><button type="button" data-up="'+i+'" aria-label="Move up">↑</button><button type="button" data-down="'+i+'" aria-label="Move down">↓</button><button type="button" data-del="'+i+'" aria-label="Remove">✕</button></div>';
+   return '<div class="ag-item"><span class="ag-num">'+(i+1)+'</span><div class="ag-body"><b>'+s.title+'</b> <span class="ag-item-mins">~'+s.mins+' min</span><div class="ag-desc">'+s.desc+'</div>'
+     +(s.prompt?'<div class="adviser-only ag-prompt2">Talking points: '+s.prompt+'</div>':'')
+     +'</div><span class="ag-item-btns"><button type="button" data-up="'+i+'" aria-label="Move up">↑</button><button type="button" data-down="'+i+'" aria-label="Move down">↓</button><button type="button" data-del="'+i+'" aria-label="Remove">✕</button></span></div>';
  }).join('');
  list.querySelectorAll('[data-up]').forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.up;if(i>0){var t=selected[i-1];selected[i-1]=selected[i];selected[i]=t;renderAgenda();}});});
  list.querySelectorAll('[data-down]').forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.down;if(i<selected.length-1){var t=selected[i+1];selected[i+1]=selected[i];selected[i]=t;renderAgenda();}});});
@@ -1062,19 +1146,18 @@ function renderAgenda(){
  $('ag-sum-meta').textContent=selected.length?selected.length+' topic'+(selected.length===1?'':'s')+' · estimated '+estTotal()+' minutes'+(dateStr?' · '+dateStr:''):'';
 }
 function agendaText(){
- var name=$('ag-name').value.trim(),date=$('ag-date').value;
- var lines=['Meeting agenda'+(name?' — '+name:'')+(date?' · '+new Date(date+'T12:00:00').toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):''),
+ var date=$('ag-date').value;
+ var lines=['Meeting agenda'+(date?' · '+new Date(date+'T12:00:00').toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):''),
    'Estimated length: '+estTotal()+' minutes',''];
  selected.forEach(function(s,i){lines.push((i+1)+'. '+s.title+' (~'+s.mins+' min)');if(s.desc)lines.push('   '+s.desc);});
  lines.push('','General information only — agenda topics do not constitute personal advice.');
  return lines.join('\n');
 }
 window.__agenda={get selected(){return selected;},addCustom:function(title,note){selected.push({id:'custom-'+Date.now(),title:title,desc:note||'',mins:10,custom:true});renderAgenda();},
- reset:function(){selected=[];totalOverride=null;$('ag-name').value='';$('ag-custom-title').value='';$('ag-custom-note').value='';setToday();renderTiles();renderAgenda();},text:agendaText};
+ reset:function(){selected=[];totalOverride=null;$('ag-custom-title').value='';$('ag-custom-note').value='';setToday();renderTiles();renderAgenda();},text:agendaText};
 function setToday(){var d=new Date();$('ag-date').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 if($('ag-tiles')){
  setToday();renderTiles();renderAgenda();
- $('ag-name').addEventListener('input',renderAgenda);
  $('ag-date').addEventListener('change',renderAgenda);
  $('ag-total').addEventListener('change',function(){var v=parseInt(this.value,10);totalOverride=isNaN(v)?null:v;renderAgenda();});
  $('ag-add').addEventListener('click',function(){
@@ -1084,7 +1167,7 @@ if($('ag-tiles')){
  });
  $('ag-reset').addEventListener('click',function(){
    var hasCustom=selected.some(function(s){return s.custom;});
-   if((hasCustom||selected.length)&&!window.confirm('Reset the agenda? This clears all selected topics, custom items and the client name for the next meeting.'))return;
+   if((hasCustom||selected.length)&&!window.confirm('Reset the agenda? This clears all selected topics and custom items for the next meeting.'))return;
    window.__agenda.reset();
  });
  $('ag-pdf').addEventListener('click',function(){
@@ -2073,6 +2156,7 @@ async function fetchYahoo(url, tries=3){
 function allSymbols(){
   const set = new Set();
   Object.values(DEFS).flat().forEach(([s])=>set.add(s));
+  if(typeof HEAT!=="undefined") HEAT[heatMarket].forEach(([s])=>set.add(s));
   if(selected && !selected.startsWith("crypto:")) set.add(selected);
   return [...set];
 }
@@ -2081,7 +2165,7 @@ const CNBC_MAP = {"^AXJO":".AXJO","^AORD":".AORD","^GSPC":".SPX","^IXIC":".IXIC"
   "AUDUSD=X":"AUD=","AUDJPY=X":"AUDJPY=","AUDEUR=X":"AUDEUR=","AUDGBP=X":"AUDGBP=","AUDNZD=X":"AUDNZD=",
   "EURUSD=X":"EUR=","USDJPY=X":"JPY=","DX-Y.NYB":".DXY",
   "GC=F":"@GC.1","SI=F":"@SI.1","CL=F":"@CL.1","BZ=F":"@LCO.1","TIO=F":"@TIO.1","HG=F":"@HG.1","NG=F":"@NG.1",
-  "^IRX":"US3M","^FVX":"US5Y","^TNX":"US10Y","^TYX":"US30Y"};
+  "BRK.B":"BRK/B","^IRX":"US3M","^FVX":"US5Y","^TNX":"US10Y","^TYX":"US30Y"};
 function cnbcSym(sym){
   if(CNBC_MAP[sym]) return CNBC_MAP[sym];
   if(sym.endsWith(".AX")) return sym.slice(0,-3)+"-AU";
@@ -2223,7 +2307,6 @@ function updatePanelLabels(){
   const cnbc='CNBC delayed quotes', cli='CNBC market prices (delayed)';
   panelLabel('lbl-indices',DEFS.indices.map(x=>x[0]),cnbc,cli);
   panelLabel('lbl-asx',DEFS.asx.map(x=>x[0]),cnbc,cli);
-  panelLabel('lbl-heat',DEFS.asx.map(x=>x[0]),'CNBC delayed ASX quotes','CNBC share prices (delayed)');
   panelLabel('lbl-fx',DEFS.fx.map(x=>x[0]),cnbc,cli);
   panelLabel('lbl-commodities',DEFS.commodities.map(x=>x[0]),cnbc+' · iron ore 62% Fe CFR China futures reference, trading days only',cli);
   panelLabel('lbl-yields',DEFS.yields.map(x=>x[0]),cnbc+' (AU/US yields; movers derived from loaded quotes)',cli);
@@ -2265,18 +2348,103 @@ function renderTables(){
 }
 function heatColor(p){
   if(p==null) return "#4a4a42";
-  const a = Math.min(1, Math.abs(p)/2.5);
-  return p>=0 ? `rgb(0,${Math.round(80+70*a)},52)`
-              : `rgb(${Math.round(130+90*a)},26,22)`;
+  const a = Math.min(1, Math.abs(p)/3);
+  return p>=0 ? `rgb(${Math.round(10+10*a)},${Math.round(70+95*a)},${Math.round(45+25*a)})`
+              : `rgb(${Math.round(110+110*a)},${Math.round(30-8*a)},${Math.round(28-6*a)})`;
+}
+/* Market-cap snapshot 31 Dec 2026 close, checked 1 Jan 2027.
+   ASX: TickerProfile A$bn. US: TradeAlmanac US$bn (SPCX/ANT excluded). [sym,name,sector,mcap] */
+const HEAT = {
+asx: [["BHP.AX","BHP","Materials",300],["CBA.AX","CommBank","Financials",269],["RIO.AX","Rio Tinto","Materials",213],
+["WBC.AX","Westpac","Financials",115],["ANZ.AX","ANZ","Financials",114],["NAB.AX","NAB","Financials",112],
+["CSL.AX","CSL","Health care",97],["MQG.AX","Macquarie","Financials",90],["WES.AX","Wesfarmers","Consumer",86],
+["WDS.AX","Woodside","Energy",64],["GMG.AX","Goodman","Real estate",60],["TLS.AX","Telstra","Telecom & media",58],
+["TCL.AX","Transurban","Industrials",46],["WOW.AX","Woolworths","Consumer",45],["QBE.AX","QBE","Financials",44],
+["FMG.AX","Fortescue","Materials",42],["ALL.AX","Aristocrat","Consumer",42],["NST.AX","Northern Star","Materials",33],
+["COL.AX","Coles","Consumer",33],["BXB.AX","Brambles","Industrials",32],["SIG.AX","Sigma Healthcare","Health care",32],
+["STO.AX","Santos","Energy",31],["CPU.AX","Computershare","Technology",30],["PME.AX","Pro Medicus","Health care",28],
+["EVN.AX","Evolution Mining","Materials",25],["SUN.AX","Suncorp","Financials",23],["IAG.AX","IAG","Financials",22],
+["JHX.AX","James Hardie","Materials",22],["ORG.AX","Origin Energy","Energy",22],["REA.AX","REA Group","Telecom & media",21],
+["S32.AX","South32","Materials",21],["WTC.AX","WiseTech","Technology",20],["SCG.AX","Scentre","Real estate",19],
+["LYC.AX","Lynas","Materials",17],["MPL.AX","Medibank","Financials",15],["QAN.AX","Qantas","Industrials",15],
+["XRO.AX","Xero","Technology",14],["APA.AX","APA Group","Utilities",14],["RHC.AX","Ramsay Health","Health care",13],
+["SHL.AX","Sonic Healthcare","Health care",11],["COH.AX","Cochlear","Health care",11],["JBH.AX","JB Hi-Fi","Consumer",8]],
+us: [["AAPL","Apple","Technology",4890],["GOOGL","Alphabet","Communication",3420],["MSFT","Microsoft","Technology",3390],
+["NVDA","NVIDIA","Technology",3240],["AMZN","Amazon","Consumer",2910],["AVGO","Broadcom","Technology",1850],
+["META","Meta","Communication",1780],["TSLA","Tesla","Consumer",1520],["LLY","Eli Lilly","Health care",1250],
+["BRK.B","Berkshire Hathaway","Financials",1250],["WMT","Walmart","Consumer staples",972],["JPM","JPMorgan","Financials",811],
+["V","Visa","Financials",783],["MU","Micron","Technology",772],["AMD","AMD","Technology",758],
+["XOM","ExxonMobil","Energy",663],["JNJ","Johnson & Johnson","Health care",619],["MA","Mastercard","Financials",580],
+["CSCO","Cisco","Technology",531],["ABBV","AbbVie","Health care",514],["PLTR","Palantir","Technology",505],
+["COST","Costco","Consumer staples",464],["CVX","Chevron","Energy",421],["PANW","Palo Alto Networks","Technology",420],
+["KO","Coca-Cola","Consumer staples",402],["PG","Procter & Gamble","Consumer staples",400],["GE","GE Aerospace","Industrials",354],
+["ORCL","Oracle","Technology",347],["MRK","Merck","Health care",337],["BAC","Bank of America","Financials",320],
+["HD","Home Depot","Consumer",318],["UNH","UnitedHealth","Health care",313],["INTC","Intel","Technology",296],
+["NFLX","Netflix","Communication",254],["WFC","Wells Fargo","Financials",234],["GS","Goldman Sachs","Financials",230],
+["DIS","Disney","Communication",226],["CRM","Salesforce","Technology",120]]};
+let heatMarket = "asx";
+/* squarified treemap: items [{v,...}] into rect x,y,w,h (percent units, aspect-corrected) */
+function squarify(items, x, y, w, h, aspect){
+  const total = items.reduce((a,i)=>a+i.v,0); if(!total||w<=0||h<=0) return;
+  const scale = w*h/total;
+  let row = [], rx=x, ry=y, rw=w, rh=h;
+  const worst = (row, side) => {
+    if(!row.length) return Infinity;
+    const s = row.reduce((a,i)=>a+i.v*scale,0);
+    const mx = Math.max(...row.map(i=>i.v*scale)), mn = Math.min(...row.map(i=>i.v*scale));
+    const L = side*aspect; /* side in corrected units */
+    return Math.max(L*L*mx/(s*s), s*s/(L*L*mn));
+  };
+  const layoutRow = () => {
+    const s = row.reduce((a,i)=>a+i.v*scale,0);
+    if(rw*aspect >= rh){ const colW = s/rh; let cy=ry;
+      row.forEach(i=>{ const ih=i.v*scale/colW; i.x=rx;i.y=cy;i.w=colW;i.h=ih; cy+=ih; });
+      rx+=colW; rw-=colW;
+    } else { const rowH = s/rw; let cx=rx;
+      row.forEach(i=>{ const iw=i.v*scale/rowH; i.x=cx;i.y=ry;i.w=iw;i.h=rowH; cx+=iw; });
+      ry+=rowH; rh-=rowH;
+    }
+    row=[];
+  };
+  items.forEach(i=>{
+    const side = Math.min(rw*aspect, rh);
+    if(row.length && worst(row.concat(i), side) > worst(row, side)) layoutRow();
+    row.push(i);
+  });
+  if(row.length) layoutRow();
 }
 function renderHeat(){
-  $("heat").innerHTML = DEFS.asx.map(([s,n])=>{
-    const q=quotes[s];
-    return `<div class="tile" data-sym="${s}" style="background:${heatColor(q?q.chgp:null)}" title="${esc(n)}">
-      <b>${dispSym(s)}</b><span>${q&&q.price!=null?fmt(q.price):"—"}</span><br>
-      <span>${q&&q.chgp!=null?(q.chgp>0?"+":"")+q.chgp.toFixed(2)+"%":""}</span></div>`;
-  }).join("");
+  const el = $("heat"); if(!el) return;
+  const rows = HEAT[heatMarket];
+  const W = el.clientWidth||800, H = el.clientHeight||460, aspect = W/H;
+  const sectors = {};
+  rows.forEach(([sym,name,sec,mcap])=>{ (sectors[sec]=sectors[sec]||[]).push({sym,name,sec,v:mcap}); });
+  const secItems = Object.entries(sectors).map(([sec,list])=>({sec,list,v:list.reduce((a,i)=>a+i.v,0)}))
+    .sort((a,b)=>b.v-a.v);
+  squarify(secItems, 0, 0, 100, 100, aspect);
+  let html = "";
+  secItems.forEach(si=>{
+    const labelH = Math.min(4.5, 1500/H); /* ~15px */
+    squarify(si.list.slice().sort((a,b)=>b.v-a.v), 0, labelH*100/si.h, 100, 100-labelH*100/si.h, aspect*si.w/si.h);
+    const tiles = si.list.map(i=>{
+      const q = quotes[i.sym];
+      const pxW = i.w/100*si.w/100*W, pxH = i.h/100*si.h/100*H;
+      const cls2 = (pxW<46||pxH<30) ? " t-xs" : (pxW<78||pxH<48) ? " t-sm" : "";
+      const pct = q&&q.chgp!=null ? (q.chgp>0?"+":"")+q.chgp.toFixed(2)+"%" : "—";
+      const cur = heatMarket==="asx" ? "A$" : "US$";
+      return `<div class="tile${cls2}" data-sym="${esc(i.sym)}" role="button" tabindex="0" title="${esc(i.name)} · ${esc(i.sec)} · mkt cap ${cur}${i.v>=1000?(i.v/1000).toFixed(2)+"tn":i.v+"bn"} (31 Dec 2026)${q&&q.price!=null?" · "+fmt(q.price):""}" style="left:${i.x}%;top:${i.y}%;width:${i.w}%;height:${i.h}%;background:${heatColor(q?q.chgp:null)}"><b>${esc(dispSym(i.sym))}</b><span>${pct}</span><small>${esc(i.name)}</small></div>`;
+    }).join("");
+    html += `<div class="heat-sector" style="left:${si.x}%;top:${si.y}%;width:${si.w}%;height:${si.h}%"><div class="heat-sector-label">${esc(si.sec)}</div>${tiles}</div>`;
+  });
+  el.innerHTML = html;
+  const t = $("heat-title"); if(t) t.textContent = heatMarket==="asx" ? "ASX HEATMAP" : "US HEATMAP";
 }
+document.querySelectorAll("[data-heat]").forEach(b=>b.addEventListener("click",()=>{
+  heatMarket = b.dataset.heat;
+  document.querySelectorAll("[data-heat]").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b?"true":"false");});
+  renderHeat(); refresh();
+}));
+let heatResizeT; window.addEventListener("resize",()=>{clearTimeout(heatResizeT);heatResizeT=setTimeout(renderHeat,200);});
 function renderMovers(){
   const rows = Object.entries(quotes)
     .filter(([s,q])=>q && q.chgp!=null && !s.includes("=X") && !s.startsWith("^IRX"))
