@@ -391,6 +391,20 @@ body.client #pdfstatus{background:#fff;color:#102a43;border-color:#b9c6d4;border
 body.client #pdfstatus a,body.client #pdfstatus button{background:#eef2f6;color:#102a43;border-color:#14508c;border-radius:8px;font-family:inherit}
 @media(max-width:760px){#pdfmenu{position:fixed;left:12px;right:12px;top:auto;bottom:12px;width:auto}}
 #pdfbtn:active{outline:2px solid var(--amber)}
+#pdfmenu{max-height:86vh;overflow-y:auto}
+#pdfmenu .pdf-h{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);margin:10px 4px 4px}
+body.client #pdfmenu .pdf-h{color:#5b6b7a;letter-spacing:0;text-transform:none;font-size:14px;font-weight:700}
+#pdfmenu .pdf-seg{display:flex;gap:6px}
+#pdfmenu .pdf-seg button{flex:1;text-align:center}
+#pdfmenu button.sel{border-color:var(--amber);background:#2a1f00;color:#fff;font-weight:700}
+body.client #pdfmenu button.sel{background:#14508c;color:#fff;border-color:#14508c}
+#pdfmenu label.pdf-check{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 8px;cursor:pointer;font-size:14px;color:var(--amber2)}
+body.client #pdfmenu label.pdf-check{color:#102a43;font-size:16px}
+#pdfmenu label.pdf-check input{width:22px;height:22px;flex:0 0 auto}
+#pdf-generate{background:var(--amber)!important;color:#000!important;font-weight:700;text-align:center!important}
+body.client #pdf-generate{background:#14508c!important;color:#fff!important}
+.rpt-running{display:none}
+@media print{.rpt-running{display:block;position:fixed;top:0;right:0;font-size:8pt;color:#5b6b7a}}
 #pdfmenu button:hover{border-color:var(--amber);color:#fff}
 #pdfmenu button .pdf-def{float:right;font-size:10px;color:var(--dim)}
 body.client #pdfmenu{background:#fff;border-color:#b9c6d4;border-radius:10px;box-shadow:0 8px 24px rgba(16,42,67,.25)}
@@ -2209,25 +2223,63 @@ init();
 (function(){
 "use strict";
 var wrap=document.createElement('span'); wrap.id='pdfwrap';
+var PDF_SECTIONS=[['markets','Markets'],['legislation','Legislation'],['macro','Macro'],['financial','Financial Markets'],['review','12 Month Review'],['modelling','Modelling'],['news','News']];
 wrap.innerHTML='<button class="hbtn" id="pdfbtn" type="button" aria-haspopup="true" aria-expanded="false">⬇ PDF REPORT</button>'
- +'<span id="pdfmenu" role="menu"><span class="pdf-note">Download a PDF summary of all terminal data as currently loaded, with sources &amp; dates.</span>'
- +'<button type="button" data-rpt="adviser">Adviser version <span class="pdf-def"></span></button>'
- +'<button type="button" data-rpt="client">Client version <span class="pdf-def"></span></button></span>';
+ +'<span id="pdfmenu" role="menu"><span class="pdf-note">Download a PDF of terminal data as currently loaded, with sources &amp; dates.</span>'
+ +'<div class="pdf-h">Version</div><div class="pdf-seg">'
+ +'<button type="button" data-rpt="adviser">Adviser</button>'
+ +'<button type="button" data-rpt="client">Client</button></div>'
+ +'<div class="pdf-h">Include</div><div class="pdf-seg">'
+ +'<button type="button" data-scope="page">This page only</button>'
+ +'<button type="button" data-scope="all">All pages</button>'
+ +'<button type="button" data-scope="choose">Choose…</button></div>'
+ +'<div id="pdf-choose" style="display:none">'
+ +PDF_SECTIONS.map(function(x){return '<label class="pdf-check"><input type="checkbox" data-sec="'+x[0]+'" checked> '+x[1]+'</label>';}).join('')
+ +'</div>'
+ +'<button type="button" id="pdf-generate">⬇ Generate PDF</button></span>';
 var refresh=document.getElementById('refreshbtn');
 refresh.parentNode.insertBefore(wrap,refresh.nextSibling);
 var menu=document.getElementById('pdfmenu'), btn=document.getElementById('pdfbtn');
 function curMode(){return document.body.classList.contains('client')?'client':'adviser';}
+var pdfVersion='adviser',pdfScope='all';
+function curSection(){
+  var on=document.querySelector('.sidebtn.on');
+  var v=on?on.dataset.view:'markets';
+  return {markets:'markets',watchlist:'markets',legislation:'legislation',macro:'macro',
+    'financial-markets':'financial','12-month-review':'review',modelling:'modelling',news:'news'}[v]||'markets';
+}
+function paintMenu(){
+  menu.querySelectorAll('[data-rpt]').forEach(function(b){b.classList.toggle('sel',b.dataset.rpt===pdfVersion);});
+  menu.querySelectorAll('[data-scope]').forEach(function(b){b.classList.toggle('sel',b.dataset.scope===pdfScope);});
+  document.getElementById('pdf-choose').style.display=pdfScope==='choose'?'block':'none';
+}
 btn.addEventListener('click',function(e){
   e.stopPropagation();
-  menu.querySelectorAll('button').forEach(function(b){
-    b.querySelector('.pdf-def').textContent=(b.dataset.rpt===curMode()?'● current mode':'');
-  });
+  if(!menu.classList.contains('open')){
+    pdfVersion=curMode();
+    pdfScope=curSection()==='modelling'?'page':'all';
+    paintMenu();
+  }
   menu.classList.toggle('open');
   btn.setAttribute('aria-expanded',menu.classList.contains('open'));
 });
 document.addEventListener('click',function(e){ if(!wrap.contains(e.target)){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');} });
-menu.querySelectorAll('button').forEach(function(b){
-  b.addEventListener('click',function(){ menu.classList.remove('open'); btn.setAttribute('aria-expanded','false'); generatePdf(b.dataset.rpt); });
+menu.addEventListener('click',function(e){e.stopPropagation();});
+menu.querySelectorAll('[data-rpt]').forEach(function(b){
+  b.addEventListener('click',function(){pdfVersion=b.dataset.rpt;paintMenu();});
+});
+menu.querySelectorAll('[data-scope]').forEach(function(b){
+  b.addEventListener('click',function(){pdfScope=b.dataset.scope;paintMenu();});
+});
+document.getElementById('pdf-generate').addEventListener('click',function(){
+  var scope;
+  if(pdfScope==='page')scope=[curSection()];
+  else if(pdfScope==='choose'){
+    scope=Array.prototype.slice.call(menu.querySelectorAll('[data-sec]:checked')).map(function(c){return c.dataset.sec;});
+    if(!scope.length){showStatus('<b>Tick at least one section</b> to include in the PDF, or choose All pages.'+statusActions(pdfVersion));wireStatus(pdfVersion);return;}
+  }else scope=PDF_SECTIONS.map(function(x){return x[0];});
+  menu.classList.remove('open'); btn.setAttribute('aria-expanded','false');
+  generatePdf(pdfVersion,scope);
 });
 
 
@@ -2242,7 +2294,7 @@ function statusActions(version,extra){
 }
 function wireStatus(version){
   var c=document.getElementById('pdf-status-close'); if(c) c.addEventListener('click',hideStatus);
-  var f=document.getElementById('pdf-print-fallback'); if(f) f.addEventListener('click',function(){ hideStatus(); printReport(version); });
+  var f=document.getElementById('pdf-print-fallback'); if(f) f.addEventListener('click',function(){ hideStatus(); printReport(version,window.__pdfScope); });
 }
 var libCache={};
 function loadScript(src){
@@ -2256,7 +2308,8 @@ function loadScript(src){
 }
 function tick(){ return new Promise(function(r){ setTimeout(r,40); }); }
 
-async function generatePdf(version){
+async function generatePdf(version,scope){
+  window.__pdfScope=scope;
   var label=version==='client'?'Client':'Adviser';
   showStatus('<b>Preparing '+label+' report…</b><br>Building the PDF from the data currently loaded. This can take a few seconds — please keep this tab open.');
   await tick();
@@ -2265,7 +2318,7 @@ async function generatePdf(version){
     if(!window.html2canvas) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
     if(!window.jspdf) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
     if(!window.html2canvas || !window.jspdf) throw new Error('PDF libraries unavailable');
-    var built=buildReportEl(version); report=built.el;
+    var built=buildReportEl(version,scope); report=built.el;
     report.classList.add('pdf-live');
     document.body.appendChild(report);
     await tick();
@@ -2310,7 +2363,7 @@ async function generatePdf(version){
       var h=Math.min(pg.hMm,pageH);
       pdf.addImage(pg.img,'JPEG',14,16,pageW,h);
       pdf.setFontSize(8); pdf.setTextColor(91,107,122);
-      pdf.text('Parrott Market & Policy Terminal — general information only, not personal advice',14,291);
+      pdf.text('Parrott Market & Policy Terminal — general information only, not personal advice · Generated as at '+built.whenShort,14,291);
       pdf.text('Page '+(idx+1)+' of '+pages.length,196,291,{align:'right'});
     });
     var blob=pdf.output('blob');
@@ -2330,8 +2383,8 @@ async function generatePdf(version){
     if(report) report.remove();
   }
 }
-function printReport(version){
-  var built=buildReportEl(version), r=built.el;
+function printReport(version,scope){
+  var built=buildReportEl(version,scope), r=built.el;
   var old=document.getElementById('print-report'); if(old) old.remove();
   document.body.appendChild(r);
   var oldTitle=document.title;
@@ -2380,17 +2433,23 @@ function cleanClone(el,version){
 function panelByTable(id){ var t=document.getElementById(id); return t?t.closest('.panel'):null; }
 function sectionEl(id){ return document.getElementById(id); }
 
-function buildReportEl(version){
+function buildReportEl(version,scope){
   var now=new Date();
   var when=now.toLocaleString('en-AU',{timeZone:'Australia/Sydney',weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true});
   var iso=now.toLocaleDateString('en-CA',{timeZone:'Australia/Sydney'});
   var typeLabel=version==='client'?'Client Report':'Adviser Report';
   var r=document.createElement('div');
   r.id='print-report'; r.className='rpt-'+version;
-  var contents=['Markets snapshot','Legislation','Macroeconomics','Financial markets — last 12 months','12 Month Review — balanced portfolio'].concat(window.__modellingRun?['Modelling — Monte Carlo longevity']:[]).concat(['News headlines','Important information &amp; disclaimers']);
-  r.innerHTML='<div class="rpt-cover"><div class="rpt-brand">Parrott Market &amp; Policy Terminal</div>'
+  var ALL=['markets','legislation','macro','financial','review','modelling','news'];
+  var TITLES={markets:'Markets snapshot',legislation:'Legislation',macro:'Macroeconomics',financial:'Financial markets — last 12 months',review:'12 Month Review — balanced portfolio',modelling:'Modelling — Monte Carlo longevity',news:'News headlines'};
+  var explicit=Array.isArray(scope);
+  var include=(explicit?scope:ALL).filter(function(k){return ALL.indexOf(k)>=0;});
+  if(!explicit&&!window.__modellingRun)include=include.filter(function(k){return k!=='modelling';});
+  var whenShort=now.toLocaleString('en-AU',{timeZone:'Australia/Sydney',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true});
+  var contents=include.map(function(k){return TITLES[k];}).concat(['Important information &amp; disclaimers']);
+  r.innerHTML='<div class="rpt-running">Generated as at '+whenShort+' (Australia/Sydney)</div><div class="rpt-cover"><div class="rpt-brand">Parrott Market &amp; Policy Terminal</div>'
     +'<h1>'+typeLabel+'</h1><p class="rpt-sub">Adviser &amp; Client Presentation Tool — markets, legislation, macroeconomics and the year in review</p>'
-    +'<div class="rpt-meta">Generated: <b>'+when+' (Australia/Sydney)</b><br>'
+    +'<div class="rpt-meta"><b style="font-size:13pt">Generated as at '+when+' (Australia/Sydney)</b><br>'
     +'Data as loaded on the terminal at generation time. Every figure keeps its source, date and label: '
     +(version==='client'?'“Updated today” (live feed), “Checked” with a date (researched snapshot), or “Illustrative” (model example, not an official figure).'
                         :'● LIVE (feed, with fetch time), ◐ SNAPSHOT/CACHED (checked/fetched date shown), ◆ ILLUSTRATIVE (model, not official).')
@@ -2407,21 +2466,21 @@ function buildReportEl(version){
   /* 1 Markets */
   var marketPanels=['chart','indices','asx','watchlist','fx','commodities','crypto','yields','heat','convamt','clocks']
     .map(function(id){ return cleanClone(panelByTable(id==='chart'?'chart':id)||document.getElementById(id)?.closest('.panel'),version); });
-  /* converter: replace stripped controls with the current result text */
-  var convOut=document.getElementById('convout'), convNote=document.getElementById('convnote');
-  addSection('1 · Markets snapshot',marketPanels,true);
-  /* 2-5 cloned tab sections */
-  addSection('2 · Legislation',[cleanClone(sectionEl('legislation'),version)]);
-  addSection('3 · Macroeconomics',[cleanClone(sectionEl('macro'),version)]);
-  addSection('4 · Financial markets — last 12 months',[cleanClone(sectionEl('finmarkets'),version)]);
-  addSection('5 · 12 Month Review — balanced portfolio',[cleanClone(sectionEl('review'),version)]);
-  var secNo=6;
-  if(window.__modellingRun){
-    addSection('6 · Modelling — Monte Carlo longevity',[cleanClone(document.getElementById('modelling-results'),version)]);
-    secNo=7;
-  }
-  /* News */
-  addSection(secNo+' · News headlines',[cleanClone(panelByTable('news'),version)]);
+  var builders={
+    markets:function(){return marketPanels;},
+    legislation:function(){return [cleanClone(sectionEl('legislation'),version)];},
+    macro:function(){return [cleanClone(sectionEl('macro'),version)];},
+    financial:function(){return [cleanClone(sectionEl('finmarkets'),version)];},
+    review:function(){return [cleanClone(sectionEl('review'),version)];},
+    modelling:function(){
+      if(window.__modellingRun)return [cleanClone(document.getElementById('modelling-results'),version)];
+      var note=document.createElement('p');
+      note.textContent='Modelling was selected but no simulation had been run when this report was generated. Open the Modelling tab, run a simulation, then generate the PDF again to include the results.';
+      return [note];
+    },
+    news:function(){return [cleanClone(panelByTable('news'),version)];}
+  };
+  include.forEach(function(k,i){ addSection((i+1)+' · '+TITLES[k],builders[k](),i===0); });
   /* Disclaimers */
   var d=document.createElement('div'); d.className='rpt-disclaimer';
   d.innerHTML='<h1>Important information</h1>'
@@ -2433,7 +2492,7 @@ function buildReportEl(version){
   if(foot){ var fc=cleanClone(foot,version); if(fc) d.appendChild(fc); }
   r.appendChild(d);
 
-  return {el:r,filename:'Parrott-Market-Policy-Report-'+(version==='client'?'Client':'Adviser')+'-'+iso+'.pdf'};
+  return {el:r,whenShort:whenShort,filename:'Parrott-Market-Policy-Report-'+(version==='client'?'Client':'Adviser')+'-'+iso+'.pdf'};
 }
 window.buildTerminalReport=function(version){ generatePdf(version); };
 })();
