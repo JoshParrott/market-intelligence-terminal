@@ -179,6 +179,40 @@ body.legview main{display:none}
 .leg-timeline li{margin:3px 0}
 .leg-timeline b{color:var(--amber2)}
 
+/* ---------- parliament & elections tracker ---------- */
+.parl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:6px}
+@media(max-width:480px){.parl-grid{grid-template-columns:1fr}}
+.parl-card{background:var(--panel);border:1px solid var(--line);padding:10px 12px;min-width:0}
+.parl-card h3{color:var(--white);font-size:14px}
+.parl-big{font-size:26px;font-weight:700;color:var(--amber2);margin:2px 0}
+.parl-card p{color:var(--text);margin:4px 0}
+.parl-card .why{color:var(--dim)}
+.seatbar{display:flex;height:26px;border:1px solid var(--line2);margin:8px 0 2px;overflow:hidden;position:relative}
+.seatbar i{display:block;height:100%;min-width:0}
+.seatbar .majline{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--white);box-shadow:0 0 0 1px #000}
+.parl-legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--dim);margin:6px 0}
+.parl-legend b{color:var(--text)}
+.parl-legend .sw{display:inline-block;width:10px;height:10px;margin-right:4px;vertical-align:-1px}
+.parl-paths{margin:6px 0 6px 16px;color:var(--dim)}
+.parl-paths li{margin:3px 0}
+.parl-paths b{color:var(--amber2)}
+.elec-wrap{overflow-x:auto}
+.elec-table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);font-size:12px}
+.elec-table th{color:var(--amber);text-align:left;letter-spacing:1px;padding:7px 9px;border-bottom:2px solid var(--amber);text-transform:uppercase;font-size:10px;white-space:nowrap}
+.elec-table td{padding:7px 9px;border-bottom:1px solid var(--line);color:var(--text);vertical-align:top}
+.elec-table .when{white-space:nowrap;font-weight:700;color:var(--white)}
+.elec-table .cd{white-space:nowrap;color:var(--cyan);font-weight:700}
+.elec-table .note{color:var(--dim);font-size:11px}
+body.client .parl-card{border-radius:14px;box-shadow:0 2px 10px rgba(16,42,67,.07);padding:18px 20px}
+body.client .parl-card h3{font-size:19px}
+body.client .parl-big{color:#14508c;font-size:34px}
+body.client .parl-grid{gap:14px}
+body.client .elec-table{background:#fff;font-size:15px;border-radius:14px;overflow:hidden}
+body.client .elec-table th{color:#102a43;border-bottom:2px solid #14508c;text-transform:none;letter-spacing:0;font-size:14px;padding:12px}
+body.client .elec-table td{padding:12px}
+body.client .elec-table .when{color:#102a43}
+body.client .elec-table .cd{color:#14508c}
+
 #macro{display:none;max-width:1900px;margin:0 auto;padding:6px}
 #macro.open{display:block}
 body.macroview main{display:none}
@@ -663,6 +697,18 @@ body.client #pdfmenu .pdf-note{color:#5b6b7a}
 <div class="leg-filters" id="legfilters">
 <button class="fbtn on" data-f="all">All</button><button class="fbtn" data-f="Centrelink">Centrelink</button><button class="fbtn" data-f="Property">Property</button><button class="fbtn" data-f="Super">Super</button><button class="fbtn" data-f="Tax">Tax</button><button class="fbtn" data-f="Advice">Advice</button>
 </div></div>
+
+<h2 class="leg-sec">🏛 PARLIAMENT &amp; ELECTIONS TRACKER</h2>
+<div id="parl-tracker">
+<div class="parl-grid">
+<article class="parl-card" id="parl-house"></article>
+<article class="parl-card" id="parl-senate"></article>
+</div>
+<p class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> Composition checked 1 Jan 2027 · Sources: <a href="https://www.aph.gov.au/senators_and_members/senators/senate_composition" target="_blank" rel="noopener">Parliament of Australia — Senate composition</a> (as at 14 May 2026, after Senator Tyrrell joined Labor) updated for Senator Blyth's move from Liberal to One Nation on 26 Nov 2026; House composition per Parliamentary Handbook party listings after the Farrer by-election (9 May 2026) and Barnaby Joyce's move to One Nation (Dec 2025). No vacancies in either house at checking. By-elections and defections change these numbers — verify at aph.gov.au.</span><span class="lbl-cli"><span class="kind snap">Checked 1 Jan 2027</span> · Source: Parliament of Australia (aph.gov.au). Seat numbers can change with by-elections or members switching parties.</span></p>
+<h3 class="leg-sec" style="font-size:12px">🗳 ELECTION CALENDAR — NEXT ELECTIONS</h3>
+<div class="elec-wrap"><table class="elec-table" id="elec-table"><thead><tr><th>When</th><th>Election</th><th>Countdown</th><th>Date basis</th></tr></thead><tbody></tbody></table></div>
+<p class="src-label"><span class="lbl-adv"><span class="kind snap">◐ SNAPSHOT</span> Election dates/windows checked 1 Jan 2027 · Sources: <a href="https://www.aph.gov.au/About_Parliament/Parliamentary_departments/Parliamentary_Library/Research/FlagPost/2025/August/When_is_the_next_federal_election" target="_blank" rel="noopener">Parliamentary Library — when is the next federal election?</a> · <a href="https://elections.nsw.gov.au/elections/state-elections/2027-nsw-state-election" target="_blank" rel="noopener">NSW Electoral Commission</a> · <a href="https://www.vec.vic.gov.au/voting/types-of-elections/state-elections" target="_blank" rel="noopener">Victorian Electoral Commission</a> · state/territory electoral commissions via <a href="https://electiontracker.au/elections" target="_blank" rel="noopener">Australian Election Tracker</a> · <a href="https://commonslibrary.parliament.uk/research-briefings/cdp-2025-0251" target="_blank" rel="noopener">UK House of Commons Library</a>. Countdowns are computed from today's date; flexible dates show the latest possible date.</span><span class="lbl-cli"><span class="kind snap">Checked 1 Jan 2027</span> · Sources: Parliament of Australia, state electoral commissions and the UK Parliament. Where a date can move, the latest possible date is shown.</span></p>
+</div>
 <h2 class="leg-sec">★ FEATURED — CGT CHANGES</h2><div class="leg-grid"><article class="leg-card featured" data-sec="law" data-tags="Property Tax Centrelink" data-bill="r7493">
 <h3>★ FEATURED: CGT discount &amp; negative gearing reforms (post-Budget)</h3><div class="tags"><span class="tag">Property</span><span class="tag">Tax</span><span class="tag">Centrelink</span></div>
 <span class="stage law">Law — assent 26 Jun 2026 · starts 1 Jul 2027</span>
@@ -5647,6 +5693,88 @@ function buildReportEl(version,scope){
 }
 window.buildTerminalReport=function(version){ generatePdf(version); };
 window.__pdfGenerate=function(scope){ generatePdf(curMode(),scope); };
+})();
+</script>
+
+<script>
+/* ---------- Parliament & elections tracker (snapshot checked 1 Jan 2027) ---------- */
+(function(){
+"use strict";
+var HOUSE={total:150,majority:76,parties:[
+ ["Labor (government)",94,"#e03131"],["Liberal",27,"#1c4f9c"],["Nationals",14,"#1a7a4a"],
+ ["Independent",8,"#9aa5b1"],["One Nation",2,"#f08c00"],["Community Strong",2,"#2b8a8f"],
+ ["Greens",1,"#3d9970"],["Katter's Australian",1,"#8a5a2b"],["Centre Alliance",1,"#7a4fd0"]]};
+var SENATE={total:76,majority:39,parties:[
+ ["Labor (government)",30,"#e03131"],["Liberal",22,"#1c4f9c"],["Greens",10,"#3d9970"],
+ ["One Nation",5,"#f08c00"],["Nationals",4,"#1a7a4a"],["Lambie Network",1,"#d6336c"],
+ ["United Australia",1,"#c9a227"],["Australia's Voice",1,"#5b3ea8"],["Independent",2,"#9aa5b1"]]};
+function sum(a){return a.reduce(function(t,p){return t+p[1];},0);}
+function bar(h){
+  var seg=h.parties.map(function(p){
+    return '<i style="width:'+(p[1]/h.total*100)+'%;background:'+p[2]+'" title="'+p[0]+' '+p[1]+'"></i>';
+  }).join("");
+  var maj=(h.majority-0.5)/h.total*100;
+  return '<div class="seatbar" role="img" aria-label="Seat share by party">'+seg+
+    '<span class="majline" style="left:'+maj+'%" title="Majority: '+h.majority+'"></span></div>'+
+    '<div class="parl-legend">'+h.parties.map(function(p){
+      return '<span><span class="sw" style="background:'+p[2]+'"></span>'+p[0]+' <b>'+p[1]+'</b></span>';
+    }).join("")+'</div>';
+}
+var houseEl=document.getElementById("parl-house"), senEl=document.getElementById("parl-senate");
+if(houseEl){
+  houseEl.innerHTML="<h3>House of Representatives — lower house (150 seats)</h3>"+
+   '<div class="parl-big">Labor 94 · majority needs 76</div>'+bar(HOUSE)+
+   "<p><b>Government (Labor): 94</b> · Opposition (Coalition — Liberal 27 + Nationals 14): 41 · Crossbench: 15.</p>"+
+   "<p class=\"why\"><b>What it takes to pass a bill here:</b> 76 votes (half of 150, plus one; the white line). Labor holds 94 — <b>18 seats above</b> the majority line — so the government can pass bills through the House on its own numbers, even with absences. The contest that matters is the Senate.</p>"+
+   "<p class=\"why\">Changes since the 3 May 2025 election (Labor 94, Coalition 43, crossbench 13): Barnaby Joyce left the Nationals for One Nation (Dec 2025); One Nation won the Farrer by-election (9 May 2026); Allegra Spender and Zali Steggall formed Community Strong (2). No vacancies at 1 Jan 2027.</p>";
+}
+if(senEl){
+  senEl.innerHTML="<h3>Senate — upper house (76 seats)</h3>"+
+   '<div class="parl-big">Labor 30 · majority needs 39</div>'+bar(SENATE)+
+   "<p><b>Government (Labor): 30</b> · Opposition (Coalition — Liberal 22 + Nationals 4): 26 · Crossbench: 20 (Greens 10, One Nation 5, Lambie Network 1, United Australia 1, Australia's Voice 1, Independents 2).</p>"+
+   "<p class=\"why\"><b>What it takes to pass a bill here:</b> 39 votes (half of 76, plus one; the white line). Labor has 30, so it needs <b>9 extra votes</b> from outside its own ranks. No party has held a Senate majority since 2007. The realistic paths:</p>"+
+   '<ul class="parl-paths">'+
+   "<li><b>Labor + Greens:</b> 30 + 10 = <b>40</b> ✓ (the usual path for progressive bills)</li>"+
+   "<li><b>Labor + Coalition:</b> 30 + 26 = <b>56</b> ✓ (bipartisan bills)</li>"+
+   "<li><b>Labor + everyone else:</b> 30 + One Nation 5 + Lambie 1 + United Australia 1 + Australia's Voice 1 + Independents 2 = <b>40</b> ✓ — needs any 9 of those 10, so effectively all of them; unlikely given their divergent views</li>"+
+   "</ul>"+
+   "<p class=\"why\">Changes since the election: Dorinda Cox moved Greens → Labor (Jun 2025), Tammy Tyrrell joined Labor (14 May 2026), Leah Blyth moved Liberal → One Nation (26 Nov 2026). No vacancies at 1 Jan 2027.</p>";
+}
+/* Election calendar: [sortDate, displayDate, jurisdiction/election, basis, sourceURL] */
+var ELECTIONS=[
+ ["2027-03-13","Sat 13 Mar 2027","New South Wales — state election","Fixed 4-year term (usually 4th Saturday in March; brought forward 2 weeks to avoid Easter)","https://elections.nsw.gov.au/elections/state-elections/2027-nsw-state-election"],
+ ["2028-05-20","By Sat 20 May 2028","Australia — federal election (House + half-Senate)","Flexible: no fixed date. Prime Minister chooses; earliest simultaneous date 7 Aug 2027, latest practical 20 May 2028 (House-only could run to 23 Sep 2028). House first met 22 Jul 2025, expires 21 Jul 2028","https://www.aph.gov.au/About_Parliament/Parliamentary_departments/Parliamentary_Library/Research/FlagPost/2025/August/When_is_the_next_federal_election"],
+ ["2028-08-26","Sat 26 Aug 2028","Northern Territory — general election","Fixed: 4th Saturday in August every 4 years","https://electiontracker.au/elections"],
+ ["2028-10-21","Sat 21 Oct 2028","ACT — Legislative Assembly election","Fixed 4-year term (3rd Saturday in October)","https://electiontracker.au/elections"],
+ ["2028-10-28","Sat 28 Oct 2028","Queensland — state election","Fixed: last Saturday in October every 4 years","https://electiontracker.au/elections"],
+ ["2028-11-07","Tue 7 Nov 2028","United States — presidential + congressional election","Fixed by federal law: Tuesday after the first Monday in November","https://www.everycrsreport.com/files/2026-10-26_R46413_72a5031621d15edfdbb3f490ae0bdac2b433b04b.pdf"],
+ ["2029-03-10","Sat 10 Mar 2029","Western Australia — state election","Fixed: 2nd Saturday in March every 4 years","https://electiontracker.au/elections"],
+ ["2029-07-31","By mid-2029","Tasmania — state election","Flexible: no fixed date; Assembly elected 19 Jul 2025 for up to 4 years, so due by 2029 and can be called earlier","https://electiontracker.au/elections"],
+ ["2029-08-15","By Wed 15 Aug 2029","United Kingdom — general election","Flexible: Prime Minister can call it any time; Parliament (first met 9 Jul 2024) auto-dissolves 9 Jul 2029, election 25 working days later at the latest","https://commonslibrary.parliament.uk/research-briefings/cdp-2025-0251"],
+ ["2030-03-16","Sat 16 Mar 2030","South Australia — state election","Fixed: 3rd Saturday in March every 4 years","https://electiontracker.au/elections"],
+ ["2030-11-05","Tue 5 Nov 2030","United States — midterm elections","Fixed by federal law (last midterms were 3 Nov 2026)","https://www.everycrsreport.com/files/2026-10-26_R46413_72a5031621d15edfdbb3f490ae0bdac2b433b04b.pdf"],
+ ["2030-11-30","Sat 30 Nov 2030","Victoria — state election","Fixed: last Saturday in November every 4 years (last held 28 Nov 2026)","https://www.vec.vic.gov.au/voting/types-of-elections/state-elections"]
+];
+function countdown(iso,today){
+  var t=new Date(iso+"T00:00:00"), now=today?new Date(today):new Date();
+  now=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  var days=Math.round((t-now)/86400000);
+  if(days<0)return "passed";
+  if(days===0)return "today";
+  var months=Math.round(days/30.44*10)/10;
+  var yrs=Math.floor(days/365.25), rem=days-Math.round(yrs*365.25), mos=Math.round(rem/30.44);
+  var human=yrs>0?(yrs+"y "+mos+"m"):(months>=1?months+" mo":days+"d");
+  return days.toLocaleString("en-AU")+" days (~"+human+")";
+}
+var tbody=document.querySelector("#elec-table tbody");
+if(tbody){
+  tbody.innerHTML=ELECTIONS.slice().sort(function(a,b){return a[0]<b[0]?-1:1;}).map(function(e){
+    return '<tr><td class="when">'+e[1]+'</td><td><b>'+e[2]+'</b></td><td class="cd">'+countdown(e[0])+
+      '</td><td class="note">'+e[3]+' · <a href="'+e[4]+'" target="_blank" rel="noopener">source</a></td></tr>';
+  }).join("");
+}
+window.__parl={house:HOUSE,senate:SENATE,houseSum:sum(HOUSE.parties),senateSum:sum(SENATE.parties),
+  elections:ELECTIONS,countdown:countdown};
 })();
 </script>
 </body>
