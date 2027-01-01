@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Parrott Market &amp; Policy Terminal — Adviser &amp; Client Presentation Tool</title>
-<meta name="description" content="Parrott Market &amp; Policy Terminal — adviser &amp; client presentation tool. Bloomberg-style market terminal: ASX, global indices, FX, commodities, crypto, watchlist, charts and news. Delayed indicative data.">
+<meta name="description" content="Parrott Market &amp; Policy Terminal — adviser &amp; client presentation tool. Bloomberg-style market terminal: ASX, global indices, FX, commodities, crypto, charts and news. Delayed indicative data.">
 <style>
 :root{
   --bg:#000; --panel:#0a0a08; --panel2:#111109; --line:#3a2f14; --line2:#5c4a1a;
@@ -119,12 +119,6 @@ tr.sel td{background:#2a1f08;box-shadow:inset 2px 0 0 var(--amber)}
 .newsitem .t{color:var(--orange);font-size:10px;letter-spacing:1px}
 .newsitem a{color:var(--text)}
 .newsitem a:hover{color:var(--amber2)}
-/* watchlist editor */
-#wledit{display:flex;gap:4px;padding:4px 2px}
-#wlinput{flex:1;background:#000;border:1px solid var(--line2);color:var(--white);padding:4px 6px;text-transform:uppercase;min-width:0}
-.rm{background:none;border:0;color:#7a201b;cursor:pointer;font-size:13px;padding:0 2px}
-.rm:hover{color:var(--red)}
-.hint{color:#6b5c33;font-size:10.5px;padding:2px}
 /* converter */
 .conv{display:flex;gap:4px;align-items:center;padding:3px 2px;flex-wrap:wrap}
 .conv input,.conv select{background:#000;border:1px solid var(--line2);color:var(--white);padding:4px 6px}
@@ -148,6 +142,16 @@ body{padding-left:152px}
 a.sidebtn{display:block;text-decoration:none;font-family:inherit}
 #sidebar .side-foot{margin-top:auto;padding:8px 12px;color:#6b5c33;font-size:9px;line-height:1.5}
 @media(max-width:760px){body{padding-left:52px}#sidebar{width:52px}#sidebar .side-logo small,#sidebar .side-foot,.sidebtn span{display:none}.sidebtn{text-align:center;padding:10px 2px;font-size:15px}#sidebar .side-logo{padding:2px 4px 8px;text-align:center}}
+/* ---------- view isolation: non-Markets tabs show only their own content ---------- */
+#factors,#agenda,#modelling{display:none;max-width:1900px;margin:0 auto;padding:6px}
+#factors.open,#agenda.open,#modelling.open{display:block}
+body.legview main,body.macroview main,body.finview main,body.modview main,body.facview main,body.agview main,body.ntview main,
+body.legview #tapewrap,body.macroview #tapewrap,body.finview #tapewrap,body.modview #tapewrap,body.facview #tapewrap,body.agview #tapewrap,body.ntview #tapewrap,
+body.legview #help,body.macroview #help,body.finview #help,body.modview #help,body.facview #help,body.agview #help,body.ntview #help,
+body.legview header #cmdwrap,body.macroview header #cmdwrap,body.finview header #cmdwrap,body.modview header #cmdwrap,body.facview header #cmdwrap,body.agview header #cmdwrap,body.ntview header #cmdwrap,
+body.legview header #refreshbtn,body.macroview header #refreshbtn,body.finview header #refreshbtn,body.modview header #refreshbtn,body.facview header #refreshbtn,body.agview header #refreshbtn,body.ntview header #refreshbtn,
+body.legview header #statusline,body.macroview header #statusline,body.finview header #statusline,body.modview header #statusline,body.facview header #statusline,body.agview header #statusline,body.ntview header #statusline,
+body.modview header .mode-switch,body.facview header .mode-switch,body.agview header .mode-switch{display:none!important}
 /* ---------- legislation ---------- */
 #legislation{display:none;max-width:1900px;margin:0 auto;padding:6px}
 #legislation.open{display:block}
@@ -381,7 +385,7 @@ body.client .hbtn{background:#14508c;color:#fff;border-color:#14508c}
 body.client .hbtn:hover{background:#0f3d68;color:#fff}
 body.client .rbtn{background:#fff;color:#5b6b7a;border-color:#b9c6d4}
 body.client .rbtn.on{background:#14508c;color:#fff}
-body.client #wlinput,body.client .conv input,body.client .conv select{background:#fff;color:#10222f;border-color:#b9c6d4}
+body.client .conv input,body.client .conv select{background:#fff;color:#10222f;border-color:#b9c6d4}
 body.client input::placeholder{color:#8496a6}
 body.client #chart{background:#fff;border:1px solid var(--line);border-radius:8px}
 body.client td{border-bottom-color:#e3eaf1}
@@ -574,7 +578,6 @@ body.client #pdfmenu .pdf-note{color:#5b6b7a}
   <button class="sidebtn" data-view="macro" title="Macroeconomics">◈<span> Macro</span></button>
   <button class="sidebtn" data-view="financial-markets" title="Financial Markets">▲<span> Financial Markets</span></button>
   <button class="sidebtn" data-view="factors" title="Dimensional &amp; Factors">◍<span> Dimensional &amp; Factors</span></button>
-  <button class="sidebtn" data-view="watchlist" title="Watchlist">★<span> Watchlist</span></button>
   <button class="sidebtn" data-view="news" title="News">☰<span> News</span></button>
   <div class="side-foot">Delayed data.<br>Not financial advice.<br>Legislation stages &amp; key rates auto-update via API; summaries checked 1 Jan 2027.<br>Adviser/Client switch: top right of each tab (or add ?client=1)</div>
 </nav>
@@ -594,7 +597,7 @@ body.client #pdfmenu .pdf-note{color:#5b6b7a}
   <b style="color:var(--amber)">COMMANDS</b> — type a company name or ticker and pick a match (or press <kbd>Enter</kbd>) to load its chart.
   ASX codes work bare (<code>CBA</code>, <code>VAS</code>); US/global use Yahoo symbols (<code>AAPL</code>, <code>NVDA</code>, <code>^FTSE</code>, <code>GC=F</code>).
   Aliases: <code>SPX</code> <code>NDX</code> <code>DOW</code> <code>ASX</code> <code>GOLD</code> <code>OIL</code> <code>IRON</code> <code>BTC</code> <code>ETH</code> <code>AUD</code>.
-  Other commands: <code>HELP</code> · <code>REFRESH</code> · <code>ADD &lt;ticker&gt;</code> (to watchlist) · <code>REMOVE &lt;ticker&gt;</code>.
+  Other commands: <code>HELP</code> · <code>REFRESH</code>.
   Click any row or tile to chart it. Press <kbd>/</kbd> anywhere to jump to the command line.
 </div>
 <main>
@@ -632,17 +635,6 @@ body.client #pdfmenu .pdf-note{color:#5b6b7a}
     <div class="body"><table id="asx"></table><div class="src-label" id="lbl-asx" ><span class="lbl-adv"><span class="kind live">● LIVE · Source: CNBC delayed quotes · loading…</span></span><span class="lbl-cli"><span class="kind live">Source: CNBC market prices (delayed) · Loading…</span></span></div></div>
   </section>
 
-  <section class="panel c4">
-    <h2 id="watchlist-panel">MY WATCHLIST <span class="sub">saved on this device</span></h2>
-    <div class="body">
-      <table id="watchlist"></table>
-      <form id="wledit" autocomplete="off">
-        <input id="wlinput" placeholder="Add company or ticker e.g. Rio Tinto, VGS, Microsoft" aria-label="Add to watchlist">
-        <button class="hbtn" type="submit">+ ADD</button>
-      </form>
-      <div class="hint">Search by company name or ticker. Stored in your browser only.</div><div class="src-label" id="lbl-watchlist" ><span class="lbl-adv"><span class="kind live">● LIVE · Source: CNBC delayed quotes · loading…</span></span><span class="lbl-cli"><span class="kind live">Source: CNBC market prices (delayed) · Loading…</span></span></div>
-    </div>
-  </section>
 
   <section class="panel c12" id="returns-panel">
     <h2>RETURNS BY PERIOD <span class="sub">scroll sideways · 3–10Y are % p.a.</span></h2>
@@ -651,8 +643,6 @@ body.client #pdfmenu .pdf-note{color:#5b6b7a}
       <div id="mkt-returns"></div><div class="src-label" id="lbl-mkt-returns"></div>
       <h3 style="color:var(--amber);font-size:11px;letter-spacing:1px;margin:12px 0 4px">ASX BIG NAMES — TOTAL RETURN (DIVIDENDS REINVESTED)</h3>
       <div id="asx-returns"></div><div class="src-label" id="lbl-asx-returns"></div>
-      <h3 style="color:var(--amber);font-size:11px;letter-spacing:1px;margin:12px 0 4px">MY WATCHLIST — TOTAL RETURN WHERE AVAILABLE</h3>
-      <div id="wl-returns"></div><div class="src-label" id="lbl-wl-returns"></div>
       <div class="src-label"><span class="lbl-adv">1D–1Y, YTD (calendar), FYTD (from 1 Jul) and Last FY (1 Jul–30 Jun) cumulative %; 3/5/7/10Y annualised % p.a. Index series are price return (dividends excluded) — compare with total-return tables with care. n/a = insufficient history.</span><span class="lbl-cli">Short periods show the total change; 3–10 year figures are the average per year. Index figures exclude dividends. Past performance does not guarantee future performance.</span></div>
     </div>
   </section>
@@ -2030,10 +2020,7 @@ const ALIASES = {SPX:"^GSPC",NDX:"^IXIC",NASDAQ:"^IXIC",DOW:"^DJI",DJIA:"^DJI",A
   COPPER:"HG=F",AUD:"AUDUSD=X",DXY:"DX-Y.NYB",US10Y:"^TNX"};
 const ASX_BARE = new Set(DEFS.asx.map(([s])=>s.replace(".AX","")).concat(
   ["VAS","VGS","IVV","IOZ","STW","AFI","ARG","QAN","SUN","IAG","GMG","TCL","APA","ORI","SHL","RMD","REA","XRO","WTC","SEK","ALL","JHX","PME","COH","NXT","CPU","DXS","SCG","VCX","MPL","QBE","BEN","BOQ","AMP","IFL","PPT","HUB","NWL","EQT","SOL","NHF","RHC","ANN","FPH","ALU","IEL","EDV","JBH","HVN","SUL","PMV","LOV","BRG","DMP","CKF","GUD","BAP","ARB","FLT","WEB","CTD","FLC","MIN","PLS","LTR","IGO","S32","NST","EVN","NCM","OGC","WHC","YAL","NHC","STO","WDS","KAR","BPT","VEA","ALD","LYC","ILU","AWC","SFR","OZL","PDN","BOE","DYL","A2M","TWE","CCL","FBU","ORI","BXB","AMC","PNV","MSB","NEU","IMU","4DX","RAC","ZIP","HUM","KGN","APX","TYR","SDF","ECX","OFX","EML","APT","SQ2","TNE","DRO","BRN","WBT","IPD","IMM","ATX","CU6","TLX","BOT","IDT","PAR","DXB","VHT","PNV"]));
-const DEFAULT_WL = ["CBA.AX","BHP.AX","VAS.AX","VGS.AX","AAPL","NVDA"];
-let watchlist;
-try{ watchlist = JSON.parse(localStorage.getItem("mt_watchlist")||"null") || DEFAULT_WL.slice(); }
-catch(e){ watchlist = DEFAULT_WL.slice(); }
+try{ localStorage.removeItem("mt_watchlist"); }catch(e){}
 let quotes = {};        // symbol -> {price, prev, chg, chgp, time, name, currency, hi, lo, vol, wk52hi, wk52lo, closes, stale}
 try{ const c = JSON.parse(localStorage.getItem("mt_quotes")||"{}");
   Object.entries(c).forEach(([k,v])=>{ v.stale = true; quotes[k]=v; }); }catch(e){}
@@ -2086,7 +2073,6 @@ async function fetchYahoo(url, tries=3){
 function allSymbols(){
   const set = new Set();
   Object.values(DEFS).flat().forEach(([s])=>set.add(s));
-  watchlist.forEach(s=>set.add(s));
   if(selected && !selected.startsWith("crypto:")) set.add(selected);
   return [...set];
 }
@@ -2241,7 +2227,6 @@ function updatePanelLabels(){
   panelLabel('lbl-fx',DEFS.fx.map(x=>x[0]),cnbc,cli);
   panelLabel('lbl-commodities',DEFS.commodities.map(x=>x[0]),cnbc+' · iron ore 62% Fe CFR China futures reference, trading days only',cli);
   panelLabel('lbl-yields',DEFS.yields.map(x=>x[0]),cnbc+' (AU/US yields; movers derived from loaded quotes)',cli);
-  panelLabel('lbl-watchlist',watchlist,cnbc,cli);
   panelLabel('lbl-converter',DEFS.fx.map(x=>x[0]),'CNBC FX rates (delayed, indicative mid-rate)','CNBC exchange rates (delayed, indicative)');
   const cs=Object.values(crypto);
   if(!cs.length) setLabel('lbl-crypto','<span class="kind cache">◐ UNAVAILABLE</span> Source: CoinGecko · no values loaded yet · checked '+fmtDT(Date.now()),
@@ -2267,12 +2252,6 @@ function renderTables(){
       return `<tr class="q${selected===s?" sel":""}${q.stale?" stale":""}" data-sym="${s}"><td><span class="sym">${esc(n)}</span></td>
         <td class="px">${q.price.toFixed(3)}</td><td class="${cls(q.chg)}">${q.chg==null?"—":(q.chg>0?"+":"")+(q.chg*100).toFixed(1)+"bp"}</td><td></td></tr>`;
     }).join("");
-  // watchlist
-  $("watchlist").innerHTML = tableHead(["TICKER","LAST","CHG","%",""]) +
-    (watchlist.length ? watchlist.map(s=>{
-      const row = quoteRow(s, NAMES[s]||"");
-      return row.replace(/<\/tr>$/, `<td><button class="rm" data-rm="${esc(s)}" title="Remove">✕</button></td></tr>`);
-    }).join("") : `<tr><td class="unavail" colspan="5">Watchlist empty — add a ticker below.</td></tr>`);
   // crypto
   $("crypto").innerHTML = tableHead(["COIN","USD","AUD","24H %"]) + CRYPTO.map(([id,tick])=>{
     const c = crypto[tick], sym = "crypto:"+id;
@@ -4675,8 +4654,7 @@ function attachAutocomplete(input, onPick){
   const queryOf = () => {
     let v = input.value;
     if(input.id === "cmd"){
-      if(/^\s*(HELP|REFRESH|REMOVE|RM)\b/i.test(v)) return null;
-      v = v.replace(/^\s*ADD\s+/i, "");
+      if(/^\s*(HELP|REFRESH)\b/i.test(v)) return null;
     }
     return v.trim().length >= 2 ? v.trim() : null;
   };
@@ -4710,12 +4688,7 @@ function attachAutocomplete(input, onPick){
   input.addEventListener("blur", ()=>setTimeout(close, 150));
   document.addEventListener("pointerdown", e=>{ if(!box.contains(e.target) && e.target !== input) close(); });
 }
-attachAutocomplete($("cmd"), r=>{
-  const adding = /^\s*ADD\s+/i.test($("cmd").value);
-  $("cmd").value = ""; $("cmd").blur();
-  if(adding) addWatch(r.sym); else selectSymbol(r.sym);
-});
-attachAutocomplete($("wlinput"), r=>{ addWatch(r.sym); $("wlinput").value = ""; $("wlinput").focus(); });
+attachAutocomplete($("cmd"), r=>{ $("cmd").value=""; $("cmd").blur(); selectSymbol(r.sym); });
 
 /* ================= commands & events ================= */
 function resolveTicker(raw){
@@ -4735,22 +4708,7 @@ function selectSymbol(sym){
   loadChart();
   document.querySelector("main").scrollIntoView({behavior:"smooth",block:"start"});
 }
-function saveWatchlist(){
-  try{ localStorage.setItem("mt_watchlist", JSON.stringify(watchlist)); }catch(e){}
-}
-function addWatch(raw){
-  const sym = resolveTicker(raw);
-  if(!sym || sym.startsWith("crypto:")) return;
-  if(!watchlist.includes(sym)) watchlist.push(sym);
-  saveWatchlist(); renderTables(); refresh();
-}
-function removeWatch(sym){
-  watchlist = watchlist.filter(s=>s!==sym);
-  saveWatchlist(); renderTables();
-}
 document.addEventListener("click", e=>{
-  const rm = e.target.closest("[data-rm]");
-  if(rm){ e.stopPropagation(); removeWatch(rm.dataset.rm); return; }
   const el = e.target.closest("[data-sym]");
   if(el) selectSymbol(el.dataset.sym);
 });
@@ -4762,13 +4720,7 @@ $("cmdwrap").addEventListener("submit", e=>{
   $("cmd").value = "";
   if(up==="HELP"){ $("help").classList.toggle("open"); return; }
   if(up==="REFRESH"){ refresh(true); return; }
-  if(up.startsWith("ADD ")){ addWatch(raw.slice(4)); return; }
-  if(up.startsWith("REMOVE ")||up.startsWith("RM ")){ removeWatch(resolveTicker(raw.split(/\s+/).slice(1).join(" "))); return; }
   selectSymbol(resolveTicker(raw));
-});
-$("wledit").addEventListener("submit", e=>{
-  e.preventDefault();
-  if($("wlinput").value.trim()){ addWatch($("wlinput").value); $("wlinput").value=""; }
 });
 $("rangebtns").addEventListener("click", e=>{
   const b = e.target.closest(".rbtn"); if(!b) return;
@@ -4836,14 +4788,14 @@ init();
 (function(){
   var btns=document.querySelectorAll('.sidebtn[data-view]');
   function show(view){
-    btns.forEach(function(b){b.classList.toggle('on',b.dataset.view===view||(view==='watchlist'||view==='news')&&b.dataset.view===view);});
+    btns.forEach(function(b){b.classList.toggle('on',b.dataset.view===view);});
     var leg=view==='legislation';var mac=view==='macro';var fin=view==='financial-markets';var modv=view==='modelling';var facv=view==='factors';var agv=view==='agenda';
     var ntViews=['centrelink','super-tax','next-steps','strategy-paper'];
     var ntv=ntViews.indexOf(view)>=0;
     document.body.classList.toggle('legview',leg);document.body.classList.toggle('macroview',mac);document.body.classList.toggle('finview',fin);document.body.classList.toggle('modview',modv);document.body.classList.toggle('facview',facv);document.body.classList.toggle('agview',agv);document.body.classList.toggle('ntview',ntv);document.getElementById('factors').classList.toggle('open',facv);document.getElementById('agenda').classList.toggle('open',agv);
     ntViews.forEach(function(v){var el=document.getElementById(v);if(el)el.classList.toggle('open',v===view);});document.getElementById('modelling').classList.toggle('open',modv);if(modv&&window.loadModelling)window.loadModelling();document.getElementById('macro').classList.toggle('open',mac);document.getElementById('finmarkets').classList.toggle('open',fin);if(fin&&window.loadFin)window.loadFin();if(fin&&window.loadReturnTables)window.loadReturnTables('fin');
     document.getElementById('legislation').classList.toggle('open',leg);
-    if(view==='watchlist'||view==='news'){
+    if(view==='news'){
       var el=document.getElementById(view+'-panel');
       if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
     }else{window.scrollTo({top:0});}
@@ -5238,8 +5190,6 @@ window.loadReturnTables=function(which){
       ['ANZ.AX','ANZ'],['MQG.AX','Macquarie'],['WES.AX','Wesfarmers'],['TLS.AX','Telstra'],['FMG.AX','Fortescue'],
       ['RIO.AX','Rio Tinto'],['WOW.AX','Woolworths']];
     renderInto('asx-returns','lbl-asx-returns',asx);
-    var wl=(typeof watchlist!=='undefined'?watchlist:[]).map(function(s){return [s,s.replace('.AX','')];});
-    if(wl.length)renderInto('wl-returns','lbl-wl-returns',wl);
   }
 };
 window.__returns={computeReturns:computeReturns,PERIODS:PERIODS};
@@ -5275,7 +5225,7 @@ var pdfVersion='adviser',pdfScope='all';
 function curSection(){
   var on=document.querySelector('.sidebtn.on');
   var v=on?on.dataset.view:'markets';
-  return {markets:'markets',watchlist:'markets',legislation:'legislation',macro:'macro',
+  return {markets:'markets',legislation:'legislation',macro:'macro',
     'financial-markets':'financial',modelling:'modelling',factors:'factors',agenda:'agenda',news:'news',
     centrelink:'centrelink','super-tax':'supertax','next-steps':'nextsteps','strategy-paper':'strategypaper'}[v]||'markets';
 }
@@ -5496,7 +5446,7 @@ function buildReportEl(version,scope){
     r.appendChild(s);
   }
   /* 1 Markets */
-  var marketPanels=['chart','indices','asx','watchlist','mkt-returns','fx','commodities','crypto','yields','heat','convamt','clocks']
+  var marketPanels=['chart','indices','asx','mkt-returns','fx','commodities','crypto','yields','heat','convamt','clocks']
     .map(function(id){ return cleanClone(panelByTable(id==='chart'?'chart':id)||document.getElementById(id)?.closest('.panel'),version); });
   var builders={
     markets:function(){return marketPanels;},

@@ -6,8 +6,8 @@ An adviser & client presentation tool — a Bloomberg-style market terminal for 
 
 ## Features
 
-- **Command line** — type a ticker + Enter to chart it (`CBA`, `BHP`, `SPX`, `GOLD`, `BTC`, `HELP` for commands). Press `/` to jump to it. `ADD <ticker>` / `REMOVE <ticker>` manage the watchlist.
-- **Panels** — world clocks with exchange open/closed status (ASX, TSE, HKEX, LSE, NYSE), major indices (ASX 200, All Ords, S&P 500, Nasdaq, Dow, FTSE 100, Nikkei, Hang Seng, Euro Stoxx 50), ASX big names, editable watchlist (persists in `localStorage`), FX (AUD crosses, EUR/USD, USD/JPY, USD index), commodities (gold, silver, WTI, Brent, iron ore 62% Fe, copper, nat gas), crypto (BTC, ETH, SOL, XRP, ADA, DOGE in USD + AUD), AU/US bond yields, top movers, ASX heatmap, currency converter, and business news headlines.
+- **Command line** — type a ticker + Enter to chart it (`CBA`, `BHP`, `SPX`, `GOLD`, `BTC`, `HELP` for commands). Press `/` to jump to it.
+- **Panels** — world clocks with exchange open/closed status (ASX, TSE, HKEX, LSE, NYSE), major indices (ASX 200, All Ords, S&P 500, Nasdaq, Dow, FTSE 100, Nikkei, Hang Seng, Euro Stoxx 50), ASX big names, FX (AUD crosses, EUR/USD, USD/JPY, USD index), commodities (gold, silver, WTI, Brent, iron ore 62% Fe, copper, nat gas), crypto (BTC, ETH, SOL, XRP, ADA, DOGE in USD + AUD), AU/US bond yields, top movers, ASX heatmap, currency converter, and business news headlines.
 - **Chart** — canvas line/area chart with volume bars, crosshair, 1D–5Y ranges, period high/low, 52-week range, and P/E, dividend yield, market cap and beta where the feed provides them.
 - **Refresh** — every 60 seconds while the tab is visible; last-known values are cached and shown dimmed if a feed fails, never replaced with invented numbers.
 
@@ -26,11 +26,11 @@ Open `index.html` in a browser, or serve the folder with any static server. Note
 
 ## Legislation view
 
-Persistent left sidebar: Markets, Legislation, Watchlist, News. Legislation is a static snapshot last checked 1 Jan 2027 (Centrelink, property, super, tax, advice), featuring post-Budget CGT/negative-gearing reforms with amendment history. Verify stages at aph.gov.au before advising; refresh monthly or after each sitting week.
+Persistent left sidebar (Watchlist tab and Markets watchlist panel removed 1 Jan 2027 at Josh's request). Legislation is a static snapshot last checked 1 Jan 2027 (Centrelink, property, super, tax, advice), featuring post-Budget CGT/negative-gearing reforms with amendment history. Verify stages at aph.gov.au before advising; refresh monthly or after each sitting week.
 
 ## Macro, Financial Markets and Client mode
 
-Sidebar: Markets, Legislation, Macro, Financial Markets, Watchlist, News, plus a Client mode toggle.
+Sidebar grouped Meeting / Advice areas / Markets & policy, plus a Client mode toggle. Non-Markets tabs show only their own content (no chart/indices/ticker/command line).
 
 - **Macro** (`#macro`) — Australia financial-health dial (illustrative composite, 48/100 Mixed at 1 Jan 2027, components and weights shown on the page), central bank cash rates, Australian economic indicators and upcoming data/meetings. Verified snapshot last checked 1 Jan 2027; refresh after ABS releases and central bank meetings.
 - **Financial Markets** (`#financial-markets`) — good/neutral/bad verdict for each major share market's last 12 months using **total return (dividends reinvested)** via index-ETF proxies (IOZ for the S&P/ASX 200, SPY, QQQ, EWU, EWJ, EWH, FEZ, INDA, MCHI, EWC, ENZL) from Yahoo Finance dividend-adjusted history, with a dated 1 Jan 2027 seed shown if the feed is unavailable. Thresholds: good > +10%, neutral −5% to +10%, bad < −5%. Overseas returns are in USD terms.
