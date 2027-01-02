@@ -1,4 +1,4 @@
-# Parrott Market & Policy Terminal
+# Parrott Advisory Terminal
 
 An adviser & client presentation tool — a Bloomberg-style market terminal for the browser — black, amber, monospace, dense panels, ticker tape and a command line. Built as a single static `index.html` (no build step), published with GitHub Pages.
 
@@ -41,7 +41,7 @@ Sidebar grouped Meeting / Advice areas / Markets & policy, plus a Client mode to
 
 ## PDF report
 
-Header **⬇ PDF REPORT** button generates a print-ready A4 report (choose “Save as PDF” in the print dialog) in an **Adviser** or **Client** version, defaulting to the current mode. It summarises all tabs — markets snapshot, legislation, macro (all sub-pages), financial markets and news — from the data currently loaded, keeping every source/date LIVE/SNAPSHOT/ILLUSTRATIVE label, with cover, contents, page numbers and general-information disclaimers. Suggested filename: `Parrott-Market-Policy-Report-<Adviser|Client>-<date>.pdf`.
+Header **⬇ PDF REPORT** button generates a print-ready A4 report (choose “Save as PDF” in the print dialog) in an **Adviser** or **Client** version, defaulting to the current mode. It summarises all tabs — markets snapshot, legislation, macro (all sub-pages), financial markets and news — from the data currently loaded, keeping every source/date LIVE/SNAPSHOT/ILLUSTRATIVE label, with cover, contents, page numbers and general-information disclaimers. Suggested filename: `Parrott-Advisory-Report-<Adviser|Client>-<date>.pdf`.
 
 ## Meeting & advice tabs (added 1 Jan 2027)
 

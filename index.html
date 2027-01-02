@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Parrott Market &amp; Policy Terminal — Adviser &amp; Client Presentation Tool</title>
-<meta name="description" content="Parrott Market &amp; Policy Terminal — adviser &amp; client presentation tool. Bloomberg-style market terminal: ASX, global indices, FX, commodities, crypto, charts and news. Delayed indicative data.">
+<title>Parrott Advisory Terminal — Adviser &amp; Client Presentation Tool</title>
+<meta name="description" content="Parrott Advisory Terminal — adviser &amp; client presentation tool. Bloomberg-style market terminal: ASX, global indices, FX, commodities, crypto, charts and news. Delayed indicative data.">
 <style>
 :root{
   --bg:#000; --panel:#0a0a08; --panel2:#111109; --line:#3a2f14; --line2:#5c4a1a;
@@ -648,7 +648,7 @@ body.client #pdfmenu .pdf-note{color:#5b6b7a}
 #print-report.pdf-live{display:block;position:fixed;left:-10000px;top:0;width:760px;padding:0;z-index:-1}
 @media print{
   @page{size:A4;margin:16mm 14mm 18mm;
-    @bottom-left{content:"Parrott Market & Policy Terminal — general information only, not personal advice";font-size:8pt;color:#5b6b7a}
+    @bottom-left{content:"Parrott Advisory Terminal — general information only, not personal advice";font-size:8pt;color:#5b6b7a}
     @bottom-right{content:"Page " counter(page) " of " counter(pages);font-size:8pt;color:#5b6b7a}}
   html,body{background:#fff!important;padding:0!important;margin:0!important}
   body>*{display:none!important}
@@ -724,7 +724,7 @@ body.client #pdfmenu .pdf-note{color:#5b6b7a}
 </head>
 <body>
 <nav id="sidebar" aria-label="Main menu">
-  <div class="side-logo">PARROTT<small>MARKET &amp; POLICY TERMINAL</small></div>
+  <div class="side-logo">PARROTT<small>ADVISORY TERMINAL</small></div>
   <div class="side-group">Meeting</div>
   <button class="sidebtn" data-view="agenda" title="Agenda">☑<span> Agenda</span></button>
   <button class="sidebtn" data-view="modelling" title="Modelling">ƒ<span> Modelling</span></button>
@@ -751,7 +751,7 @@ body.client #pdfmenu .pdf-note{color:#5b6b7a}
   <div class="side-foot">Delayed data.<br>Not financial advice.<br>Legislation stages &amp; key rates auto-update via API; summaries checked 1 Jan 2027.<br>Adviser/Client switch: top right of each tab (or add ?client=1)</div>
 </nav>
 <header>
-  <div class="logo">PARROTT <span>MARKET &amp; POLICY TERMINAL</span><small>ADVISER &amp; CLIENT PRESENTATION TOOL · ASX · GLOBAL · FX · COMMODITIES · CRYPTO</small></div>
+  <div class="logo">PARROTT <span>ADVISORY TERMINAL</span><small>ADVISER &amp; CLIENT PRESENTATION TOOL · ASX · GLOBAL · FX · COMMODITIES · CRYPTO</small></div>
   <form id="cmdwrap" autocomplete="off">
     <label for="cmd">&gt;</label>
     <input id="cmd" placeholder="Type company or ticker — e.g. Commonwealth, CBA, Apple, HELP" aria-label="Command line">
@@ -6469,7 +6469,7 @@ async function generatePdf(version,scope){
       var h=Math.min(pg.hMm,pageH);
       pdf.addImage(pg.img,'JPEG',14,16,pageW,h);
       pdf.setFontSize(8); pdf.setTextColor(91,107,122);
-      pdf.text('Parrott Market & Policy Terminal — general information only, not personal advice · Generated as at '+built.whenShort,14,291);
+      pdf.text('Parrott Advisory Terminal — general information only, not personal advice · Generated as at '+built.whenShort,14,291);
       pdf.text('Page '+(idx+1)+' of '+pages.length,196,291,{align:'right'});
     });
     var blob=pdf.output('blob');
@@ -6560,7 +6560,7 @@ function buildReportEl(version,scope){
   if(!explicit)include=include.filter(function(k){return ['agenda','strategypaper','nextsteps','centrelink'].indexOf(k)<0;});
   var whenShort=now.toLocaleString('en-AU',{timeZone:'Australia/Sydney',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true});
   var contents=include.map(function(k){return TITLES[k];}).concat(['Important information &amp; disclaimers']);
-  r.innerHTML='<div class="rpt-running">Generated as at '+whenShort+' (Australia/Sydney)</div><div class="rpt-cover"><div class="rpt-brand">Parrott Market &amp; Policy Terminal</div>'
+  r.innerHTML='<div class="rpt-running">Generated as at '+whenShort+' (Australia/Sydney)</div><div class="rpt-cover"><div class="rpt-brand">Parrott Advisory Terminal</div>'
     +'<h1>'+typeLabel+'</h1><p class="rpt-sub">Adviser &amp; Client Presentation Tool — markets, legislation, macroeconomics and the year in review</p>'
     +'<div class="rpt-meta"><b style="font-size:13pt">Generated as at '+when+' (Australia/Sydney)</b><br>'
     +'Data as loaded on the terminal at generation time. Every figure keeps its source, date and label: '
@@ -6602,15 +6602,15 @@ function buildReportEl(version,scope){
   /* Disclaimers */
   var d=document.createElement('div'); d.className='rpt-disclaimer';
   d.innerHTML='<h1>Important information</h1>'
-    +'<p><b>General information only.</b> This report was generated from the Parrott Market &amp; Policy Terminal. It contains general information about markets, legislation and the economy. It is not personal financial advice and does not take into account any person’s objectives, financial situation or needs. Consider whether it is appropriate for you, and read the relevant disclosure documents, before acting. Legislation summaries are a guide only — verify stages and details at aph.gov.au and the Federal Register of Legislation before relying on them.</p>'
+    +'<p><b>General information only.</b> This report was generated from the Parrott Advisory Terminal. It contains general information about markets, legislation and the economy. It is not personal financial advice and does not take into account any person’s objectives, financial situation or needs. Consider whether it is appropriate for you, and read the relevant disclosure documents, before acting. Legislation summaries are a guide only — verify stages and details at aph.gov.au and the Federal Register of Legislation before relying on them.</p>'
     +'<p><b>Delayed data.</b> Market prices are delayed and indicative, not real-time; outside trading hours the last close is shown. Figures labelled snapshot or cached are as at the date shown on each item and may have changed since. Sources are shown with each figure.</p>'
     +'<p><b>Past performance</b> is not a reliable indicator of future performance. Twelve-month returns include dividends/distributions reinvested where stated, are before fees, tax and franking credits, and overseas returns include currency movement as noted. The Australia financial-health dial is an illustrative model only — not an official statistic.</p>'
-    +'<p>Report generated '+when+' (Australia/Sydney) · Parrott Market &amp; Policy Terminal · joshparrott.github.io/market-intelligence-terminal</p>';
+    +'<p>Report generated '+when+' (Australia/Sydney) · Parrott Advisory Terminal · joshparrott.github.io/market-intelligence-terminal</p>';
   var foot=document.querySelector('footer');
   if(foot){ var fc=cleanClone(foot,version); if(fc) d.appendChild(fc); }
   r.appendChild(d);
 
-  return {el:r,whenShort:whenShort,filename:'Parrott-Market-Policy-Report-'+(version==='client'?'Client':'Adviser')+'-'+iso+'.pdf'};
+  return {el:r,whenShort:whenShort,filename:'Parrott-Advisory-Report-'+(version==='client'?'Client':'Adviser')+'-'+iso+'.pdf'};
 }
 window.buildTerminalReport=function(version){ generatePdf(version); };
 window.__pdfGenerate=function(scope){ generatePdf(curMode(),scope); };
