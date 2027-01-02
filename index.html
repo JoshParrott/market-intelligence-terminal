@@ -6605,7 +6605,7 @@ function buildReportEl(version,scope){
     +'<p><b>General information only.</b> This report was generated from the Parrott Advisory Terminal. It contains general information about markets, legislation and the economy. It is not personal financial advice and does not take into account any person’s objectives, financial situation or needs. Consider whether it is appropriate for you, and read the relevant disclosure documents, before acting. Legislation summaries are a guide only — verify stages and details at aph.gov.au and the Federal Register of Legislation before relying on them.</p>'
     +'<p><b>Delayed data.</b> Market prices are delayed and indicative, not real-time; outside trading hours the last close is shown. Figures labelled snapshot or cached are as at the date shown on each item and may have changed since. Sources are shown with each figure.</p>'
     +'<p><b>Past performance</b> is not a reliable indicator of future performance. Twelve-month returns include dividends/distributions reinvested where stated, are before fees, tax and franking credits, and overseas returns include currency movement as noted. The Australia financial-health dial is an illustrative model only — not an official statistic.</p>'
-    +'<p>Report generated '+when+' (Australia/Sydney) · Parrott Advisory Terminal · joshparrott.github.io/market-intelligence-terminal</p>';
+    +'<p>Report generated '+when+' (Australia/Sydney) · Parrott Advisory Terminal · joshparrott.github.io/parrott-advisory-terminal</p>';
   var foot=document.querySelector('footer');
   if(foot){ var fc=cleanClone(foot,version); if(fc) d.appendChild(fc); }
   r.appendChild(d);
